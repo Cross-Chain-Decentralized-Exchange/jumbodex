@@ -1,0 +1,58 @@
+import React from 'react'
+import { Button } from '../ui/button'
+
+import Image from 'next/image'
+
+const Header = (): React.JSX.Element => {
+    return (
+
+        <div className='flex items-center justify-center w-full'>
+
+
+            <div className='flex items-center justify-between min-h-[10rem] max-w-[120rem] w-full px-5'>
+
+                <div className='flex items-center justify-center gap-5 h-full'>
+
+                    <div className='flex items-center justify-center'>
+
+                        <Image
+
+                            alt='Icon'
+                            src={"/assets/Header/Jumbodexicon.png"}
+                            height={200}
+                            width={200}
+                            layout='reponsive'
+
+                        />
+                    </div>
+
+
+                    <div className='md:flex items-center justify-center gap-5 h-full hidden'>
+                        <Button variant={"custom"} size={"custom"}>Swap</Button>
+                        <Button variant={"custom"} size={"custom"}>Liquidity</Button>
+
+                    </div>
+
+                </div>
+
+                <div className='flex items-center justify-center gap-3'>
+
+                    <Button variant={"custom"} size={"custom"} className='w-[12rem] h-[3rem]'>Connect Wallet</Button>
+
+                    <div className='flex items-center justify-center md:hidden'>
+
+                        <span className='text-white text-7xl mb-3'>&#9776;</span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+    )
+}
+
+export default Header
