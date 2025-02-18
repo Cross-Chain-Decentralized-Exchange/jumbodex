@@ -11,7 +11,7 @@ const Header = (): React.JSX.Element => {
 
             <div className='flex items-center justify-between min-h-[10rem] max-w-[120rem] w-full px-5'>
 
-                <div className='flex items-center justify-center gap-5 h-full'>
+                <div className='flex items-center justify-center gap-8 h-full'>
 
                     <div className='flex items-center justify-center'>
 
@@ -27,7 +27,7 @@ const Header = (): React.JSX.Element => {
                     </div>
 
 
-                    <div className='md:flex items-center justify-center gap-5 h-full hidden'>
+                    <div className='md:flex items-center justify-center gap-8 h-full hidden'>
                         <Button variant={"custom"} size={"custom"}>Swap</Button>
                         <Button variant={"custom"} size={"custom"}>Liquidity</Button>
 
