@@ -7,14 +7,20 @@ import Sidebar from './Sidebar'
 
 import Image from 'next/image'
 
+import { ConnectWallet } from './CustomWalletButton'
+import { useDisconnect, useAccount } from 'wagmi'
+
 const Header = (): React.JSX.Element => {
+
+    const {disconnect} = useDisconnect();
+
+    const {address, isConnected} = useAccount();
 
     const [isOpen, setIsOpen] = useState<boolean>(false);
 
     return (
 
         <div className='flex items-center justify-center w-full'>
-
 
             <div className='flex items-center justify-between min-h-[10rem] max-w-[120rem] w-full px-5'>
 
@@ -44,7 +50,15 @@ const Header = (): React.JSX.Element => {
 
                 <div className='flex items-center justify-center gap-3'>
 
-                    <Button variant={"custom"} size={"custom"} className='w-[12rem] h-[3rem]'>Connect Wallet</Button>
+                    {
+
+                        isConnected ?
+
+                            <Button variant={"custom"} size={"custom"} className='w-[13rem] h-[3rem]' onClick={() => disconnect()}>Disconnect Wallet</Button>
+                            :
+                            <ConnectWallet/>
+                        
+                    }
 
                     <div className='flex items-center justify-center md:hidden'>
 

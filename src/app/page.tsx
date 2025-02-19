@@ -1,7 +1,7 @@
 import LandingPageLayout from '@/components/layout/LandingPageLayout'
 import React from 'react'
 
-const page = () => {
+const page = (): React.JSX.Element => {
   return (
     <div>
 

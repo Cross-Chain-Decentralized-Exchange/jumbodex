@@ -20,7 +20,6 @@ const LandingPageLayout = (): React.JSX.Element => {
                     alt='Globe'
                     height={600}
                     width={500}
-                    // className='bg-center min-h-[20rem] min-w-[55rem] h-full w-full'
                     className='bg-center min-h-[20rem] h-full w-full'
 
                 />
