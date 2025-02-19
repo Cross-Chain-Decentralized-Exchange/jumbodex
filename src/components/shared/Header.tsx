@@ -1,9 +1,16 @@
-import React from 'react'
+"use client"
+
+import React, { useState } from 'react'
 import { Button } from '../ui/button'
+
+import Sidebar from './Sidebar'
 
 import Image from 'next/image'
 
 const Header = (): React.JSX.Element => {
+
+    const [isOpen, setIsOpen] = useState<boolean>(false);
+
     return (
 
         <div className='flex items-center justify-center w-full'>
@@ -41,9 +48,26 @@ const Header = (): React.JSX.Element => {
 
                     <div className='flex items-center justify-center md:hidden'>
 
-                        <span className='text-white text-7xl mb-3'>&#9776;</span>
+                        <span className='text-white text-7xl mb-3' onClick={() => setIsOpen(!isOpen)}>&#9776;</span>
 
                     </div>
+
+                    {
+
+                        isOpen &&
+
+                        <div className='block md:hidden'>
+
+
+                            <Sidebar
+
+                                open={isOpen}
+                                setIsOpen={setIsOpen}
+
+                            />
+                        </div>
+
+                    }
 
                 </div>
 
