@@ -5,13 +5,14 @@ import {
   rainbowWallet,
   trustWallet,
   coinbaseWallet,
+  okxWallet
 } from "@rainbow-me/rainbowkit/wallets";
 
 const connectors = connectorsForWallets(
   [
     {
       groupName: "Recommended",
-      wallets: [rainbowWallet, coinbaseWallet, trustWallet],
+      wallets: [rainbowWallet, coinbaseWallet, trustWallet, okxWallet],
     },
   ],
 

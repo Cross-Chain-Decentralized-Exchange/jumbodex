@@ -35,7 +35,7 @@ const NavlinkItem: React.FC<NavlinkItemProps> = ({ setIsOpen }): React.JSX.Eleme
 
     return (
 
-        <div className='flex justify-center items-center sm:justify-start sm:items-start flex-col w-full p-10'>
+        <div className='flex justify-start flex-col w-full py-10 px-4'>
 
             {
 

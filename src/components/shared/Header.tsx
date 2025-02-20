@@ -62,7 +62,7 @@ const Header = (): React.JSX.Element => {
 
                     <div className='flex items-center justify-center md:hidden'>
 
-                        <span className='text-white text-7xl mb-3' onClick={() => setIsOpen(!isOpen)}>&#9776;</span>
+                        <span className='text-white text-6xl mb-3 ml-2' onClick={() => setIsOpen(!isOpen)}>&#9776;</span>
 
                     </div>
 
