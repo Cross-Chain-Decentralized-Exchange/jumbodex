@@ -10,6 +10,8 @@ import Image from 'next/image'
 import { ConnectWallet } from './CustomWalletButton'
 import { useDisconnect, useAccount } from 'wagmi'
 
+import { usePathname } from 'next/navigation'
+
 import Link from 'next/link'
 
 const Header = (): React.JSX.Element => {
@@ -17,6 +19,8 @@ const Header = (): React.JSX.Element => {
     const {disconnect} = useDisconnect();
 
     const {isConnected} = useAccount();
+
+    const pathName = usePathname();
 
     const [isOpen, setIsOpen] = useState<boolean>(false);
 
@@ -43,7 +47,7 @@ const Header = (): React.JSX.Element => {
 
 
                     <div className='md:flex items-center justify-center gap-8 h-full hidden'>
-                    <Link href={"/swap"}><Button variant={"custom"} size={"custom"}>Swap</Button></Link>
+                    <Link href={"/swap"}><Button variant={"custom"} size={"custom"} className={`${pathName === "/swap" ? "bg-[#7c35c5]" : ""}`}>Swap</Button></Link>
                         <Button variant={"custom"} size={"custom"}>Liquidity</Button>
 
                     </div>
