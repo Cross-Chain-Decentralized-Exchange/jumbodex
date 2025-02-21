@@ -55,7 +55,12 @@ export default {
   			lg: 'var(--radius)',
   			md: 'calc(var(--radius) - 2px)',
   			sm: 'calc(var(--radius) - 4px)'
-  		}
+  		},
+		boxShadow: {
+
+			"custom": "0px 3px 22px 5px rgba(124, 53, 197, 0.3)",
+
+		}
   	}
   },
   plugins: [require("tailwindcss-animate")],
