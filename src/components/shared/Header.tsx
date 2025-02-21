@@ -37,17 +37,17 @@ const Header = (): React.JSX.Element => {
                         <Image
 
                             alt='Icon'
-                            src={"/assets/Header/Jumbodexicon.png"}
+                            src={"/assets/Header/Jumbodexicon.svg"}
                             height={200}
                             width={200}
-                            layout='reponsive'
+                            className='h-[5rem] w-[14rem] md:h-[6rem] md:w-[16rem]'
 
                         />
                     </div>
 
 
                     <div className='md:flex items-center justify-center gap-8 h-full hidden'>
-                    <Link href={"/swap"}><Button variant={"custom"} size={"custom"} className={`${pathName === "/swap" ? "bg-[#7c35c5]" : ""}`}>Swap</Button></Link>
+                    <Link href={"/swap"}><Button variant={"custom"} size={"custom"} className={`${pathName === "/swap" ? "bg-[#7c35c5] border-none hidden" : ""}`}>Swap</Button></Link>
                         <Button variant={"custom"} size={"custom"}>Liquidity</Button>
 
                     </div>

@@ -7,6 +7,7 @@ import { GiSettingsKnobs } from "react-icons/gi";
 import { FaAngleDown } from "react-icons/fa6";
 import Image from 'next/image';
 import { Button } from '../ui/button';
+import { Input } from '../ui/input';
 
 const SwapModal = (): React.JSX.Element => {
 
@@ -20,7 +21,7 @@ const SwapModal = (): React.JSX.Element => {
                 <GiSettingsKnobs className='rotate-90 cursor-pointer' size={20} />
             </div>
 
-            <div className='flex items-center justify-center gap-7 flex-col w-full bg-[#0F0F0F] p-4 rounded-xl'>
+            <div className='flex items-center justify-center gap-7 flex-col w-full bg-[#0F0F0F] p-5 rounded-xl'>
 
                 <div className='flex justify-start w-full'>
                     <span className='text-2xl text-white font-semibold'>
@@ -30,7 +31,8 @@ const SwapModal = (): React.JSX.Element => {
                 <div className='flex items-center justify-between w-full'>
 
                     <span className='text-2xl text-white font-semibold'>JNFTC</span>
-                    <span className='text-2xl text-white font-semibold'>10</span>
+                    {/* <span className='text-2xl text-white font-semibold'>10</span> */}
+                    <Input className='w-[5rem] h-[2rem] bg-transparent text-white'/>
 
                 </div>
                 <div className='flex items-center justify-between w-full'>
@@ -58,7 +60,7 @@ const SwapModal = (): React.JSX.Element => {
             </div>
 
 
-            <div className='flex items-center justify-center gap-7 flex-col w-full bg-[#0F0F0F] p-4 rounded-xl'>
+            <div className='flex items-center justify-center gap-7 flex-col w-full bg-[#0F0F0F] p-5 rounded-xl'>
 
                 <div className='flex justify-start w-full'>
                     <span className='text-2xl text-white font-semibold'>
@@ -68,7 +70,8 @@ const SwapModal = (): React.JSX.Element => {
                 <div className='flex items-center justify-between w-full'>
 
                     <span className='text-2xl text-white font-semibold'>USDT</span>
-                    <span className='text-2xl text-white font-semibold'>10</span>
+                    {/* <span className='text-2xl text-white font-semibold'>10</span> */}
+                    <Input className='w-[5rem] h-[2rem] bg-transparent text-white'/>
 
                 </div>
                 <div className='flex items-center justify-between w-full'>
@@ -81,7 +84,7 @@ const SwapModal = (): React.JSX.Element => {
             </div>
 
 
-            <div className='flex items-center justify-center w-full px-3 py-2 gap-3 bg-[#0F0F0F] flex-col rounded-xl'>
+            <div className='flex items-center justify-center w-full px-5 py-2 gap-3 bg-[#0F0F0F] flex-col rounded-xl'>
 
                 <div className='flex items-center justify-between w-full'>
 
@@ -126,7 +129,7 @@ const SwapModal = (): React.JSX.Element => {
 
             <div className='flex items-center justify-center mb-2 mt-5'>
 
-                <Button variant={"custom"} size={"custom"}>Swap</Button>
+                <Button variant={"custom"} size={"custom"} className='bg-[#7C35C5] border-none'>Swap</Button>
 
             </div>
 
