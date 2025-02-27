@@ -17,3 +17,9 @@ export interface NavlinkItemProps{
     setIsOpen: React.Dispatch<React.SetStateAction<boolean>>,
 
 }
+
+export interface SettingsModalProps{
+
+    setShowSettings: React.Dispatch<React.SetStateAction<boolean>>
+
+}

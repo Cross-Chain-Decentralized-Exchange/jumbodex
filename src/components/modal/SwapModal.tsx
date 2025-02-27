@@ -8,17 +8,37 @@ import { FaAngleDown } from "react-icons/fa6";
 import Image from 'next/image';
 import { Button } from '../ui/button';
 import { Input } from '../ui/input';
+import SettingsModal from './SettingsModal';
 
 const SwapModal = (): React.JSX.Element => {
 
     const [showDetails, setShowDetails] = useState<boolean>(false);
+    const [showSetings, setShowSettings] = useState<boolean>(false);
 
     return (
         <div className="relative min-h-[37rem] max-w-[35rem] w-full rounded-2xl flex items-center justify-center gap-5 text-white flex-col px-6 py-4 shadow-custom">
 
+            {
+
+                showSetings && 
+                
+
+                <div className='absolute z-10'>
+
+                    <SettingsModal
+
+                        setShowSettings={setShowSettings}
+
+                    />
+
+                </div>
+
+
+            }
+
 
             <div className='flex justify-end w-full px-1'>
-                <GiSettingsKnobs className='rotate-90 cursor-pointer' size={20} />
+                <GiSettingsKnobs className='rotate-90 cursor-pointer' size={20} onClick={() => setShowSettings(true)} />
             </div>
 
             <div className='flex items-center justify-center gap-7 flex-col w-full bg-[#0F0F0F] p-5 rounded-xl'>
@@ -31,8 +51,7 @@ const SwapModal = (): React.JSX.Element => {
                 <div className='flex items-center justify-between w-full'>
 
                     <span className='text-2xl text-white font-semibold'>JNFTC</span>
-                    {/* <span className='text-2xl text-white font-semibold'>10</span> */}
-                    <Input className='w-[5rem] h-[2rem] bg-transparent text-white'/>
+                    <Input className='w-[5rem] h-[2rem] bg-transparent text-white' />
 
                 </div>
                 <div className='flex items-center justify-between w-full'>
@@ -70,8 +89,7 @@ const SwapModal = (): React.JSX.Element => {
                 <div className='flex items-center justify-between w-full'>
 
                     <span className='text-2xl text-white font-semibold'>USDT</span>
-                    {/* <span className='text-2xl text-white font-semibold'>10</span> */}
-                    <Input className='w-[5rem] h-[2rem] bg-transparent text-white'/>
+                    <Input className='w-[5rem] h-[2rem] bg-transparent text-white' />
 
                 </div>
                 <div className='flex items-center justify-between w-full'>
