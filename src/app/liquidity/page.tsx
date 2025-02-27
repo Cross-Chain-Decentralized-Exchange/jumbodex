@@ -1,0 +1,38 @@
+"use client"
+
+import LiquidityModal from '@/components/modal/LiquidityModal'
+import PositionModal from '@/components/modal/PositionModal';
+import React, { useState } from 'react'
+
+const page = (): React.JSX.Element => {
+
+  const [changePage, setChangePage] = useState<number>(0);
+
+  return (
+    <div className='flex items-center justify-center mt-20 flex-col gap-7 mx-5 mb-40'>
+
+      <div className='flex items-center justify-center gap-5'>
+
+        <span className={`text-3xl ${changePage === 0 ? "text-[#7C35C5] border-[#7C35C5]" : "text-white border-white"} border-b-2 pb-2 cursor-pointer`} onClick={() => setChangePage(0)}>Liquidity</span>
+        <span className={`text-3xl ${changePage === 1 ? "text-[#7C35C5] border-[#7C35C5]" : "text-white border-white"}  border-b-2 pb-2 cursor-pointer`} onClick={() => setChangePage(1)}>Your Position</span>
+
+      </div>
+
+      {
+
+        changePage === 0 ?
+
+          <LiquidityModal />
+
+          :
+
+          <PositionModal />
+
+      }
+
+
+    </div>
+  )
+}
+
+export default page

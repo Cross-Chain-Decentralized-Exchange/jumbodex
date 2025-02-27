@@ -1,0 +1,137 @@
+"use client"
+
+import React, { useState } from 'react'
+import { Button } from '../ui/button';
+import { FaAngleDown } from 'react-icons/fa6';
+import { Input } from '../ui/input';
+
+
+const LiquidityModal = (): React.JSX.Element => {
+    const [showDetails, setShowDetails] = useState<boolean>(false);
+
+    return (
+        <div className="min-h-[37rem] max-w-[35rem] w-full rounded-2xl flex items-center justify-center gap-3 flex-col px-6 py-4 shadow-custom">
+
+
+            <div className='flex items-center justify-center gap-3 flex-col w-full'>
+
+                <div className='flex justify-start w-full'>
+                    <span className='text-2xl text-white font-normal p-6'>
+                        Deposit Amount
+                    </span>
+                </div>
+                <div className='flex items-center justify-between w-full p-6'>
+
+                    <span className='text-2xl text-white font-semibold'>JNFTC</span>
+
+                    <div>
+                    <span className='text-2xl text-white font-medium'>Balance: </span>
+                    <span className='text-2xl text-white font-medium'>1034</span>
+
+                    </div>
+
+                </div>
+                <div className='flex items-end justify-end w-full flex-col bg-[#0F0F0F] p-5 rounded-xl gap-3'>
+
+                    <Input className='w-[5rem] h-[2rem] bg-transparent text-white' type='number'/>
+                    <span className='text-2xl text-white font-medium'>Max</span>
+
+                </div>
+
+            </div>
+
+            <div className='flex items-center justify-center gap-4 flex-col w-full'>
+
+                <div className='flex items-center justify-between w-full p-6'>
+
+                    <span className='text-2xl text-white font-semibold'>USDT</span>
+
+                    <div>
+
+                        <span className='text-2xl text-white font-medium'>Balance: </span>
+                        <span className='text-2xl text-white font-medium'>10</span>
+
+                    </div>
+
+
+                </div>
+                <div className='flex justify-end items-end w-full flex-col gap-3 bg-[#0F0F0F] p-5 rounded-xl'>
+
+                    <Input className='w-[5rem] h-[2rem] bg-transparent text-white' type='number'/>
+                    <span className='text-2xl text-white font-medium'>Max</span>
+
+                </div>
+
+            </div>
+
+
+            <div className='flex items-center justify-center w-full py-2 gap-3 flex-col rounded-xl'>
+
+                <div className='flex items-center justify-between w-full px-5'>
+
+
+                    <span className='text-xl text-white font-semibold'>Slippage</span>
+
+                    <div className='flex items-center justify-center gap-2'>
+                        <span className='text-white text-lg'>0.5%</span>
+                        <FaAngleDown className={`text-white cursor-pointer ${showDetails ? "transition transform duration-150 ease-in rotate-180" : "transition transform ease-out duration-300 rotate-0"}`} size={20} onClick={() => setShowDetails(!showDetails)} />
+
+                    </div>
+
+                </div>
+
+                {
+
+                    showDetails &&
+                    (<div className='flex items-center justify-center w-full flex-col gap-2 bg-[#0F0F0F] m-5 px-5 py-2 rounded-xl'>
+
+                        <div className='flex justify-start w-full mb-5'>
+
+                            <span className='text-white text-lg font-medium'>Prices And Pool Share</span>
+
+                        </div>
+                        <div className='flex items-center justify-between w-full mb-1'>
+
+                            <span className='text-white text-lg font-normal'>JNFTC per USDT</span>
+                            <span className='text-white text-lg font-normal'>0.001JNFTC</span>
+
+                        </div>
+
+                            <div className='h-[1px] w-full bg-slate-700'></div>
+
+                        <div className='flex items-center justify-between w-full mb-1'>
+
+                            <span className='text-white text-lg font-normal'>USDT per JNFTC</span>
+                            <span className='text-white text-lg font-normal'>25.77USDT</span>
+
+                        </div>
+
+                        <div className='h-[1px] w-full bg-slate-700'></div>
+                        <div className='flex items-center justify-between w-full mt-1'>
+
+                            <span className='text-white text-lg font-normal'>No. Of LP Tokens</span>
+                            <span className='text-white text-lg font-normal'>92LP</span>
+
+                        </div>
+
+
+                    </div>)
+
+                }
+
+
+
+            </div>
+
+            <div className='flex items-center justify-center mb-2 mt-5'>
+
+                <Button variant={"custom"} size={"custom"} className='bg-[#7C35C5] border-none w-[13rem] text-2xl'>Add Liquidity</Button>
+
+            </div>
+
+
+        </div>
+    )
+}
+
+export default LiquidityModal

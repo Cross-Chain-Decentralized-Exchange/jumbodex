@@ -1,7 +1,7 @@
 import SwapModal from '@/components/modal/SwapModal'
 import React from 'react'
 
-const page = () => {
+const page = (): React.JSX.Element => {
   return (
     <div className='flex items-center justify-center mt-20 gap-8 flex-col mx-5 mb-40'>
 
