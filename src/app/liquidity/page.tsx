@@ -11,10 +11,10 @@ const page = (): React.JSX.Element => {
   return (
     <div className='flex items-center justify-center mt-20 flex-col gap-7 mx-5 mb-40'>
 
-      <div className='flex items-center justify-center gap-5'>
+      <div className='flex items-center justify-center gap-20'>
 
-        <span className={`text-3xl ${changePage === 0 ? "text-[#7C35C5] border-[#7C35C5]" : "text-white border-white"} border-b-2 pb-2 cursor-pointer`} onClick={() => setChangePage(0)}>Liquidity</span>
-        <span className={`text-3xl ${changePage === 1 ? "text-[#7C35C5] border-[#7C35C5]" : "text-white border-white"}  border-b-2 pb-2 cursor-pointer`} onClick={() => setChangePage(1)}>Your Position</span>
+        <span className={`text-3xl ${changePage === 0 ? "text-[#7C35C5] border-[#7C35C5] font-semibold" : "text-white border-white font-normal"} border-b-2 pb-2 cursor-pointer`} onClick={() => setChangePage(0)}>Liquidity</span>
+        <span className={`text-3xl ${changePage === 1 ? "text-[#7C35C5] border-[#7C35C5] font-semibold" : "text-white border-white font-normal"}  border-b-2 pb-2 cursor-pointer`} onClick={() => setChangePage(1)}>Your Position</span>
 
       </div>
 

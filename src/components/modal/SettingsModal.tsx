@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
 
-import { RxCross2 } from "react-icons/rx";
 import { FaAngleDown } from "react-icons/fa6";
+import { ImCross } from "react-icons/im";
 import { Button } from '../ui/button';
 import { SettingsModalProps } from '@/types/types';
 
@@ -14,14 +14,14 @@ const SettingsModal: React.FC<SettingsModalProps> = ({ setShowSettings }): React
 
         <>
 
-         <div className='fixed inset-0 bg-black opacity-30 z-10'></div>
+         <div className='fixed inset-0 bg-black opacity-80 z-10'></div>
 
-            <div className='z-50 relative min-h-[22rem] min-w-[35rem] w-full rounded-xl bg-[#EDDBFF] flex items-center justify-center flex-col gap-5 p-5'>
+            <div className='z-50 relative min-h-[22rem] min-w-[28rem] w-full rounded-xl bg-[#EDDBFF] flex items-center justify-center flex-col gap-5 p-7'>
 
-                <div className='flex items-center justify-between w-full'>
+                <div className='flex items-center justify-between w-full mb-10'>
 
                     <span className='text-black text-2xl font-semibold'>Settings </span>
-                    <RxCross2 size={25} className='text-black cursor-pointer' onClick={() => setShowSettings(false)} />
+                    <ImCross size={15} className='text-black cursor-pointer' onClick={() => setShowSettings(false)} />
 
                 </div>
 

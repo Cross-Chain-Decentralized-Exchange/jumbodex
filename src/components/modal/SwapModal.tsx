@@ -51,7 +51,7 @@ const SwapModal = (): React.JSX.Element => {
                 <div className='flex items-center justify-between w-full'>
 
                     <span className='text-2xl text-white font-semibold'>JNFTC</span>
-                    <Input className='w-[5rem] h-[2rem] bg-transparent text-white' />
+                    <Input className='w-[5rem] h-[2rem] bg-transparent text-white border-none' />
 
                 </div>
                 <div className='flex items-center justify-between w-full'>
@@ -89,7 +89,7 @@ const SwapModal = (): React.JSX.Element => {
                 <div className='flex items-center justify-between w-full'>
 
                     <span className='text-2xl text-white font-semibold'>USDT</span>
-                    <Input className='w-[5rem] h-[2rem] bg-transparent text-white' />
+                    <Input className='w-[5rem] h-[2rem] bg-transparent text-white border-none' />
 
                 </div>
                 <div className='flex items-center justify-between w-full'>

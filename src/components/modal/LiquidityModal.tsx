@@ -25,15 +25,15 @@ const LiquidityModal = (): React.JSX.Element => {
                     <span className='text-2xl text-white font-semibold'>JNFTC</span>
 
                     <div>
-                    <span className='text-2xl text-white font-medium'>Balance: </span>
-                    <span className='text-2xl text-white font-medium'>1034</span>
+                        <span className='text-2xl text-white font-medium'>Balance: </span>
+                        <span className='text-2xl text-white font-medium'>1034</span>
 
                     </div>
 
                 </div>
                 <div className='flex items-end justify-end w-full flex-col bg-[#0F0F0F] p-5 rounded-xl gap-3'>
 
-                    <Input className='w-[5rem] h-[2rem] bg-transparent text-white' type='number'/>
+                    <Input className='w-[5rem] h-[2rem] bg-transparent text-white border-none' type='number' />
                     <span className='text-2xl text-white font-medium'>Max</span>
 
                 </div>
@@ -57,7 +57,7 @@ const LiquidityModal = (): React.JSX.Element => {
                 </div>
                 <div className='flex justify-end items-end w-full flex-col gap-3 bg-[#0F0F0F] p-5 rounded-xl'>
 
-                    <Input className='w-[5rem] h-[2rem] bg-transparent text-white' type='number'/>
+                    <Input className='w-[5rem] h-[2rem] bg-transparent text-white border-none' type='number' />
                     <span className='text-2xl text-white font-medium'>Max</span>
 
                 </div>
@@ -70,7 +70,7 @@ const LiquidityModal = (): React.JSX.Element => {
                 <div className='flex items-center justify-between w-full px-5'>
 
 
-                    <span className='text-xl text-white font-semibold'>Slippage</span>
+                    <span className='text-xl text-white font-semibold'>Fees</span>
 
                     <div className='flex items-center justify-center gap-2'>
                         <span className='text-white text-lg'>0.5%</span>
@@ -83,42 +83,56 @@ const LiquidityModal = (): React.JSX.Element => {
                 {
 
                     showDetails &&
-                    (<div className='flex items-center justify-center w-full flex-col gap-2 bg-[#0F0F0F] m-5 px-5 py-2 rounded-xl'>
 
-                        <div className='flex justify-start w-full mb-5'>
+                    (
 
-                            <span className='text-white text-lg font-medium'>Prices And Pool Share</span>
+                        // <div className='flex justify-start w-full bg-[#0F0F0F] flex-row gap-3 my-5 p-3'>
+                        <div className='flex justify-start w-full  flex-row gap-3 my-5 p-3'>
 
-                        </div>
-                        <div className='flex items-center justify-between w-full mb-1'>
-
-                            <span className='text-white text-lg font-normal'>JNFTC per USDT</span>
-                            <span className='text-white text-lg font-normal'>0.001JNFTC</span>
+                            <Button variant={"custom2"} size={"custom2"}>0.1%</Button>
+                            <Button variant={"custom2"} size={"custom2"}>0.5%</Button>
+                            <Button variant={"custom2"} size={"custom2"}>1%</Button>
 
                         </div>
 
-                            <div className='h-[1px] w-full bg-slate-700'></div>
-
-                        <div className='flex items-center justify-between w-full mb-1'>
-
-                            <span className='text-white text-lg font-normal'>USDT per JNFTC</span>
-                            <span className='text-white text-lg font-normal'>25.77USDT</span>
-
-                        </div>
-
-                        <div className='h-[1px] w-full bg-slate-700'></div>
-                        <div className='flex items-center justify-between w-full mt-1'>
-
-                            <span className='text-white text-lg font-normal'>No. Of LP Tokens</span>
-                            <span className='text-white text-lg font-normal'>92LP</span>
-
-                        </div>
-
-
-                    </div>)
+                    )
+                   
 
                 }
 
+                <div className='flex items-center justify-center w-full flex-col gap-2 bg-[#0F0F0F] m-5 px-5 py-2 rounded-xl'>
+
+                    <div className='flex justify-start w-full mb-5'>
+
+                        <span className='text-white text-lg font-medium'>Prices And Pool Share</span>
+
+                    </div>
+                    <div className='flex items-center justify-between w-full mb-1'>
+
+                        <span className='text-white text-lg font-normal'>JNFTC per USDT</span>
+                        <span className='text-white text-lg font-normal'>0.001JNFTC</span>
+
+                    </div>
+
+                    <div className='h-[1px] w-full bg-slate-700'></div>
+
+                    <div className='flex items-center justify-between w-full mb-1'>
+
+                        <span className='text-white text-lg font-normal'>USDT per JNFTC</span>
+                        <span className='text-white text-lg font-normal'>25.77USDT</span>
+
+                    </div>
+
+                    <div className='h-[1px] w-full bg-slate-700'></div>
+                    <div className='flex items-center justify-between w-full mt-1'>
+
+                        <span className='text-white text-lg font-normal'>No. Of LP Tokens</span>
+                        <span className='text-white text-lg font-normal'>92LP</span>
+
+                    </div>
+
+
+                </div>
 
 
             </div>
