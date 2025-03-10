@@ -26,7 +26,14 @@ const Navlinks: NavlinksProps[] = [
         title: "Liquidity",
         href: "/liquidity"
 
-    }
+    },
+
+    {
+
+        title: "Trade",
+        href: "/trade"
+
+    },
 
 ]
 
