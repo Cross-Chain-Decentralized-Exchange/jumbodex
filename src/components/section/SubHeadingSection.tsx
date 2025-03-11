@@ -1,0 +1,176 @@
+"use client"
+
+import React, { useEffect, useState } from 'react'
+
+import { X } from 'lucide-react';
+import { Button } from '../ui/button';
+
+
+import { unStake } from '@/constants/writeFunctions';
+
+import { useAccount } from 'wagmi';
+import { toast } from 'react-toastify';
+import { ethers } from 'ethers';
+import Link from 'next/link';
+import { CONTRACT_ADDRESS } from '@/constants/readFunctions';
+import { ABI } from '@/utils/config/abi';
+import { SubHeadingProps } from '@/types/types';
+
+
+
+const SubHeadingSection: React.FC<SubHeadingProps> = ({ totalStakedAmount, lockedAmount }): React.JSX.Element => {
+
+    const { address } = useAccount();
+
+    const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
+
+
+    const [tokenAmount, setTokenAmount] = useState<number>();
+
+    const [availableTokenAmount, setAvailableTokenAmount] = useState<number>();
+
+
+    const unstakeTokens = async () => {
+
+        try {
+
+            if (!tokenAmount || tokenAmount! <= 0 || tokenAmount! > availableTokenAmount!) return toast.error("Please Enter A Valid Amount");
+
+            const reciept = await unStake(ethers.parseUnits(tokenAmount!.toString()), address!, CONTRACT_ADDRESS, ABI);
+
+            if (!reciept?.hash) return toast.error("Failed to unstake the tokens");
+
+            toast.success(`${tokenAmount} JNFTC Unstaked Successfully`);
+
+            console.log(reciept);
+
+            setIsModalOpen(false);
+
+        } catch (error) {
+
+            console.log(error)
+
+        }
+
+    }
+
+    const caculateAvaiableTokens = async () => {
+
+        const availableAmount = totalStakedAmount - lockedAmount;
+        setAvailableTokenAmount(availableAmount);
+
+    }
+
+    useEffect(() => {
+
+        caculateAvaiableTokens();
+
+    })
+
+    return (
+
+        <div className='flex items-center justify-center'>
+
+            <div className='flex items-center justify-end gap-10 py-5 lg:py-0'>
+
+                <button className='text-[16px] border-b-2 border-[#C980FF] text-[#C980FF]' onClick={() => setIsModalOpen(true)}>Unstake</button>
+
+            </div>
+
+            {isModalOpen &&
+                (<>
+
+                    <div className='fixed inset-0 flex items-center justify-center bg-black bg-opacity-30 z-10'></div>
+                    <div className='fixed z-20 inset-0 flex items-center justify-center flex-col mx-9 md:mx-0'>
+
+                        <span className='text-white max-w-[21rem] w-full flex items-center justify-end'>
+
+                            <X size={40} onClick={() => setIsModalOpen(false)} className='cursor-pointer' />
+                        </span>
+
+                        <div className='max-w-[20rem] w-full p-6 mx-auto rounded-xl bg-white flex items-center justify-center flex-col shadow-lg'>
+
+                            {
+
+                                availableTokenAmount! > 0 ?
+
+                                    <>
+
+                                        <div>
+                                            <span className='text-black text-[12px]'>Avaiable Tokens For Unstake {availableTokenAmount} JNFTC</span>
+                                        </div>
+
+                                        <div>
+
+                                            <input
+
+                                                placeholder='Enter Token Amount'
+                                                type='number'
+                                                onChange={(e) => setTokenAmount(Number(e.target.value))}
+                                                style={{
+                                                    border: 'none',
+                                                    borderBottom: '2px solid',
+                                                    borderImage: 'linear-gradient(to right, #7E97FF, #C980FF) 1',
+                                                    boxSizing: 'border-box',
+                                                    padding: '0.75rem',
+                                                    marginBottom: '1rem',
+                                                    width: '100%',
+                                                    color: 'black',
+                                                    backgroundColor: 'transparent',
+
+                                                }}
+
+                                                className='border-none focus:outline-none focus:ring-0 '
+
+                                            />
+                                            <div className='flex items-center justify-center'>
+
+                                                <Button
+                                                    className=" bg-gradient-to-r from-[#7E97FF] to-[#C980FF] md:w-[169px] w-[130px] rounded-[5px] font-semibold"
+                                                    variant={"default"}
+                                                    onClick={unstakeTokens}
+                                                >
+                                                    Unstake Tokens
+                                                </Button>
+
+                                            </div>
+
+                                        </div>
+
+
+                                    </>
+
+                                    :
+
+                                    lockedAmount > 0 ?
+
+                                        (<div className='text-center'>
+
+                                            <span className='text-2xl text-black'>Staking Period Is Not Over Yet</span>
+
+                                        </div>)
+
+                                        :
+
+                                        (<div className='text-center'>
+
+                                            <span className='text-xl text-black'>Bhai Phle Stake To Karle <br /><Link className='underline text-blue-600' href={"/trade"}>Ye Le Link</Link></span>
+
+                                        </div>)
+
+                            }
+
+                        </div>
+
+
+                    </div>
+
+                </>)
+            }
+
+        </div>
+    )
+}
+
+export default SubHeadingSection
+

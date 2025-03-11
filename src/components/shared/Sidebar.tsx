@@ -35,6 +35,15 @@ const Navlinks: NavlinksProps[] = [
 
     },
 
+    {
+
+        title: "Dashboard",
+        href: "/dashboard"
+
+    },
+
+
+
 ]
 
 

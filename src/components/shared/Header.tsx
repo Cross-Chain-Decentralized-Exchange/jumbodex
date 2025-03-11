@@ -50,6 +50,7 @@ const Header = (): React.JSX.Element => {
                     <Link href={"/swap"}><Button variant={"custom"} size={"custom"} className={`${pathName === "/swap" ? "bg-[#7c35c5] border-none hidden" : ""}`}>Swap</Button></Link>
                     <Link href={"/liquidity"}><Button variant={"custom"} size={"custom"} className={`${pathName === "/liquidity" ? "bg-[#7c35c5] border-none hidden" : ""}`}>Liquidity</Button></Link>
                     <Link href={"/trade"}><Button variant={"custom"} size={"custom"} className={`${pathName === "/trade" ? "bg-[#7c35c5] border-none hidden" : ""}`}>Trade</Button></Link>
+                    <Link href={"/dashboard"}><Button variant={"custom"} size={"custom"} className={`${pathName === "/dashboard" ? "bg-[#7c35c5] border-none hidden" : ""}`}>Dashboard</Button></Link>
 
                     </div>
 

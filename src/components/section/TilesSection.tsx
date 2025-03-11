@@ -1,0 +1,170 @@
+"use client"
+
+import React, { useEffect, useState } from 'react'
+import { getTotalStakedAmount, getTotalLockedAmount, getLastClaimedAt, getNextRewardAt, getTotalRewards, CONTRACT_ADDRESS, Abi, ANOTHER_CONTRACT_ADDRESS } from '@/constants/readFunctions'
+import { claimRewards } from '@/constants/writeFunctions'
+import { useAccount } from 'wagmi'
+import { ethers } from 'ethers'
+import { toast } from 'react-toastify'
+import { ABI } from '@/utils/config/abi'
+import { Button } from '../ui/button'
+import { TilesSectionProps } from '@/types/types'
+
+
+
+const TilesSection: React.FC<TilesSectionProps> = ({ lockedAmount, setLockedAmount, totalStakedAmount, setTotalStakedAmount }) => {
+    const { address } = useAccount();
+
+    const [lastClaimDate, setLastClaimDate] = useState<string>();
+    const [nextRewardAt, setNextRewardAt] = useState<string>();
+    const [rewardAmount, setRewardAmount] = useState<number>();
+
+    useEffect(() => {
+        const intervalId = setInterval(() => {
+            if (address) {
+                fetchData();
+            }
+        }, 10000); 
+
+        fetchData();
+
+        return () => {
+            clearInterval(intervalId);
+        }
+    }, [address]);
+
+    const fetchData = async () => {
+        try {
+            await getStakedAmount();
+            await getLockedAmount();
+            await getLastClaimDate();
+            await getNextRewardDate();
+            await getTotalUserRewards();
+        } catch (error) {
+            console.error("Error fetching data:", error);
+        }
+    }
+
+    const getStakedAmount = async () => {
+        try {
+            
+            const stakedAmount = await getTotalStakedAmount(address!, CONTRACT_ADDRESS, ABI as []);
+            setTotalStakedAmount(Number(ethers.formatEther(stakedAmount)));
+
+        } catch (error) {
+            console.log("Error fetching staked amount:", error);
+        }
+    }
+
+    const getLockedAmount = async () => {
+        try {
+            
+            const lockedAmount = await getTotalLockedAmount(address!, CONTRACT_ADDRESS, ABI as []);
+
+            setLockedAmount(Number(ethers.formatEther(lockedAmount)));
+
+        } catch (error) {
+            console.log("Error fetching locked amount:", error);
+        }
+    }
+
+    const getLastClaimDate = async () => {
+        try {
+            const lastClaimedDate = await getLastClaimedAt(address!, CONTRACT_ADDRESS , ABI as []);
+            const date = new Date(Number(lastClaimedDate) * 1000).toLocaleDateString("en-GB");
+            setLastClaimDate(date);
+        } catch (error) {
+            console.log("Error fetching last claim date:", error);
+        }
+    }
+
+    const getNextRewardDate = async () => {
+        try {
+            const nextRewardDate = await getNextRewardAt(address!, CONTRACT_ADDRESS, ABI as []);
+            const date = new Date(Number(nextRewardDate) * 1000).toLocaleDateString("en-GB");
+            setNextRewardAt(date);
+        } catch (error) {
+            console.log("Error fetching next reward date:", error);
+        }
+    }
+
+    const getTotalUserRewards = async () => {
+        try {
+            
+            const amount = await getTotalRewards(address!, CONTRACT_ADDRESS , ABI as []);
+            const totalAmount = Number(ethers.formatEther(amount));
+
+            setRewardAmount(Number(totalAmount.toString().slice(0,6)));
+
+        } catch (error) {
+            console.log("Error fetching total rewards:", error);
+        }
+    }
+
+    const claimUserRewards = async () => {
+        try {
+            const receipt1 = await claimRewards(address!, CONTRACT_ADDRESS, ABI as []);
+
+            if (receipt1?.hash) {
+                toast.success("Rewards has been claimed successfully");
+                console.log(receipt1);
+
+            } else {
+                toast.error("Failed to claim the rewards");
+            }
+        } catch (error) {
+            console.log("Error claiming rewards:", error);
+        }
+    }
+
+    return (
+        <div className='flex items-center justify-center flex-col w-full h-full lg:max-w-[648px] lg:max-h-[900px] gap-10'>
+            <div className='flex items-center justify-around h-[150px] w-full bg-[#9691911A] px-5 gap-5 md:gap-0'>
+                <div className='flex items-center justify-center flex-col'>
+                    <span className='text-[16px] font-light text-center text-white'>Total Staked Amount:</span>
+                    <span className='text-[20px] font-bold text-center text-[#C980FF] w-full'>{`${totalStakedAmount?.toString().slice(0, 10) ?? 0} JNFTC`}</span>
+                </div>
+
+                <div className='h-full w-[2px] opacity-40 bg-slate-600'></div>
+
+                <div className='flex items-center justify-center flex-col'>
+                    <span className='text-[16px] font-light text-center text-white'>Total Locked Amount:</span>
+                    <span className='text-[20px] font-bold text-center text-[#C980FF] w-full'>{`${lockedAmount?.toString() ?? 0} JNFTC`}</span>
+                </div>
+            </div>
+
+            <div className='flex items-center justify-center flex-row flex-wrap sm:flex-nowrap sm:gap-8 gap-12 min-h-[220px] h-full md:h-[220px] w-full lg:max-w-[648px]'>
+                <div className='flex items-center justify-center flex-col bg-[#9691911A] min-h-[150px] h-full w-[43%] max-w-[50%] px-5'>
+                    <span className='md:text-[16px] text-[14px]  font-light w-full text-center text-white'>Last Claimed At:</span>
+                    <span className='md:text-[20px] text-[14px] font-semibold  md:font-bold text-center w-full text-white'>{lastClaimDate ?? "Fetching..."}</span>
+                </div>
+
+                <div className='flex items-center justify-center flex-col bg-[#9691911A] min-h-[150px] h-full w-[43%] max-w-[50%] px-5'>
+                    <span className='md:text-[16px] text-[14px] font-light w-full text-center text-white'>Next Reward At:</span>
+
+                    {
+                        totalStakedAmount > 0 ? 
+                        <span className='md:text-[20px] text-[14px] font-bold  text-center w-full text-white'>{nextRewardAt ?? "Fetching..."}</span>
+                        :
+                        <span className='md:text-[20px] text-[14px] font-bold  text-center w-full text-white'>{"Stake First"}</span>
+
+
+                    }
+                </div>
+
+                <div className='flex items-center justify-center flex-col bg-[#9691911A] min-h-[150px] h-full w-[43%] max-w-[50%] gap-5 px-2'>
+                    <div className='flex items-center justify-start flex-col w-full'>
+                        <span className='md:text-[16px] text-[14px] font-light w-full text-center text-white'>Available Rewards:</span>
+                        <span className='md:text-[20px] text-[14px] font-bold text-center w-full text-[#C980FF]'>{`${rewardAmount! ?? 0} JNFTC`}</span>
+                    </div>
+
+                    <div className='flex items-center justify-center w-full'>
+                        <Button variant={"custom"} size={"custom"} className='max-w-[12rem] w-full text-[#C980FF] border border-[#C980FF]' onClick={claimUserRewards} disabled={!rewardAmount}>Claim Rewards</Button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    )
+}
+
+export default TilesSection;
