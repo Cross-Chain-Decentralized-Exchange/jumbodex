@@ -159,7 +159,7 @@ const TilesSection: React.FC<TilesSectionProps> = ({ lockedAmount, setLockedAmou
                     </div>
 
                     <div className='flex items-center justify-center w-full'>
-                        <Button variant={"custom"} size={"custom"} className='max-w-[12rem] w-full text-[#C980FF] border border-[#C980FF]' onClick={claimUserRewards} disabled={!rewardAmount}>Claim Rewards</Button>
+                        <Button variant={"custom"} size={"custom"} className='max-w-[12rem] w-full text-[#C980FF] border border-[#C980FF] disabled:opacity-50' onClick={claimUserRewards} disabled={!rewardAmount}>Claim Rewards</Button>
                     </div>
                 </div>
             </div>

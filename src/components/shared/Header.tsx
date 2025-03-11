@@ -62,7 +62,7 @@ const Header = (): React.JSX.Element => {
 
                         isConnected ?
 
-                            <Button variant={"custom"} size={"custom"} className='w-[13rem] h-[3rem]' onClick={() => disconnect()}>Disconnect Wallet</Button>
+                            <Button variant={"custom"} size={"custom"} className='w-[10rem] h-[3rem]' onClick={() => disconnect()}>Disconnect</Button>
                             :
                             <ConnectWallet/>
                         

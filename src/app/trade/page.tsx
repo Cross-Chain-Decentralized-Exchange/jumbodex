@@ -9,7 +9,7 @@ const page = (): React.JSX.Element => {
     const [activeTab, setActiveTab] = useState<number>(0);
 
     return (
-        <div className='flex items-center justify-center gap-10 flex-col mt-20 mb-40 mx-5 md:mx-0'>
+        <div className='flex items-center justify-center gap-10 flex-col mt-20 mb-40 mx-10 md:mx-0'>
 
             <div className='flex items-center justify-center flex-row gap-20'>
 

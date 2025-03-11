@@ -71,7 +71,7 @@ const StakeModal = (): React.JSX.Element => {
                     <div className='flex items-center justify-between w-full mb-1'>
 
                         <span className='text-white text-lg font-normal'>JNFTC In Wallet</span>
-                        <span className='text-white text-lg font-normal'>25.77USDT</span>
+                        <span className='text-white text-lg font-normal'>25.77JNFTC</span>
 
                     </div>
 
