@@ -30,7 +30,7 @@ const Header = (): React.JSX.Element => {
 
             <div className='flex items-center justify-between min-h-[10rem] max-w-[120rem] w-full px-5'>
 
-                <div className='flex items-center justify-center gap-8 h-full'>
+                {/* <div className='flex items-center justify-center gap-8 h-full'> */}
 
                     <div className='flex items-center justify-center'>
 
@@ -46,15 +46,28 @@ const Header = (): React.JSX.Element => {
                     </div>
 
 
-                    <div className='md:flex items-center justify-center gap-8 h-full hidden'>
+                    {/* <div className='md:flex items-center justify-center gap-8 h-full hidden'>
                     <Link href={"/swap"}><Button variant={"custom"} size={"custom"} className={`${pathName === "/swap" ? "bg-[#7c35c5] border-none hidden" : ""}`}>Swap</Button></Link>
                     <Link href={"/liquidity"}><Button variant={"custom"} size={"custom"} className={`${pathName === "/liquidity" ? "bg-[#7c35c5] border-none hidden" : ""}`}>Liquidity</Button></Link>
                     <Link href={"/trade"}><Button variant={"custom"} size={"custom"} className={`${pathName === "/trade" ? "bg-[#7c35c5] border-none hidden" : ""}`}>Trade</Button></Link>
                     <Link href={"/dashboard"}><Button variant={"custom"} size={"custom"} className={`${pathName === "/dashboard" ? "bg-[#7c35c5] border-none hidden" : ""}`}>Dashboard</Button></Link>
 
+                    </div> */}
+
+                    <div className='max-w-[33rem] w-full h-[5rem] bg-[#7C35C566] bg-opacity-70 rounded-lg hidden md:flex items-center justify-center'>
+
+                        <ul className='flex items-center justify-center flex-row gap-8'>
+
+                            <Link href={"/swap"}><li className='text-2xl text-white font-semibold cursor-pointer'>Swap</li></Link>
+                            <Link href={"/liquidity"}><li className='text-2xl text-white font-semibold cursor-pointer'>Liquidity</li></Link>
+                            <Link href={"/trade"}><li className='text-2xl text-white font-semibold cursor-pointer'>Trade</li></Link>
+                            <Link href={"/dashboard"}><li className='text-2xl text-white font-semibold cursor-pointer'>Dashboard</li></Link>
+
+                        </ul>
+
                     </div>
 
-                </div>
+                {/* </div> */}
 
                 <div className='flex items-center justify-center gap-3'>
 
