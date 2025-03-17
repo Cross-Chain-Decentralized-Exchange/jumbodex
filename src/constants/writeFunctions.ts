@@ -1,3 +1,4 @@
+import { ethers } from "ethers";
 import { getContractInstance } from "./readFunctions";
 
 export const claimRewards = async(userAddress: `0x${string}`, contractAddress: `0x${string}`, abi: {}) => {
@@ -58,6 +59,24 @@ export const unStake = async(amount: bigint , userAddress: `0x${string}`, contra
         console.log(receipt);
 
         return receipt;
+
+    } catch (error) {
+
+        console.log(error);
+        
+    }
+
+}
+
+export const stake = async(amount: bigint, contractAddress: `0x${string}`, Abi: {}) => {
+
+    try {
+        
+        const contract = await getContractInstance(contractAddress, Abi as []);
+
+        const reciept = await contract?.stake({value: ethers?.parseUnits(amount.toString())});
+
+        return reciept;
 
     } catch (error) {
 

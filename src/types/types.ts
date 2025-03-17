@@ -1,5 +1,3 @@
-import exp from "constants"
-
 export interface SidebarProps{
 
     open: boolean,
@@ -42,9 +40,26 @@ export interface TilesSectionProps {
 
 }
 
-export type TransactionDetailsProps = {
+export interface TransactionDetailsProps {
 
   amount: string,
   time: string,
+
+}
+
+export interface UnstakeModalProps {
+
+    availableTokenAmount: number,
+    setAvailableTokenAmount: React.Dispatch<React.SetStateAction<number>>,
+    totalStakedAmount: number,
+    lockedAmount: number,
+    rewardAmount: number,
+
+}
+
+export interface StakeModalProps {
+
+    totalStakedAmount: number,
+    rewardRate: number
 
 }

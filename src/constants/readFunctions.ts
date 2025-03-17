@@ -15,20 +15,10 @@ export const getContractInstance = async(contractAddress: `0x${string}`, abi:[])
 
     try {
         
-        // const provider = new ethers.JsonRpcProvider("https://rpcnode.jumbochain.org");
         const provider = new ethers.BrowserProvider(window?.ethereum);
-
-        // const feeData = await provider?.getFeeData();
-
-        // console.log("The Fee Data is" , feeData);
-
-        // console.log("The provider is" , provider);
 
         const signer = await provider.getSigner();
 
-        // console.log("The Signer is" , signer);
-
-        // return new ethers.Contract(CONTRACT_ADDRESS , Abi , signer);
         return new ethers.Contract(contractAddress , abi , signer);
 
     } catch (error) {
@@ -278,6 +268,24 @@ export const getAllNotifications = async(userAddress: `0x${string}`, contractAdd
         // console.log(allNotifications);
 
         return allNotifications;
+
+    } catch (error) {
+
+        console.log(error);
+        
+    }
+
+}
+
+export const getRewardRatePerYear = async() => {
+
+    try {
+        
+        const contract = await getContractInstance(CONTRACT_ADDRESS, ABI as []);
+
+        const rewardRate = await contract?.rewardRatePerYear();
+
+        return rewardRate;
 
     } catch (error) {
 

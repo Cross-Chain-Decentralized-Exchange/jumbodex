@@ -1,12 +1,60 @@
 "use client"
 
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 import { Button } from '../ui/button';
 import { Input } from '../ui/input';
+import { unStake } from '@/constants/writeFunctions';
+import { ethers } from 'ethers';
+import { useAccount, useBalance } from 'wagmi';
+import { CONTRACT_ADDRESS } from '@/constants/readFunctions';
+import { ABI } from '@/utils/config/abi';
+import { UnstakeModalProps } from '@/types/types';
+import { errorMsg, formatBalance, successMsg } from '@/utils/utilities/utilities';
 
 
-const UnstakeModal = (): React.JSX.Element => {
+const UnstakeModal: React.FC<UnstakeModalProps> = ({availableTokenAmount, setAvailableTokenAmount, lockedAmount, totalStakedAmount, rewardAmount}): React.JSX.Element => {
 
+    const {address} = useAccount();
+    const {data: balance, isFetched} = useBalance({address: address});
+
+    const [tokenAmount, setTokenAmount] = useState<number>();
+
+    const unstakeTokens = async () => {
+
+        try {
+
+            if (!tokenAmount || tokenAmount! <= 0 || tokenAmount! > availableTokenAmount!) return errorMsg("Please Enter A Valid Amount");
+
+            const reciept = await unStake(ethers.parseUnits(tokenAmount!.toString()), address!, CONTRACT_ADDRESS, ABI);
+
+            if (!reciept?.hash) return errorMsg("Failed to unstake the tokens");
+
+            successMsg(`${tokenAmount} JNFTC Unstaked Successfully`);
+
+            console.log(reciept);
+
+
+        } catch (error) {
+
+            console.log(error)
+
+        }
+
+    }
+
+    const caculateAvaiableTokens = async () => {
+
+        const availableAmount = totalStakedAmount - lockedAmount;
+        setAvailableTokenAmount(availableAmount);
+
+    }
+
+    useEffect(() => {
+
+        caculateAvaiableTokens();
+
+    })
+    
 
     return (
         <div className="min-h-[37rem] max-w-[35rem] w-full rounded-2xl flex items-center justify-center gap-3 flex-col px-6 py-4 shadow-custom">
@@ -24,14 +72,14 @@ const UnstakeModal = (): React.JSX.Element => {
 
                     <div>
                         <span className='text-2xl text-white font-medium'>Balance: </span>
-                        <span className='text-2xl text-white font-medium'>1034</span>
+                        <span className='text-2xl text-white font-medium'>{isFetched && (formatBalance(balance?.value!))}</span>
 
                     </div>
 
                 </div>
                 <div className='flex items-end justify-end w-full flex-col bg-[#0F0F0F] p-5 rounded-xl gap-3'>
 
-                    <Input className='w-[5rem] h-[2rem] bg-transparent text-white border-none' type='number' />
+                    <Input className='w-[5rem] h-[2rem] bg-transparent text-white border-none' type='number' required={true} onChange={(e: React.ChangeEvent<HTMLInputElement>) => setTokenAmount(Number(e?.target?.value))} />
                     <span className='text-2xl text-white font-medium'>Max</span>
 
                 </div>
@@ -52,7 +100,7 @@ const UnstakeModal = (): React.JSX.Element => {
                     <div className='flex items-center justify-between w-full mb-1'>
 
                         <span className='text-white text-lg font-normal'>Your Staked Amount</span>
-                        <span className='text-white text-lg font-normal'>9895JNFTC</span>
+                        <span className='text-white text-lg font-normal'>{totalStakedAmount ?? 0} {balance?.symbol}</span>
 
                     </div>
 
@@ -62,7 +110,7 @@ const UnstakeModal = (): React.JSX.Element => {
                     <div className='flex items-center justify-between w-full mb-1'>
 
                         <span className='text-white text-lg font-normal'>Your Rewards</span>
-                        <span className='text-white text-lg font-normal'>34.43JNFTC</span>
+                        <span className='text-white text-lg font-normal'>{rewardAmount ?? 0} {balance?.symbol}</span>
 
                     </div>
 
@@ -71,7 +119,7 @@ const UnstakeModal = (): React.JSX.Element => {
                     <div className='flex items-center justify-between w-full mb-1'>
 
                         <span className='text-white text-lg font-normal'>JNFTC In Wallet</span>
-                        <span className='text-white text-lg font-normal'>25.77USDT</span>
+                        <span className='text-white text-lg font-normal'>{isFetched && (formatBalance(balance?.value!))} {balance?.symbol}</span>
 
                     </div>
 
@@ -83,7 +131,7 @@ const UnstakeModal = (): React.JSX.Element => {
 
             <div className='flex items-center justify-center mb-2 mt-5'>
 
-                <Button variant={"custom"} size={"custom"} className='bg-[#7C35C5] border-none w-[13rem] text-2xl'>Unstake</Button>
+                <Button variant={"custom"} size={"custom"} className='bg-[#7C35C5] border-none w-[13rem] text-2xl' onClick={() => unstakeTokens()}>Unstake</Button>
 
             </div>
 

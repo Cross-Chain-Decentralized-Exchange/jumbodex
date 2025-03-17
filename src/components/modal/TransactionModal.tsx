@@ -256,7 +256,7 @@ const TransactionsModal = (): React.JSX.Element => {
 
           {
 
-            claimRewardsNotifications.slice(0, 4).map((item, index) => {
+            claimRewardsNotifications?.slice(0, 4).map((item, index) => {
 
               const event = item as ethers.EventLog;
 

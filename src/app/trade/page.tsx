@@ -2,11 +2,104 @@
 
 import StakeModal from '@/components/modal/StakeModal';
 import UnstakeModal from '@/components/modal/UnstakeModal';
-import React, { useState } from 'react'
+import { CONTRACT_ADDRESS, getRewardRatePerYear, getTotalLockedAmount, getTotalRewards, getTotalStakedAmount } from '@/constants/readFunctions';
+import { ABI } from '@/utils/config/abi';
+import { ethers } from 'ethers';
+import React, { useEffect, useState } from 'react'
+import { useAccount } from 'wagmi';
 
 const page = (): React.JSX.Element => {
 
+    const { address } = useAccount();
+
     const [activeTab, setActiveTab] = useState<number>(0);
+    const [availableTokenAmount, setAvailableTokenAmount] = useState<number>(0);
+    const [totalStakedAmount, setTotalStakedAmount] = useState<number>(0);
+    const [lockedAmount, setLockedAmount] = useState<number>(0);
+    const [rewardAmount, setRewardAmount] = useState<number>(0);
+    const [rewardRate, setRewardRate] = useState<number>(0);
+
+
+    const getStakedAmount = async() => {
+        try {
+
+            const stakedAmount = await getTotalStakedAmount(address!, CONTRACT_ADDRESS, ABI as []);
+            setTotalStakedAmount(Number(ethers.formatEther(stakedAmount)));
+
+        } catch (error) {
+            console.log("Error fetching staked amount:", error);
+        }
+    }
+
+    const getLockedAmount = async() => {
+        try {
+
+            const lockedAmount = await getTotalLockedAmount(address!, CONTRACT_ADDRESS, ABI as []);
+
+            setLockedAmount(Number(ethers.formatEther(lockedAmount)));
+
+        } catch (error) {
+            console.log("Error fetching locked amount:", error);
+        }
+    }
+
+    const getTotalUserRewards = async() => {
+        try {
+
+            const amount = await getTotalRewards(address!, CONTRACT_ADDRESS, ABI as []);
+            const totalAmount = Number(ethers.formatEther(amount));
+
+            setRewardAmount(Number(totalAmount.toString().slice(0, 6)));
+
+        } catch (error) {
+            console.log("Error fetching total rewards:", error);
+        }
+    }
+
+    const getRewardRate = async() => {
+
+        try {
+
+            const rewardRate = await getRewardRatePerYear();
+
+            setRewardRate(Number(rewardRate) / 100);
+
+        } catch (error) {
+
+            console.log(error);
+
+        }
+
+    }
+
+    const fetchData = async() => {
+
+        try {
+
+            await getStakedAmount();
+            await getLockedAmount();
+            await getTotalUserRewards();
+            await getRewardRate();
+
+        } catch (error) {
+
+            console.log(error);
+
+        }
+
+    }
+
+    useEffect(() => {
+
+
+        if (address) {
+
+            fetchData();
+
+        }
+
+
+    }, [address])
 
     return (
         <div className='flex items-center justify-center gap-10 flex-col mt-20 mb-40 mx-10 md:mx-0'>
@@ -21,9 +114,18 @@ const page = (): React.JSX.Element => {
             {
                 activeTab === 0 ?
 
-                    <StakeModal />
+                    <StakeModal
+                        totalStakedAmount={totalStakedAmount}
+                        rewardRate={rewardRate}
+                    />
                     :
-                    <UnstakeModal />
+                    <UnstakeModal
+                        availableTokenAmount={availableTokenAmount}
+                        setAvailableTokenAmount={setAvailableTokenAmount}
+                        totalStakedAmount={totalStakedAmount}
+                        lockedAmount={lockedAmount}
+                        rewardAmount={rewardAmount}
+                    />
 
             }
 

@@ -9,12 +9,12 @@ import { Button } from '../ui/button';
 import { unStake } from '@/constants/writeFunctions';
 
 import { useAccount } from 'wagmi';
-import { toast } from 'react-toastify';
 import { ethers } from 'ethers';
 import Link from 'next/link';
 import { CONTRACT_ADDRESS } from '@/constants/readFunctions';
 import { ABI } from '@/utils/config/abi';
 import { SubHeadingProps } from '@/types/types';
+import { errorMsg, successMsg } from '@/utils/utilities/utilities';
 
 
 
@@ -34,13 +34,13 @@ const SubHeadingSection: React.FC<SubHeadingProps> = ({ totalStakedAmount, locke
 
         try {
 
-            if (!tokenAmount || tokenAmount! <= 0 || tokenAmount! > availableTokenAmount!) return toast.error("Please Enter A Valid Amount");
+            if (!tokenAmount || tokenAmount! <= 0 || tokenAmount! > availableTokenAmount!) return errorMsg("Please Enter A Valid Amount");
 
             const reciept = await unStake(ethers.parseUnits(tokenAmount!.toString()), address!, CONTRACT_ADDRESS, ABI);
 
-            if (!reciept?.hash) return toast.error("Failed to unstake the tokens");
+            if (!reciept?.hash) return errorMsg("Failed to unstake the tokens");
 
-            toast.success(`${tokenAmount} JNFTC Unstaked Successfully`);
+            successMsg(`${tokenAmount} JNFTC Unstaked Successfully`);
 
             console.log(reciept);
 

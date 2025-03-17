@@ -5,10 +5,10 @@ import { getTotalStakedAmount, getTotalLockedAmount, getLastClaimedAt, getNextRe
 import { claimRewards } from '@/constants/writeFunctions'
 import { useAccount } from 'wagmi'
 import { ethers } from 'ethers'
-import { toast } from 'react-toastify'
 import { ABI } from '@/utils/config/abi'
 import { Button } from '../ui/button'
 import { TilesSectionProps } from '@/types/types'
+import { errorMsg, successMsg } from '@/utils/utilities/utilities'
 
 
 
@@ -106,11 +106,11 @@ const TilesSection: React.FC<TilesSectionProps> = ({ lockedAmount, setLockedAmou
             const receipt1 = await claimRewards(address!, CONTRACT_ADDRESS, ABI as []);
 
             if (receipt1?.hash) {
-                toast.success("Rewards has been claimed successfully");
+                successMsg("Rewards has been claimed successfully");
                 console.log(receipt1);
 
             } else {
-                toast.error("Failed to claim the rewards");
+                errorMsg("Failed to claim the rewards");
             }
         } catch (error) {
             console.log("Error claiming rewards:", error);
