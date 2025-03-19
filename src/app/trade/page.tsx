@@ -49,7 +49,7 @@ const page = (): React.JSX.Element => {
             const amount = await getTotalRewards(address!, CONTRACT_ADDRESS, ABI as []);
             const totalAmount = Number(ethers.formatEther(amount));
 
-            setRewardAmount(Number(totalAmount.toString().slice(0, 6)));
+            setRewardAmount(Number(totalAmount.toString().slice(0, totalAmount?.toString()?.indexOf(".") + 5)));
 
         } catch (error) {
             console.log("Error fetching total rewards:", error);
@@ -76,10 +76,9 @@ const page = (): React.JSX.Element => {
 
         try {
 
-            await getStakedAmount();
-            await getLockedAmount();
-            await getTotalUserRewards();
-            await getRewardRate();
+                await getStakedAmount();
+                await getLockedAmount();
+                await getTotalUserRewards();            
 
         } catch (error) {
 
@@ -91,15 +90,24 @@ const page = (): React.JSX.Element => {
 
     useEffect(() => {
 
+        const intervalId = setInterval(async() => {
 
-        if (address) {
+            if (address) {
+                await fetchData();
+            }
 
-            fetchData();
+        }, 5000);
+
+        getRewardRate();
+
+        return () => {
+
+            clearInterval(intervalId);
 
         }
 
 
-    }, [address])
+    }, [address, totalStakedAmount, lockedAmount, rewardRate, rewardRate])
 
     return (
         <div className='flex items-center justify-center gap-10 flex-col mt-20 mb-40 mx-10 md:mx-0'>

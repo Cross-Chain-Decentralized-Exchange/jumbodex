@@ -7,7 +7,7 @@ import { useAccount } from 'wagmi'
 import { ethers, type EventLog, type Log } from 'ethers'
 
 import { ABI } from '@/utils/config/abi';
-import { TransactionDetailsProps } from '@/types/types'
+import { TransactionDetailsProps, TransactionModalProps } from '@/types/types'
 
 
 const TransactionDetails: React.FC<TransactionDetailsProps> = ({ amount, time }): React.JSX.Element => (
@@ -23,13 +23,13 @@ const TransactionDetails: React.FC<TransactionDetailsProps> = ({ amount, time })
 
 )
 
-const TransactionsModal = (): React.JSX.Element => {
+const TransactionsModal: React.FC<TransactionModalProps> = ({stakedNotifications, setStakedNotifications}): React.JSX.Element => {
 
   const { address } = useAccount();
 
   const [tab, setTab] = useState<number>(0);
 
-  const [stakedNotifications, setStakedNotifications] = useState<(Log | EventLog)[]>([]);
+  // const [stakedNotifications, setStakedNotifications] = useState<(Log | EventLog)[]>([]);
   const [unstakedNotifications, setUnstakedNotifications] = useState<(Log | EventLog)[]>([]);
   const [claimRewardsNotifications, setClaimRewardsNotifications] = useState<(Log | EventLog)[]>([]);
   const [allNotifications, setAllNotifications] = useState<(Log | EventLog | undefined)[]>([]);

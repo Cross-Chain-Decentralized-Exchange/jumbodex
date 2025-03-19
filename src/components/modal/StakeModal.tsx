@@ -30,6 +30,8 @@ const StakeModal: React.FC<StakeModalProps> = ({ totalStakedAmount, rewardRate }
             
             const receipt = await stake(tokenAmount, CONTRACT_ADDRESS, ABI);
 
+            setTokenAmount(BigInt(""));
+
             if(receipt?.hash){
 
                 successMsg(`${tokenAmount} Tokens Has Been Staked Successfully`);
@@ -74,6 +76,7 @@ const StakeModal: React.FC<StakeModalProps> = ({ totalStakedAmount, rewardRate }
                     <Input 
                     className='w-[5rem] h-[2rem] bg-transparent text-white border-none' 
                     type='number' 
+                    value={Number(tokenAmount)}
                     required={true} 
                     onChange={(e: React.ChangeEvent<HTMLInputElement>) => setTokenAmount(BigInt(e?.target?.value))}
                     />

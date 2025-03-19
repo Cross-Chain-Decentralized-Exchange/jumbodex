@@ -12,7 +12,7 @@ import { errorMsg, successMsg } from '@/utils/utilities/utilities'
 
 
 
-const TilesSection: React.FC<TilesSectionProps> = ({ lockedAmount, setLockedAmount, totalStakedAmount, setTotalStakedAmount }) => {
+const TilesSection: React.FC<TilesSectionProps> = ({ lockedAmount, setLockedAmount, totalStakedAmount, setTotalStakedAmount , stakedNotifications}) => {
     const { address } = useAccount();
 
     const [lastClaimDate, setLastClaimDate] = useState<string>();
@@ -72,6 +72,7 @@ const TilesSection: React.FC<TilesSectionProps> = ({ lockedAmount, setLockedAmou
         try {
             const lastClaimedDate = await getLastClaimedAt(address!, CONTRACT_ADDRESS , ABI as []);
             const date = new Date(Number(lastClaimedDate) * 1000).toLocaleDateString("en-GB");
+
             setLastClaimDate(date);
         } catch (error) {
             console.log("Error fetching last claim date:", error);
@@ -136,7 +137,15 @@ const TilesSection: React.FC<TilesSectionProps> = ({ lockedAmount, setLockedAmou
             <div className='flex items-center justify-center flex-row flex-wrap sm:flex-nowrap sm:gap-8 gap-12 min-h-[220px] h-full md:h-[220px] w-full lg:max-w-[648px]'>
                 <div className='flex items-center justify-center flex-col bg-[#9691911A] min-h-[150px] h-full w-[43%] max-w-[50%] px-5'>
                     <span className='md:text-[16px] text-[14px]  font-light w-full text-center text-white'>Last Claimed At:</span>
-                    <span className='md:text-[20px] text-[14px] font-semibold  md:font-bold text-center w-full text-white'>{lastClaimDate ?? "Fetching..."}</span>
+
+                    {
+                        stakedNotifications?.length > 0 ?
+
+                        <span className='md:text-[20px] text-[14px] font-semibold  md:font-bold text-center w-full text-white'>{lastClaimDate ?? "Fetching..."}</span>
+                        :
+                        <span className='md:text-[20px] text-[14px] font-semibold  md:font-bold text-center w-full text-white'>{"Stake First"}</span>
+
+                    }
                 </div>
 
                 <div className='flex items-center justify-center flex-col bg-[#9691911A] min-h-[150px] h-full w-[43%] max-w-[50%] px-5'>
@@ -159,7 +168,7 @@ const TilesSection: React.FC<TilesSectionProps> = ({ lockedAmount, setLockedAmou
                     </div>
 
                     <div className='flex items-center justify-center w-full'>
-                        <Button variant={"custom"} size={"custom"} className='max-w-[12rem] w-full text-[#C980FF] border border-[#C980FF] disabled:opacity-50' onClick={claimUserRewards} disabled={!rewardAmount}>Claim Rewards</Button>
+                        <Button variant={"custom"} size={"custom"} className='max-w-[12rem] w-full text-[#C980FF] border border-[#C980FF] disabled:opacity-50 hover:text-white' onClick={claimUserRewards} disabled={!rewardAmount}>Claim Rewards</Button>
                     </div>
                 </div>
             </div>

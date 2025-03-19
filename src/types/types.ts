@@ -1,3 +1,5 @@
+import { EventLog, Log } from "ethers"
+
 export interface SidebarProps{
 
     open: boolean,
@@ -37,6 +39,8 @@ export interface TilesSectionProps {
     setLockedAmount: React.Dispatch<React.SetStateAction<number>>,
     totalStakedAmount: number,
     setTotalStakedAmount: React.Dispatch<React.SetStateAction<number>>,
+    stakedNotifications: (Log|EventLog)[],
+
 
 }
 
@@ -44,6 +48,13 @@ export interface TransactionDetailsProps {
 
   amount: string,
   time: string,
+
+}
+
+export interface TransactionModalProps {
+
+    stakedNotifications: (Log | EventLog)[],
+    setStakedNotifications: React.Dispatch<React.SetStateAction<(Log | EventLog)[]>>
 
 }
 

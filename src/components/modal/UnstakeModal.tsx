@@ -29,6 +29,8 @@ const UnstakeModal: React.FC<UnstakeModalProps> = ({availableTokenAmount, setAva
 
             if (!reciept?.hash) return errorMsg("Failed to unstake the tokens");
 
+            setTokenAmount(Number(""));
+
             successMsg(`${tokenAmount} JNFTC Unstaked Successfully`);
 
             console.log(reciept);
@@ -79,7 +81,12 @@ const UnstakeModal: React.FC<UnstakeModalProps> = ({availableTokenAmount, setAva
                 </div>
                 <div className='flex items-end justify-end w-full flex-col bg-[#0F0F0F] p-5 rounded-xl gap-3'>
 
-                    <Input className='w-[5rem] h-[2rem] bg-transparent text-white border-none' type='number' required={true} onChange={(e: React.ChangeEvent<HTMLInputElement>) => setTokenAmount(Number(e?.target?.value))} />
+                    <Input 
+                    className='w-[5rem] h-[2rem] bg-transparent text-white border-none' 
+                    type='number' 
+                    required={true} 
+                    value={tokenAmount}
+                    onChange={(e: React.ChangeEvent<HTMLInputElement>) => setTokenAmount(Number(e?.target?.value))} />
                     <span className='text-2xl text-white font-medium'>Max</span>
 
                 </div>

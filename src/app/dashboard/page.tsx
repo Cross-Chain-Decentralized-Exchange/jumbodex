@@ -5,12 +5,15 @@ import SubHeadingSection from '@/components/section/SubHeadingSection'
 import TilesSection from '@/components/section/TilesSection'
 import RulesLayout from '@/components/layout/RulesLayout'
 import TransactionsModal from '@/components/modal/TransactionModal'
+import { EventLog, Log } from 'ethers'
 
 
 const page = (): React.JSX.Element => {
 
     const [totalStakedAmount , setTotalStakedAmount] = useState<number>(0);
     const [lockedAmount, setLockedAmount] = useState<number>(0);
+    const [stakedNotifications, setStakedNotifications] = useState<(Log | EventLog)[]>([]);
+    
 
     return (
 
@@ -40,6 +43,9 @@ const page = (): React.JSX.Element => {
                             setLockedAmount={setLockedAmount!}
                             totalStakedAmount={totalStakedAmount}
                             setTotalStakedAmount={setTotalStakedAmount}
+                            stakedNotifications={stakedNotifications}
+
+
 
                         />
 
@@ -58,7 +64,13 @@ const page = (): React.JSX.Element => {
 
                     <div className='lg:ml-5 mb-5'>
 
-                        <TransactionsModal />
+                        <TransactionsModal 
+
+                            stakedNotifications={stakedNotifications}
+                            setStakedNotifications={setStakedNotifications}
+
+                        
+                        />
 
                     </div>
 
