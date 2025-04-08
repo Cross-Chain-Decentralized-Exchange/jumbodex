@@ -2,8 +2,8 @@
 
 import StakeModal from '@/components/modal/StakeModal';
 import UnstakeModal from '@/components/modal/UnstakeModal';
-import { CONTRACT_ADDRESS, getRewardRatePerYear, getTotalLockedAmount, getTotalRewards, getTotalStakedAmount } from '@/constants/readFunctions';
-import { ABI } from '@/utils/config/abi';
+import { STAKING_CONTRACT_ADDRESS, getRewardRatePerYear, getTotalLockedAmount, getTotalRewards, getTotalStakedAmount } from '@/constants/readFunctions';
+import { StakeABI } from '@/utils/config/ABIs/stake.abi';
 import { ethers } from 'ethers';
 import React, { useEffect, useState } from 'react'
 import { useAccount } from 'wagmi';
@@ -23,7 +23,7 @@ const page = (): React.JSX.Element => {
     const getStakedAmount = async() => {
         try {
 
-            const stakedAmount = await getTotalStakedAmount(address!, CONTRACT_ADDRESS, ABI as []);
+            const stakedAmount = await getTotalStakedAmount(address!, STAKING_CONTRACT_ADDRESS, StakeABI as []);
             setTotalStakedAmount(Number(ethers.formatEther(stakedAmount)));
 
         } catch (error) {
@@ -34,7 +34,7 @@ const page = (): React.JSX.Element => {
     const getLockedAmount = async() => {
         try {
 
-            const lockedAmount = await getTotalLockedAmount(address!, CONTRACT_ADDRESS, ABI as []);
+            const lockedAmount = await getTotalLockedAmount(address!, STAKING_CONTRACT_ADDRESS, StakeABI as []);
 
             setLockedAmount(Number(ethers.formatEther(lockedAmount)));
 
@@ -46,7 +46,7 @@ const page = (): React.JSX.Element => {
     const getTotalUserRewards = async() => {
         try {
 
-            const amount = await getTotalRewards(address!, CONTRACT_ADDRESS, ABI as []);
+            const amount = await getTotalRewards(address!, STAKING_CONTRACT_ADDRESS, StakeABI as []);
             const totalAmount = Number(ethers.formatEther(amount));
 
             setRewardAmount(Number(totalAmount.toString().slice(0, totalAmount?.toString()?.indexOf(".") + 5)));

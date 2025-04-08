@@ -1,15 +1,20 @@
-import {ABI} from "@/utils/config/abi";
+import {StakeABI} from "@/utils/config/ABIs/stake.abi";
 
 import {ethers} from "ethers";
 
 
 // export const CONTRACT_ADDRESS: `0x${string}` = "0x5F0DD1658CE345678B1c280890aA5E6FB9DB67b9"; 
-export const CONTRACT_ADDRESS: `0x${string}` = "0xAA3D220f91750E39E6DbCCCd0DD48c4d1d31ed7a"; 
+export const STAKING_CONTRACT_ADDRESS: `0x${string}` = "0xAA3D220f91750E39E6DbCCCd0DD48c4d1d31ed7a"; 
 export const ANOTHER_CONTRACT_ADDRESS: `0x${string}` = "0xa9cE71b2102B20135eDac904AC6C64379E2a3A0f";
 
 
+export const USDT_CONTRACT = "0xbccDEec258315096261229A2769430220875A533";
+export const WJNFTC_CONTRACT = "0x3Caba939BeBF3BCbe8f1c535232E3c43d1c4796B";
+export const UNIERC20_CONTRACT = "0x3480Bc2a34e0F4E65296e43881d4EEDa9ce48466";
+export const FACTORY_CONTRACT = "0xdA4Eb83E2C09D5Aa91aFBa1eDF50959Be6527E13";
+export const PAIR_CONTRACT  = "0x4d32Dfe43cBfF592D76D956315018ab843AA1696";
+export const DEX_CONTRACT = "0x9B10F538FF138Dbf4848dbA291B37a9b95444954";
 
-export const Abi = ABI;
 
 export const getContractInstance = async(contractAddress: `0x${string}`, abi:[]) => {
 
@@ -203,6 +208,45 @@ export const getRewardsClaimedNotifications = async(useraddress: `0x${string}`, 
 
 }
 
+export const getAllNotifications = async(userAddress: `0x${string}`, contractAddress: `0x${string}`, abi:[]) => {
+
+    try {
+
+        const contract = await getContractInstance(contractAddress , abi);
+
+        const allNotifications = await contract!.getAllNotifications(userAddress);
+
+        // console.log(allNotifications);
+
+        return allNotifications;
+
+    } catch (error) {
+
+        console.log(error);
+        
+    }
+
+}
+
+export const getRewardRatePerYear = async() => {
+
+    try {
+        
+        const contract = await getContractInstance(STAKING_CONTRACT_ADDRESS, StakeABI as []);
+
+        const rewardRate = await contract?.rewardRatePerYear();
+
+        return rewardRate;
+
+    } catch (error) {
+
+        console.log(error);
+        
+    }
+
+}
+
+
 // export const getContractsList = async(userAddress: `0x${string}`) => {
 
 //     try {
@@ -256,41 +300,3 @@ export const getRewardsClaimedNotifications = async(useraddress: `0x${string}`, 
 //     }
 
 // }
-
-export const getAllNotifications = async(userAddress: `0x${string}`, contractAddress: `0x${string}`, abi:[]) => {
-
-    try {
-
-        const contract = await getContractInstance(contractAddress , abi);
-
-        const allNotifications = await contract!.getAllNotifications(userAddress);
-
-        // console.log(allNotifications);
-
-        return allNotifications;
-
-    } catch (error) {
-
-        console.log(error);
-        
-    }
-
-}
-
-export const getRewardRatePerYear = async() => {
-
-    try {
-        
-        const contract = await getContractInstance(CONTRACT_ADDRESS, ABI as []);
-
-        const rewardRate = await contract?.rewardRatePerYear();
-
-        return rewardRate;
-
-    } catch (error) {
-
-        console.log(error);
-        
-    }
-
-}

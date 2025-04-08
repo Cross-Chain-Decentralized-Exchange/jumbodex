@@ -2,11 +2,12 @@
 
 import React, { useEffect, useState } from 'react'
 
-import { CONTRACT_ADDRESS, getAllNotifications, getRewardsClaimedNotifications, getStakedNotifications, getUnstakedNotifications } from '@/constants/readFunctions'
+import { STAKING_CONTRACT_ADDRESS, getAllNotifications, getRewardsClaimedNotifications, getStakedNotifications, getUnstakedNotifications } from '@/constants/readFunctions'
 import { useAccount } from 'wagmi'
 import { ethers, type EventLog, type Log } from 'ethers'
 
-import { ABI } from '@/utils/config/abi';
+import { StakeABI } from '@/utils/config/ABIs/stake.abi';
+
 import { TransactionDetailsProps, TransactionModalProps } from '@/types/types'
 
 
@@ -38,7 +39,7 @@ const TransactionsModal: React.FC<TransactionModalProps> = ({stakedNotifications
 
     try {
 
-      const stakedNotifications = await getStakedNotifications(address!, CONTRACT_ADDRESS, ABI as []);
+      const stakedNotifications = await getStakedNotifications(address!, STAKING_CONTRACT_ADDRESS, StakeABI as []);
 
       // console.log(stakedNotifications![0].args);
 
@@ -56,7 +57,7 @@ const TransactionsModal: React.FC<TransactionModalProps> = ({stakedNotifications
 
     try {
 
-      const unstakedNotifications = await getUnstakedNotifications(address!, CONTRACT_ADDRESS , ABI as []);
+      const unstakedNotifications = await getUnstakedNotifications(address!, STAKING_CONTRACT_ADDRESS , StakeABI as []);
 
       // console.log(unstakedNotifications![0].args);
 
@@ -74,7 +75,7 @@ const TransactionsModal: React.FC<TransactionModalProps> = ({stakedNotifications
 
     try {
 
-      const claimRewardsNotifications = await getRewardsClaimedNotifications(address!, CONTRACT_ADDRESS , ABI as []);
+      const claimRewardsNotifications = await getRewardsClaimedNotifications(address!, STAKING_CONTRACT_ADDRESS , StakeABI as []);
 
       // console.log(claimRewardsNotifications![0].args);
 
@@ -92,7 +93,7 @@ const TransactionsModal: React.FC<TransactionModalProps> = ({stakedNotifications
 
     try {
 
-      const allNotifications = await getAllNotifications(address! , CONTRACT_ADDRESS , ABI as []);
+      const allNotifications = await getAllNotifications(address! , STAKING_CONTRACT_ADDRESS , StakeABI as []);
 
       // console.log(allNotifications!.map((item: []) => console.log(item.map((item) => item.timestamp))));
 

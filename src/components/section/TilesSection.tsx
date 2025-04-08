@@ -1,11 +1,11 @@
 "use client"
 
 import React, { useEffect, useState } from 'react'
-import { getTotalStakedAmount, getTotalLockedAmount, getLastClaimedAt, getNextRewardAt, getTotalRewards, CONTRACT_ADDRESS, Abi, ANOTHER_CONTRACT_ADDRESS } from '@/constants/readFunctions'
+import { getTotalStakedAmount, getTotalLockedAmount, getLastClaimedAt, getNextRewardAt, getTotalRewards, STAKING_CONTRACT_ADDRESS, ANOTHER_CONTRACT_ADDRESS } from '@/constants/readFunctions'
 import { claimRewards } from '@/constants/writeFunctions'
 import { useAccount } from 'wagmi'
 import { ethers } from 'ethers'
-import { ABI } from '@/utils/config/abi'
+import { StakeABI } from '@/utils/config/ABIs/stake.abi'
 import { Button } from '../ui/button'
 import { TilesSectionProps } from '@/types/types'
 import { errorMsg, successMsg } from '@/utils/utilities/utilities'
@@ -48,7 +48,7 @@ const TilesSection: React.FC<TilesSectionProps> = ({ lockedAmount, setLockedAmou
     const getStakedAmount = async () => {
         try {
             
-            const stakedAmount = await getTotalStakedAmount(address!, CONTRACT_ADDRESS, ABI as []);
+            const stakedAmount = await getTotalStakedAmount(address!, STAKING_CONTRACT_ADDRESS, StakeABI as []);
             setTotalStakedAmount(Number(ethers.formatEther(stakedAmount)));
 
         } catch (error) {
@@ -59,7 +59,7 @@ const TilesSection: React.FC<TilesSectionProps> = ({ lockedAmount, setLockedAmou
     const getLockedAmount = async () => {
         try {
             
-            const lockedAmount = await getTotalLockedAmount(address!, CONTRACT_ADDRESS, ABI as []);
+            const lockedAmount = await getTotalLockedAmount(address!, STAKING_CONTRACT_ADDRESS, StakeABI as []);
 
             setLockedAmount(Number(ethers.formatEther(lockedAmount)));
 
@@ -70,7 +70,7 @@ const TilesSection: React.FC<TilesSectionProps> = ({ lockedAmount, setLockedAmou
 
     const getLastClaimDate = async () => {
         try {
-            const lastClaimedDate = await getLastClaimedAt(address!, CONTRACT_ADDRESS , ABI as []);
+            const lastClaimedDate = await getLastClaimedAt(address!, STAKING_CONTRACT_ADDRESS , StakeABI as []);
             const date = new Date(Number(lastClaimedDate) * 1000).toLocaleDateString("en-GB");
 
             setLastClaimDate(date);
@@ -81,7 +81,7 @@ const TilesSection: React.FC<TilesSectionProps> = ({ lockedAmount, setLockedAmou
 
     const getNextRewardDate = async () => {
         try {
-            const nextRewardDate = await getNextRewardAt(address!, CONTRACT_ADDRESS, ABI as []);
+            const nextRewardDate = await getNextRewardAt(address!, STAKING_CONTRACT_ADDRESS, StakeABI as []);
             const date = new Date(Number(nextRewardDate) * 1000).toLocaleDateString("en-GB");
             setNextRewardAt(date);
         } catch (error) {
@@ -92,7 +92,7 @@ const TilesSection: React.FC<TilesSectionProps> = ({ lockedAmount, setLockedAmou
     const getTotalUserRewards = async () => {
         try {
             
-            const amount = await getTotalRewards(address!, CONTRACT_ADDRESS , ABI as []);
+            const amount = await getTotalRewards(address!, STAKING_CONTRACT_ADDRESS , StakeABI as []);
             const totalAmount = Number(ethers.formatEther(amount));
 
             setRewardAmount(Number(totalAmount.toString().slice(0,6)));
@@ -104,7 +104,7 @@ const TilesSection: React.FC<TilesSectionProps> = ({ lockedAmount, setLockedAmou
 
     const claimUserRewards = async () => {
         try {
-            const receipt1 = await claimRewards(address!, CONTRACT_ADDRESS, ABI as []);
+            const receipt1 = await claimRewards(address!, STAKING_CONTRACT_ADDRESS, StakeABI as []);
 
             if (receipt1?.hash) {
                 successMsg("Rewards has been claimed successfully");

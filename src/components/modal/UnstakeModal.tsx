@@ -6,8 +6,8 @@ import { Input } from '../ui/input';
 import { unStake } from '@/constants/writeFunctions';
 import { ethers } from 'ethers';
 import { useAccount, useBalance } from 'wagmi';
-import { CONTRACT_ADDRESS } from '@/constants/readFunctions';
-import { ABI } from '@/utils/config/abi';
+import { STAKING_CONTRACT_ADDRESS } from '@/constants/readFunctions';
+import { StakeABI } from '@/utils/config/ABIs/stake.abi';
 import { UnstakeModalProps } from '@/types/types';
 import { errorMsg, formatBalance, successMsg } from '@/utils/utilities/utilities';
 
@@ -25,7 +25,7 @@ const UnstakeModal: React.FC<UnstakeModalProps> = ({availableTokenAmount, setAva
 
             if (!tokenAmount || tokenAmount! <= 0 || tokenAmount! > availableTokenAmount!) return errorMsg("Please Enter A Valid Amount");
 
-            const reciept = await unStake(ethers.parseUnits(tokenAmount!.toString()), address!, CONTRACT_ADDRESS, ABI);
+            const reciept = await unStake(ethers.parseUnits(tokenAmount!.toString()), address!, STAKING_CONTRACT_ADDRESS, StakeABI);
 
             if (!reciept?.hash) return errorMsg("Failed to unstake the tokens");
 

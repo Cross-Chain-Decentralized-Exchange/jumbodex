@@ -8,8 +8,8 @@ import { useAccount, useBalance } from 'wagmi';
 import { errorMsg, formatBalance, successMsg } from '@/utils/utilities/utilities';
 import { StakeModalProps } from '@/types/types';
 import { stake } from '@/constants/writeFunctions';
-import { CONTRACT_ADDRESS } from '@/constants/readFunctions';
-import { ABI } from '@/utils/config/abi';
+import { STAKING_CONTRACT_ADDRESS } from '@/constants/readFunctions';
+import { StakeABI } from '@/utils/config/ABIs/stake.abi';
 
 
 
@@ -28,7 +28,7 @@ const StakeModal: React.FC<StakeModalProps> = ({ totalStakedAmount, rewardRate }
 
             if(!tokenAmount || tokenAmount! < 0 || tokenAmount! < 240) return errorMsg("Please Enter A Valid Amount"); 
             
-            const receipt = await stake(tokenAmount, CONTRACT_ADDRESS, ABI);
+            const receipt = await stake(tokenAmount, STAKING_CONTRACT_ADDRESS, StakeABI);
 
             setTokenAmount(BigInt(""));
 

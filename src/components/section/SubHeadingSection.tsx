@@ -11,8 +11,8 @@ import { unStake } from '@/constants/writeFunctions';
 import { useAccount } from 'wagmi';
 import { ethers } from 'ethers';
 import Link from 'next/link';
-import { CONTRACT_ADDRESS } from '@/constants/readFunctions';
-import { ABI } from '@/utils/config/abi';
+import { STAKING_CONTRACT_ADDRESS } from '@/constants/readFunctions';
+import { StakeABI } from '@/utils/config/ABIs/stake.abi';
 import { SubHeadingProps } from '@/types/types';
 import { errorMsg, successMsg } from '@/utils/utilities/utilities';
 
@@ -36,7 +36,7 @@ const SubHeadingSection: React.FC<SubHeadingProps> = ({ totalStakedAmount, locke
 
             if (!tokenAmount || tokenAmount! <= 0 || tokenAmount! > availableTokenAmount!) return errorMsg("Please Enter A Valid Amount");
 
-            const reciept = await unStake(ethers.parseUnits(tokenAmount!.toString()), address!, CONTRACT_ADDRESS, ABI);
+            const reciept = await unStake(ethers.parseUnits(tokenAmount!.toString()), address!, STAKING_CONTRACT_ADDRESS, StakeABI);
 
             if (!reciept?.hash) return errorMsg("Failed to unstake the tokens");
 
