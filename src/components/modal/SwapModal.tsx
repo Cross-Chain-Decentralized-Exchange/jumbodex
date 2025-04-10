@@ -9,19 +9,80 @@ import Image from 'next/image';
 import { Button } from '../ui/button';
 import { Input } from '../ui/input';
 import SettingsModal from './SettingsModal';
+import { useAccount } from 'wagmi';
+import { DEX_CONTRACT, USDT_CONTRACT, WJNFTC_CONTRACT } from '@/constants/readFunctions';
+import { DexABI } from '@/utils/config/ABIs/dex.abi';
+import { swap } from '@/constants/writeFunctions';
+import { errorMsg, successMsg } from '@/utils/utilities/utilities';
+import { ethers } from 'ethers';
 
 const SwapModal = (): React.JSX.Element => {
 
+    const { address } = useAccount();
     const [showDetails, setShowDetails] = useState<boolean>(false);
     const [showSetings, setShowSettings] = useState<boolean>(false);
+    const [amount, setAmount] = useState<string>();
+    const [tokenChange, setTokenChange] = useState<boolean>(false);
+
+    const swapTokens = async (): Promise<void> => {
+
+        try {
+
+            const amountIn = ethers.parseUnits(amount!.toString(), 18);
+
+            if (!tokenChange) {
+
+                const reciept = await swap(address!, amountIn!, [`${WJNFTC_CONTRACT}`, `${USDT_CONTRACT}`]);
+
+                if (reciept!) {
+
+                    successMsg("Tokens Swaped Successfully");
+
+                    setAmount("");
+
+                } else {
+
+                    errorMsg("Failed To Swap Tokens");
+                    setAmount("");
+
+                }
+
+            }else{
+
+                const reciept = await swap(address!, amountIn!, [`${USDT_CONTRACT}`, `${WJNFTC_CONTRACT}`]);
+
+                if (reciept!) {
+
+                    successMsg("Tokens Swaped Successfully");
+
+                    setAmount("");
+
+                } else {
+
+                    errorMsg("Failed To Swap Tokens");
+                    setAmount("");
+
+                }
+
+
+            }
+
+
+        } catch (error) {
+
+            console.log(error);
+
+        }
+
+    }
 
     return (
         <div className="relative min-h-[37rem] max-w-[35rem] w-full rounded-2xl flex items-center justify-center gap-5 text-white flex-col px-6 py-4 shadow-custom">
 
             {
 
-                showSetings && 
-                
+                showSetings &&
+
 
                 <div className='absolute z-10'>
 
@@ -50,8 +111,14 @@ const SwapModal = (): React.JSX.Element => {
                 </div>
                 <div className='flex items-center justify-between w-full'>
 
-                    <span className='text-2xl text-white font-semibold'>JNFTC</span>
-                    <Input className='w-[5rem] h-[2rem] bg-transparent text-white border-none' />
+                    <span className='text-2xl text-white font-semibold'>{tokenChange ? "USDT" : "JNFTC"}</span>
+                    <Input
+                        className='w-[5rem] h-[2rem] bg-transparent text-white border-none'
+                        value={amount ? amount : ""}
+                        onChange={(e: React.ChangeEvent<HTMLInputElement>) => setAmount(e.target.value)}
+                        type='number'
+                    />
+
 
                 </div>
                 <div className='flex items-center justify-between w-full'>
@@ -73,6 +140,7 @@ const SwapModal = (): React.JSX.Element => {
                     width={25}
                     alt='swap'
                     className='bg-white rounded-full p-1 cursor-pointer'
+                    onClick={() => setTokenChange(!tokenChange)}
 
                 />
 
@@ -88,8 +156,11 @@ const SwapModal = (): React.JSX.Element => {
                 </div>
                 <div className='flex items-center justify-between w-full'>
 
-                    <span className='text-2xl text-white font-semibold'>USDT</span>
-                    <Input className='w-[5rem] h-[2rem] bg-transparent text-white border-none' />
+                    <span className='text-2xl text-white font-semibold'>{tokenChange ? "JNFTC" : "USDT"}</span>
+                    <Input
+                        className='w-[5rem] h-[2rem] bg-transparent text-white border-none'
+                        readOnly={true}
+                    />
 
                 </div>
                 <div className='flex items-center justify-between w-full'>
@@ -147,7 +218,7 @@ const SwapModal = (): React.JSX.Element => {
 
             <div className='flex items-center justify-center mb-2 mt-5'>
 
-                <Button variant={"custom"} size={"custom"} className='bg-[#7C35C5] border-none'>Swap</Button>
+                <Button variant={"custom"} size={"custom"} className='bg-[#7C35C5] border-none' onClick={swapTokens}>Swap</Button>
 
             </div>
 

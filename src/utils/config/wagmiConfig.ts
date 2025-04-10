@@ -5,28 +5,29 @@ import {
   rainbowWallet,
   trustWallet,
   coinbaseWallet,
-  okxWallet
+  okxWallet,
+  metaMaskWallet
 } from "@rainbow-me/rainbowkit/wallets";
 
 const connectors = connectorsForWallets(
   [
     {
       groupName: "Recommended",
-      wallets: [rainbowWallet, coinbaseWallet, trustWallet, okxWallet],
+      wallets: [metaMaskWallet, rainbowWallet, coinbaseWallet, trustWallet, okxWallet],
     },
   ],
 
   {
     appName: "Jumbodex",
-    projectId: "MY_PROJECT_ID",
+    projectId: `${process.env.NEXT_PUBLIC_WALLET_PROJECT_ID}`,
   }
 );
 const wagmiConfig = createConfig({
   connectors,
   chains: [JumboChain, ProtoJumbo],
   transports: {
-    [JumboChain.id]: http(),
     [ProtoJumbo.id]: http(),
+    [JumboChain.id]: http(),
   },
 });
 

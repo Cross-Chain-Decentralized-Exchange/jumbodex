@@ -1,7 +1,37 @@
-import SwapModal from '@/components/modal/SwapModal'
-import React from 'react'
+"use client"
+
+import SwapModal from '@/components/modal/SwapModal';
+import React from 'react';
+
 
 const page = (): React.JSX.Element => {
+
+
+
+  // useEffect(() => {
+
+  //   const run = async() => {
+
+  //     try {
+
+  //       console.log("The Address is", address);
+
+  //       const amountIn = ethers.parseUnits('10', 18);
+
+  //       await swap(address!,amountIn, DEX_CONTRACT, DexABI);
+        
+  //     } catch (error) {
+
+  //       console.log(error);
+        
+  //     }
+
+  //   }
+
+  //   run();
+
+  // }, [])
+
   return (
     <div className='flex items-center justify-center mt-20 gap-8 flex-col mx-5 mb-40'>
 

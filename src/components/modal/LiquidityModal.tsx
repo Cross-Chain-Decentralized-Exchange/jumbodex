@@ -4,10 +4,54 @@ import React, { useState } from 'react'
 import { Button } from '../ui/button';
 import { FaAngleDown } from 'react-icons/fa6';
 import { Input } from '../ui/input';
+import { addLiquidityToPair } from '@/constants/writeFunctions';
+import { DEX_CONTRACT, FACTORY_CONTRACT, USDT_CONTRACT, WJNFTC_CONTRACT } from '@/constants/readFunctions';
+import { useAccount } from 'wagmi';
+import { DexABI } from '@/utils/config/ABIs/dex.abi';
+import { ethers } from 'ethers';
+import { errorMsg, successMsg } from '@/utils/utilities/utilities';
 
 
 const LiquidityModal = (): React.JSX.Element => {
+
+    const {address} = useAccount();
+
     const [showDetails, setShowDetails] = useState<boolean>(false);
+    const [wjnftcAmount, setWjnftcAmount] = useState<string>();
+    const [usdtAmount, setUsdtAmount] = useState<string>();
+
+    const addLiquidity = async(): Promise<void> => {
+
+        try {
+
+            const amountADesired = ethers.parseUnits(wjnftcAmount!.toString(), 18);
+            const amountBDesired = ethers.parseUnits(usdtAmount!.toString(), 18);
+
+            const reciept = await addLiquidityToPair(WJNFTC_CONTRACT, USDT_CONTRACT, amountADesired, amountBDesired, BigInt(0), BigInt(0), FACTORY_CONTRACT, address!, Math.floor(Date.now() / 1000) + 1200, DEX_CONTRACT, DexABI);
+
+            if(reciept!){
+
+                successMsg("Liquidity Has Been Added Successfully");
+
+                setWjnftcAmount("");
+                setUsdtAmount("");
+
+            }else{
+
+                errorMsg("Failed To Add Liquidity");
+
+                setWjnftcAmount("");
+                setUsdtAmount("");
+
+            }
+            
+        } catch (error) {
+
+            console.log(error);
+            
+        }
+
+    }
 
     return (
         <div className="min-h-[37rem] max-w-[35rem] w-full rounded-2xl flex items-center justify-center gap-3 flex-col px-6 py-4 shadow-custom">
@@ -33,7 +77,12 @@ const LiquidityModal = (): React.JSX.Element => {
                 </div>
                 <div className='flex items-end justify-end w-full flex-col bg-[#0F0F0F] p-5 rounded-xl gap-3'>
 
-                    <Input className='w-[5rem] h-[2rem] bg-transparent text-white border-none' type='number' />
+                    <Input 
+                    className='w-[5rem] h-[2rem] bg-transparent text-white border-none' 
+                    type='number' 
+                    value={wjnftcAmount ?? ""}
+                    onChange={(e: React.ChangeEvent<HTMLInputElement>) => setWjnftcAmount(e?.target?.value)}
+                    />
                     <span className='text-2xl text-white font-medium'>Max</span>
 
                 </div>
@@ -57,7 +106,12 @@ const LiquidityModal = (): React.JSX.Element => {
                 </div>
                 <div className='flex justify-end items-end w-full flex-col gap-3 bg-[#0F0F0F] p-5 rounded-xl'>
 
-                    <Input className='w-[5rem] h-[2rem] bg-transparent text-white border-none' type='number' />
+                    <Input 
+                    className='w-[5rem] h-[2rem] bg-transparent text-white border-none' 
+                    type='number' 
+                    value={usdtAmount ?? ""}
+                    onChange={(e: React.ChangeEvent<HTMLInputElement>) => setUsdtAmount(e?.target?.value)}
+                    />
                     <span className='text-2xl text-white font-medium'>Max</span>
 
                 </div>
@@ -139,7 +193,7 @@ const LiquidityModal = (): React.JSX.Element => {
 
             <div className='flex items-center justify-center mb-2 mt-5'>
 
-                <Button variant={"custom"} size={"custom"} className='bg-[#7C35C5] border-none w-[13rem] text-2xl'>Add Liquidity</Button>
+                <Button variant={"custom"} size={"custom"} className='bg-[#7C35C5] border-none w-[13rem] text-2xl' onClick={addLiquidity}>Add Liquidity</Button>
 
             </div>
 

@@ -1,12 +1,37 @@
 "use client"
 
-import LiquidityModal from '@/components/modal/LiquidityModal'
+import LiquidityModal from '@/components/modal/LiquidityModal';
 import PositionModal from '@/components/modal/PositionModal';
-import React, { useState } from 'react'
+import React, { useState } from 'react';
+
 
 const page = (): React.JSX.Element => {
 
   const [changePage, setChangePage] = useState<number>(0);
+
+  // useEffect(() => {
+
+  //   const run = async() => {
+
+  //     try {
+
+  //       const amountADesired: bigint = ethers.parseUnits("10", 18);
+  //       const amountBDesired: bigint = ethers.parseUnits("10", 18);
+
+
+  //       await addLiquidityToPair(WJNFTC_CONTRACT, USDT_CONTRACT, amountADesired, amountBDesired, BigInt(0) , BigInt(0) , FACTORY_CONTRACT, address!, Math.floor(Date.now() / 1000) + 120 , DEX_CONTRACT, DexABI);
+        
+  //     } catch (error) {
+
+  //       console.log(error);
+        
+  //     }
+
+  //   }
+
+  //   run();
+
+  // }, [])
 
   return (
     <div className='flex items-center justify-center mt-20 flex-col gap-7 mx-5 mb-40'>

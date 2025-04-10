@@ -1,21 +1,120 @@
-import { ethers } from "ethers";
-import { getContractInstance } from "./readFunctions";
+import { Contract, ethers } from "ethers";
+import { DEX_CONTRACT, FACTORY_CONTRACT, getContractInstance, USDT_CONTRACT, WJNFTC_CONTRACT } from "./readFunctions";
+import { WjnftcABI } from "@/utils/config/ABIs/wnjftc.abi";
+import { UsdtABI } from "@/utils/config/ABIs/usdt.abi";
+import { errorMsg } from "@/utils/utilities/utilities";
+import { DexABI } from "@/utils/config/ABIs/dex.abi";
 
-export const claimRewards = async(userAddress: `0x${string}`, contractAddress: `0x${string}`, abi: {}) => {
+const _addLiquidityToPair = async (tokenA: `0x${string}`, tokenB: `0x${string}`, amountADesired: bigint, amountBDesired: bigint, amountAMin: bigint, amountBMin: bigint, factoryAddress: `0x${string}`, to: `0x${string}`, deadline: number, contractAddress: `0x${string}`, Abi: {}, dexContract: Contract, wjnftc: Contract, usdt: Contract): Promise<void> => {
+
+    try {
+
+        const wjnftcApproval = await wjnftc!.approve(contractAddress, amountADesired);
+        const usdtApproval = await usdt!.approve(contractAddress, amountBDesired);
+
+        if (wjnftcApproval && usdtApproval) {
+
+            const reciept = await dexContract!.addLiquidity(tokenA, tokenB, amountADesired, amountBDesired, amountAMin, amountBMin, factoryAddress, to, deadline);
+
+            console.log(reciept);
+
+            return reciept;
+
+        } else {
+
+            errorMsg("Please Provide Approval And Then Try Again");
+
+        }
+
+    } catch (error) {
+
+        console.log(error);
+
+    }
+
+}
+
+const _swap = async (address: `0x${string}`, amountIn: bigint, path: string[], dexContract: Contract, wjnftcOrUsdt: Contract): Promise<void> => {
+
+    try {
+
+        const wjnftc = await getContractInstance(DEX_CONTRACT, DexABI as []);
+
+        const reserves = await dexContract?.getMyReserve(FACTORY_CONTRACT, WJNFTC_CONTRACT, USDT_CONTRACT);
+
+        const amountOut: bigint = await dexContract?.getAmountOut(amountIn, reserves[0], reserves[1]);
+
+        if (path[0] === WJNFTC_CONTRACT) {
+
+            const wjnftcApproval = await wjnftcOrUsdt!.approve(DEX_CONTRACT, amountIn);
+
+            if (wjnftcApproval) {
+
+                const reciept = await dexContract?.swapExactTokensForTokens(amountIn, amountOut, path, address, Math.floor(Date.now() / 1000) + 120, FACTORY_CONTRACT);
+
+                return reciept;
+
+            } else {
+
+                errorMsg("Please Provide Approval And Then Try Again");
+
+            }
+
+        } else {
+
+            const usdtApproval = await wjnftcOrUsdt!.approve(DEX_CONTRACT, amountIn);
+
+            if (usdtApproval) {
+
+                const reciept = await dexContract?.swapExactTokensForTokens(amountIn, amountOut, [USDT_CONTRACT, WJNFTC_CONTRACT], address, Math.floor(Date.now() / 1000) + 120, FACTORY_CONTRACT);
+
+                if (reciept) {
+
+                    const userBalance = await wjnftc!.balanceOf(address);
+
+                    if (userBalance > 0) {
+
+                        const reciept = await wjnftc!.withdraw(userBalance);
+
+                        return reciept;
+
+                    }
+
+                }
+
+            } else {
+
+                errorMsg("Please Provide Approval And Then Try Again");
+
+            }
+
+        }
+
+
+
+    } catch (error) {
+
+        console.log(error);
+
+    }
+
+}
+
+export const claimRewards = async (userAddress: `0x${string}`, contractAddress: `0x${string}`, abi: {}): Promise<void> => {
 
     console.log("Inside Claim Rewards Function")
 
     try {
 
         console.log("Inside Another Claim Rewards Function")
-        
+
         const contract = await getContractInstance(contractAddress, abi as []);
 
         console.log(contract);
 
         const estimatedGas = await contract!.claimRewards.estimateGas({
-            
-            from : userAddress,
+
+            from: userAddress,
 
         })
 
@@ -30,31 +129,31 @@ export const claimRewards = async(userAddress: `0x${string}`, contractAddress: `
     } catch (error) {
 
         console.log(error);
-        
+
     }
 
 }
 
-export const unStake = async(amount: bigint , userAddress: `0x${string}`, contractAddress: `0x${string}`, Abi: {}) => {
+export const unStake = async (amount: bigint, userAddress: `0x${string}`, contractAddress: `0x${string}`, Abi: {}): Promise<void> => {
 
     try {
-        
+
         console.log("Inside unstake function")
-        
+
         const contract = await getContractInstance(contractAddress, Abi as []);
 
-        const estimatedGas = await contract!.unstake.estimateGas(amount , {
+        const estimatedGas = await contract!.unstake.estimateGas(amount, {
 
             from: userAddress
 
         })
 
-        console.log("The estimated gas is" , estimatedGas)
+        console.log("The estimated gas is", estimatedGas)
 
 
         const receipt = await contract!.unstake(amount, {
             gasPrice: estimatedGas,
-          });
+        });
 
         console.log(receipt);
 
@@ -63,25 +162,131 @@ export const unStake = async(amount: bigint , userAddress: `0x${string}`, contra
     } catch (error) {
 
         console.log(error);
-        
+
     }
 
 }
 
-export const stake = async(amount: bigint, contractAddress: `0x${string}`, Abi: {}) => {
+export const stake = async (amount: bigint, contractAddress: `0x${string}`, Abi: {}): Promise<void> => {
 
     try {
-        
+
         const contract = await getContractInstance(contractAddress, Abi as []);
 
-        const reciept = await contract?.stake({value: ethers?.parseUnits(amount.toString())});
+        const reciept = await contract?.stake({ value: ethers?.parseUnits(amount.toString()) });
 
         return reciept;
 
     } catch (error) {
 
         console.log(error);
-        
+
+    }
+
+}
+
+export const addLiquidityToPair = async (tokenA: `0x${string}`, tokenB: `0x${string}`, amountADesired: bigint, amountBDesired: bigint, amountAMin: bigint, amountBMin: bigint, factoryAddress: `0x${string}`, to: `0x${string}`, deadline: number, contractAddress: `0x${string}`, Abi: {}): Promise<void> => {
+
+    try {
+
+        const dexContract = await getContractInstance(DEX_CONTRACT, DexABI as []);
+        const wjnftc = await getContractInstance(WJNFTC_CONTRACT, WjnftcABI as []);
+        const usdt = await getContractInstance(USDT_CONTRACT, UsdtABI as []);
+
+        const userWjnftcBalance = await wjnftc!.balanceOf(to);
+
+        if (userWjnftcBalance >= amountADesired) {
+
+            const receipt = await _addLiquidityToPair(tokenA, tokenB, amountADesired, amountBDesired, amountAMin, amountBMin, factoryAddress, to, deadline, contractAddress, Abi, dexContract!, wjnftc!, usdt!);
+
+            return receipt;
+
+        } else {
+
+            const wrappedAmountNeeded = amountADesired - userWjnftcBalance;
+
+            const addWjnftcTokens = await wjnftc!.deposit({ value: wrappedAmountNeeded });
+
+            console.log("WJNFTC Minted", addWjnftcTokens?.hash);
+
+            const anountToDeposit = wrappedAmountNeeded + userWjnftcBalance;
+
+            const reciept = await _addLiquidityToPair(tokenA, tokenB, anountToDeposit, amountBDesired, amountAMin, amountBMin, factoryAddress, to, deadline, contractAddress, Abi, dexContract!, wjnftc!, usdt!);
+
+            return reciept;
+
+        }
+
+    } catch (error) {
+
+        console.log(error);
+
+    }
+
+}
+
+export const swap = async (address: `0x${string}`, amountIn: bigint, path: string[]): Promise<void> => {
+
+    try {
+
+        const dexContract = await getContractInstance(DEX_CONTRACT, DexABI as []);
+
+        const wjnftc = await getContractInstance(WJNFTC_CONTRACT, WjnftcABI as []);
+
+        const usdt = await getContractInstance(USDT_CONTRACT, UsdtABI as []);
+
+        if (path[0] === WJNFTC_CONTRACT) {
+
+            const userBalance = await wjnftc!.balanceOf(address);
+
+            if (userBalance >= amountIn) {
+
+                const reciept = await _swap(address, amountIn, path, dexContract!, wjnftc!);
+
+                return reciept
+
+            } else {
+
+                const wrappedAmountNeeded = amountIn - userBalance;
+
+                const addWjnftcTokens = await wjnftc!.deposit({ value: wrappedAmountNeeded });
+
+                console.log("WJNFTC MINTED", addWjnftcTokens?.hash);
+
+                const amountToAdd = addWjnftcTokens + userBalance;
+
+                const reciept = await _swap(address, amountToAdd, path, dexContract!, wjnftc!);
+
+                return reciept;
+
+            }
+
+        } else {
+
+            const userBalance = await usdt!.balanceOf(address!);
+
+            if (userBalance < amountIn) {
+
+                errorMsg("You Dont Have Enough USDT Tokens");
+
+                return;
+
+            } else {
+
+                const receiept = await _swap(address!, amountIn, path, dexContract!, usdt!);
+
+                console.log(receiept);
+
+                return receiept;
+
+            }
+
+        }
+
+    } catch (error) {
+
+        console.log(error);
+
     }
 
 }
