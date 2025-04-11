@@ -1,6 +1,6 @@
 "use client"
 
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 
 import { GiSettingsKnobs } from "react-icons/gi";
 
@@ -9,19 +9,22 @@ import Image from 'next/image';
 import { Button } from '../ui/button';
 import { Input } from '../ui/input';
 import SettingsModal from './SettingsModal';
-import { useAccount } from 'wagmi';
-import { DEX_CONTRACT, USDT_CONTRACT, WJNFTC_CONTRACT } from '@/constants/readFunctions';
-import { DexABI } from '@/utils/config/ABIs/dex.abi';
+import { useAccount, useBalance } from 'wagmi';
+import { getUsdtBalance, USDT_CONTRACT, WJNFTC_CONTRACT } from '@/constants/readFunctions';
+
 import { swap } from '@/constants/writeFunctions';
-import { errorMsg, successMsg } from '@/utils/utilities/utilities';
+import { errorMsg, formatBalance, successMsg } from '@/utils/utilities/utilities';
 import { ethers } from 'ethers';
+
 
 const SwapModal = (): React.JSX.Element => {
 
     const { address } = useAccount();
+    const {data: balance, isFetched} = useBalance({address});
     const [showDetails, setShowDetails] = useState<boolean>(false);
     const [showSetings, setShowSettings] = useState<boolean>(false);
     const [amount, setAmount] = useState<string>();
+    const [usdtBalance , setUsdtBalance] = useState<string>();
     const [tokenChange, setTokenChange] = useState<boolean>(false);
 
     const swapTokens = async (): Promise<void> => {
@@ -32,7 +35,7 @@ const SwapModal = (): React.JSX.Element => {
 
             if (!tokenChange) {
 
-                const reciept = await swap(address!, amountIn!, [`${WJNFTC_CONTRACT}`, `${USDT_CONTRACT}`]);
+                const reciept = await swap(address!, amountIn!, [WJNFTC_CONTRACT, USDT_CONTRACT]);
 
                 if (reciept!) {
 
@@ -75,6 +78,29 @@ const SwapModal = (): React.JSX.Element => {
         }
 
     }
+
+    useEffect(() => {
+
+        const updateData = async() => {
+
+            try {
+
+                const userUsdtBalance = await getUsdtBalance(address!);
+
+                setUsdtBalance(formatBalance(userUsdtBalance!));
+                
+            } catch (error) {
+
+                console.log(error);
+                
+            }
+
+        }
+
+        updateData();
+
+
+    }, [address, tokenChange, balance?.value])
 
     return (
         <div className="relative min-h-[37rem] max-w-[35rem] w-full rounded-2xl flex items-center justify-center gap-5 text-white flex-col px-6 py-4 shadow-custom">
@@ -124,7 +150,8 @@ const SwapModal = (): React.JSX.Element => {
                 <div className='flex items-center justify-between w-full'>
 
                     <span className='text-2xl text-white font-medium'>Balance</span>
-                    <span className='text-2xl text-white font-medium'>10</span>
+                    <span className='text-2xl text-white font-medium'>{tokenChange ? isFetched && (`${usdtBalance} USDT`) : isFetched && `${(formatBalance(balance?.value!))} ${balance?.symbol}`}</span>
+                    {/* <span className='text-2xl text-white font-medium'>10</span> */}
 
                 </div>
 
@@ -166,7 +193,7 @@ const SwapModal = (): React.JSX.Element => {
                 <div className='flex items-center justify-between w-full'>
 
                     <span className='text-2xl text-white font-medium'>Balance</span>
-                    <span className='text-2xl text-white font-medium'>10</span>
+                    <span className='text-2xl text-white font-medium'>{tokenChange ? isFetched && `${formatBalance(balance?.value!)} ${balance?.symbol}` : isFetched && (`${usdtBalance} USDT`)}</span>
 
                 </div>
 

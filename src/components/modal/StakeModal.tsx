@@ -32,7 +32,7 @@ const StakeModal: React.FC<StakeModalProps> = ({ totalStakedAmount, rewardRate }
 
             setTokenAmount(BigInt(""));
 
-            if(receipt?.hash){
+            if(receipt!.hash){
 
                 successMsg(`${tokenAmount} Tokens Has Been Staked Successfully`);
 

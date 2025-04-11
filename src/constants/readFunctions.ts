@@ -249,7 +249,23 @@ export const getRewardRatePerYear = async() => {
 }
 
 
+export const getUsdtBalance = async(address: `0x${string}`): Promise<bigint | void> => {
 
+    try {
+        
+        const usdt = await getContractInstance(USDT_CONTRACT, UsdtABI as []);
+
+        const userBalance = await usdt!.balanceOf(address);
+
+        return userBalance;
+
+    } catch (error) {
+
+        console.log(error);
+        
+    }
+
+}
 
 // export const getContractsList = async(userAddress: `0x${string}`) => {
 

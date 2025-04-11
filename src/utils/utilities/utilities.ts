@@ -3,7 +3,7 @@ import toast, {} from "react-hot-toast";
 
 export const formatBalance = (balance: bigint): string => {
 
-    console.log("This is the balance i am getting", balance);
+    // console.log("This is the balance i am getting", balance);
 
     const formattedAmount = ethers?.formatUnits(balance, "ether");
     
