@@ -153,8 +153,8 @@ const LiquidityModal = (): React.JSX.Element => {
                     <span className='text-xl text-white font-semibold'>Fees</span>
 
                     <div className='flex items-center justify-center gap-2'>
-                        <span className='text-white text-lg'>0.5%</span>
-                        <FaAngleDown className={`text-white cursor-pointer ${showDetails ? "transition transform duration-150 ease-in rotate-180" : "transition transform ease-out duration-300 rotate-0"}`} size={20} onClick={() => setShowDetails(!showDetails)} />
+                        <span className='text-white text-lg'>0.2%</span>
+                        {/* <FaAngleDown className={`text-white cursor-pointer ${showDetails ? "transition transform duration-150 ease-in rotate-180" : "transition transform ease-out duration-300 rotate-0"}`} size={20} onClick={() => setShowDetails(!showDetails)} /> */}
 
                     </div>
 
@@ -180,7 +180,7 @@ const LiquidityModal = (): React.JSX.Element => {
 
                 }
 
-                <div className='flex items-center justify-center w-full flex-col gap-2 bg-[#0F0F0F] m-5 px-5 py-2 rounded-xl'>
+                {/* <div className='flex items-center justify-center w-full flex-col gap-2 bg-[#0F0F0F] m-5 px-5 py-2 rounded-xl'>
 
                     <div className='flex justify-start w-full mb-5'>
 
@@ -212,7 +212,7 @@ const LiquidityModal = (): React.JSX.Element => {
                     </div>
 
 
-                </div>
+                </div> */}
 
 
             </div>

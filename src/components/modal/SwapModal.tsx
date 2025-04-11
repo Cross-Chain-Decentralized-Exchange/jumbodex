@@ -165,9 +165,9 @@ const SwapModal = (): React.JSX.Element => {
             }
 
 
-            <div className='flex justify-end w-full px-1'>
+            {/* <div className='flex justify-end w-full px-1'>
                 <GiSettingsKnobs className='rotate-90 cursor-pointer' size={20} onClick={() => setShowSettings(true)} />
-            </div>
+            </div> */}
 
             <div className='flex items-center justify-center gap-7 flex-col w-full bg-[#0F0F0F] p-5 rounded-xl'>
 
@@ -247,7 +247,8 @@ const SwapModal = (): React.JSX.Element => {
                 <div className='flex items-center justify-between w-full'>
 
 
-                    <span className='text-xl text-white font-medium'>1JNFTC = $30 USDT</span>
+                    {/* <span className='text-xl text-white font-medium'>1JNFTC = $30 USDT</span> */}
+                    <span className='text-xl text-white font-medium'>Swap Details</span>
                     <span><FaAngleDown className={`text-white cursor-pointer ${showDetails ? "transition transform duration-150 ease-in rotate-180" : "transition transform ease-out duration-300 rotate-0"}`} size={20} onClick={() => setShowDetails(!showDetails)} /></span>
 
                 </div>
@@ -257,12 +258,12 @@ const SwapModal = (): React.JSX.Element => {
                     showDetails &&
                     (<div className='flex items-center justify-center w-full flex-col gap-2'>
 
-                        <div className='flex items-center justify-between w-full'>
+                        {/* <div className='flex items-center justify-between w-full'>
 
                             <span className='text-white text-lg font-normal'>Slippage Tolerance</span>
                             <span className='text-white text-lg font-normal'>0.5%</span>
 
-                        </div>
+                        </div> */}
                         <div className='flex items-center justify-between w-full'>
 
                             <span className='text-white text-lg font-normal'>Minimum Receive</span>

@@ -10,7 +10,12 @@ const _addLiquidityToPair = async (tokenA: `0x${string}`, tokenB: `0x${string}`,
     try {
 
         const wjnftcApproval = await wjnftc!.approve(contractAddress, amountADesired);
+
+        await wjnftcApproval?.wait();
+
         const usdtApproval = await usdt!.approve(contractAddress, amountBDesired);
+
+        await usdtApproval?.wait();
 
         if (wjnftcApproval && usdtApproval) {
 
