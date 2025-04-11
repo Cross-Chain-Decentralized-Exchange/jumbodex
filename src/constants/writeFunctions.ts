@@ -119,43 +119,43 @@ const _swap = async (address: `0x${string}`, amountIn: bigint, path: string[], d
 
 }
 
-const _giveApproval = async(approvalGiver: Contract, approvalReciever: `0x${string}`, amountIn: bigint): Promise<any> => {
+// const _giveApproval = async(approvalGiver: Contract, approvalReciever: `0x${string}`, amountIn: bigint): Promise<any> => {
 
-    try {
+//     try {
 
-        return new Promise(async(resolve, reject) => {
+//         return new Promise(async(resolve, reject) => {
 
-            setTimeout(async() => {
+//             setTimeout(async() => {
 
-                try {
+//                 try {
                     
-                    const reciept = await approvalGiver!.approve(approvalReciever, amountIn);
+//                     const reciept = await approvalGiver!.approve(approvalReciever, amountIn);
 
-                    if(reciept){
+//                     if(reciept){
 
-                        resolve(reciept);
+//                         resolve(reciept);
 
-                    }
+//                     }
 
-                } catch (error) {
+//                 } catch (error) {
 
-                    console.log(error);
+//                     console.log(error);
 
-                    reject(error);
+//                     reject(error);
                     
-                }
+//                 }
 
-            }, 2000)
+//             }, 2000)
 
-        })
+//         })
         
-    } catch (error) {
+//     } catch (error) {
 
-        console.log(error);
+//         console.log(error);
         
-    }
+//     }
 
-}
+// }
 
 const _convertWjnftcAndSend = async(wjnftc: Contract, address: `0x${string}`): Promise<any> => {
 

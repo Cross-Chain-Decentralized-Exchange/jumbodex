@@ -1,24 +1,26 @@
 "use client"
 
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { Button } from '../ui/button';
 import { FaAngleDown } from 'react-icons/fa6';
 import { Input } from '../ui/input';
 import { addLiquidityToPair } from '@/constants/writeFunctions';
-import { DEX_CONTRACT, FACTORY_CONTRACT, USDT_CONTRACT, WJNFTC_CONTRACT } from '@/constants/readFunctions';
-import { useAccount } from 'wagmi';
+import { DEX_CONTRACT, FACTORY_CONTRACT, getUsdtBalance, USDT_CONTRACT, WJNFTC_CONTRACT } from '@/constants/readFunctions';
+import { useAccount, useBalance } from 'wagmi';
 import { DexABI } from '@/utils/config/ABIs/dex.abi';
 import { ethers } from 'ethers';
-import { errorMsg, successMsg } from '@/utils/utilities/utilities';
+import { errorMsg, formatBalance, successMsg } from '@/utils/utilities/utilities';
 
 
 const LiquidityModal = (): React.JSX.Element => {
 
     const {address} = useAccount();
+    const {data: balance , isFetched} = useBalance({address});
 
     const [showDetails, setShowDetails] = useState<boolean>(false);
     const [wjnftcAmount, setWjnftcAmount] = useState<string>();
     const [usdtAmount, setUsdtAmount] = useState<string>();
+    const [usdtBalance , setUsdtBalance] = useState<string>("");
 
     const addLiquidity = async(): Promise<void> => {
 
@@ -53,6 +55,30 @@ const LiquidityModal = (): React.JSX.Element => {
 
     }
 
+    useEffect(() => {
+
+        const updateData = async(): Promise<void> => {
+
+            try {
+                
+                const userUsdtBalance = await getUsdtBalance(address!);
+
+                const formattedUsdtBalance = formatBalance(userUsdtBalance!);
+
+                setUsdtBalance(formattedUsdtBalance);
+
+            } catch (error) {
+
+                console.log(error);
+                
+            }
+
+        }
+
+        updateData();
+
+    }, [address])
+
     return (
         <div className="min-h-[37rem] max-w-[35rem] w-full rounded-2xl flex items-center justify-center gap-3 flex-col px-6 py-4 shadow-custom">
 
@@ -70,7 +96,7 @@ const LiquidityModal = (): React.JSX.Element => {
 
                     <div>
                         <span className='text-2xl text-white font-medium'>Balance: </span>
-                        <span className='text-2xl text-white font-medium'>1034</span>
+                        <span className='text-2xl text-white font-medium'>{isFetched && `${formatBalance(balance?.value!)} ${balance?.symbol}`}</span>
 
                     </div>
 
@@ -98,7 +124,7 @@ const LiquidityModal = (): React.JSX.Element => {
                     <div>
 
                         <span className='text-2xl text-white font-medium'>Balance: </span>
-                        <span className='text-2xl text-white font-medium'>10</span>
+                        <span className='text-2xl text-white font-medium'>{isFetched && `${usdtBalance} USDT`}</span>
 
                     </div>
 

@@ -10,7 +10,7 @@ import { Button } from '../ui/button';
 import { Input } from '../ui/input';
 import SettingsModal from './SettingsModal';
 import { useAccount, useBalance } from 'wagmi';
-import { getUsdtBalance, USDT_CONTRACT, WJNFTC_CONTRACT } from '@/constants/readFunctions';
+import { getTokenAmountOut, getTokenReserves, getUsdtBalance, USDT_CONTRACT, WJNFTC_CONTRACT } from '@/constants/readFunctions';
 
 import { swap } from '@/constants/writeFunctions';
 import { errorMsg, formatBalance, successMsg } from '@/utils/utilities/utilities';
@@ -23,7 +23,8 @@ const SwapModal = (): React.JSX.Element => {
     const {data: balance, isFetched} = useBalance({address});
     const [showDetails, setShowDetails] = useState<boolean>(false);
     const [showSetings, setShowSettings] = useState<boolean>(false);
-    const [amount, setAmount] = useState<string>();
+    const [amount, setAmount] = useState<string>("");
+    const [amountOut , setAmountOut] = useState<string>("");
     const [usdtBalance , setUsdtBalance] = useState<string>();
     const [tokenChange, setTokenChange] = useState<boolean>(false);
 
@@ -99,8 +100,48 @@ const SwapModal = (): React.JSX.Element => {
 
         updateData();
 
-
     }, [address, tokenChange, balance?.value])
+
+    useEffect(() => {
+
+        const calculateAmountOut = async(): Promise<void> => {
+
+            if(!amount) return;
+
+            const amountIn = ethers.parseUnits(amount?.toString()! ?? "0" , 18);
+
+            if(!tokenChange){
+
+                const reserves = await getTokenReserves(WJNFTC_CONTRACT, USDT_CONTRACT);
+
+                const amountOut = await getTokenAmountOut(amountIn, reserves[0], reserves[1]);
+
+                console.log(amountOut);
+
+                const amountOutFormatted = ethers.formatUnits(amountOut?.toString()!, 18);
+
+                setAmountOut(amountOutFormatted!.toString());
+
+            }else{
+
+                const reserves = await getTokenReserves(USDT_CONTRACT, WJNFTC_CONTRACT);
+
+                const amountOut = await getTokenAmountOut(amountIn, reserves[0], reserves[1]);
+
+                const fomattedAmountOut = ethers.formatUnits(amountOut?.toString()! ?? "0", 18);
+
+                console.log(amountOut);
+
+                setAmountOut(fomattedAmountOut!.toString());
+
+
+            }
+
+        }
+
+        calculateAmountOut();
+
+    }, [amount, tokenChange])
 
     return (
         <div className="relative min-h-[37rem] max-w-[35rem] w-full rounded-2xl flex items-center justify-center gap-5 text-white flex-col px-6 py-4 shadow-custom">
@@ -151,7 +192,6 @@ const SwapModal = (): React.JSX.Element => {
 
                     <span className='text-2xl text-white font-medium'>Balance</span>
                     <span className='text-2xl text-white font-medium'>{tokenChange ? isFetched && (`${usdtBalance} USDT`) : isFetched && `${(formatBalance(balance?.value!))} ${balance?.symbol}`}</span>
-                    {/* <span className='text-2xl text-white font-medium'>10</span> */}
 
                 </div>
 
@@ -187,6 +227,8 @@ const SwapModal = (): React.JSX.Element => {
                     <Input
                         className='w-[5rem] h-[2rem] bg-transparent text-white border-none'
                         readOnly={true}
+                        value={amount ? amountOut : ""}
+
                     />
 
                 </div>

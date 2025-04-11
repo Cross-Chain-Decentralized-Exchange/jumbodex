@@ -1,3 +1,4 @@
+import { DexABI } from "@/utils/config/ABIs/dex.abi";
 import {StakeABI} from "@/utils/config/ABIs/stake.abi";
 import { UsdtABI } from "@/utils/config/ABIs/usdt.abi";
 import { formatBalance } from "@/utils/utilities/utilities";
@@ -262,6 +263,44 @@ export const getUsdtBalance = async(address: `0x${string}`): Promise<bigint | vo
     } catch (error) {
 
         console.log(error);
+        
+    }
+
+}
+
+export const getTokenAmountOut = async(amountIn: bigint, reserveIn: bigint, reserveOut: bigint): Promise<bigint | void> => {
+
+    try {
+
+        const contract = await getContractInstance(DEX_CONTRACT, DexABI as []);
+
+        const amounOut = await contract!.getAmountOut(amountIn, reserveIn, reserveOut);
+
+        return amounOut;
+
+    } catch (error) {
+
+        console.log(error);
+        
+    }
+
+}
+
+export const getTokenReserves = async(tokenAddress1: `0x${string}`, tokenAddress2: `0x${string}`): Promise<bigint[]> => {
+
+    try {
+
+        const contract = await getContractInstance(DEX_CONTRACT, DexABI as []);
+        
+        const reserves = await contract!.getMyReserve(FACTORY_CONTRACT, tokenAddress1, tokenAddress2);
+
+        return reserves;
+
+    } catch (error) {
+
+        console.log(error);
+
+        return [];
         
     }
 
