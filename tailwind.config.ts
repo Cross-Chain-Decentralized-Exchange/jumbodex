@@ -49,7 +49,7 @@ export default {
   				'3': 'hsl(var(--chart-3))',
   				'4': 'hsl(var(--chart-4))',
   				'5': 'hsl(var(--chart-5))'
-  			}
+  			},
   		},
   		borderRadius: {
   			lg: 'var(--radius)',
@@ -60,7 +60,10 @@ export default {
 
 			"custom": "0px 3px 22px 5px rgba(124, 53, 197, 0.3)",
 
-		}
+		},
+		backgroundImage: {
+			'custom-gradient': 'linear-gradient(to right, #7C35C5, #00FEBD)',
+		  },
   	}
   },
   plugins: [require("tailwindcss-animate")],

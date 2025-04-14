@@ -54,13 +54,13 @@ const Header = (): React.JSX.Element => {
 
                     </div> */}
 
-                    <div className='max-w-[47rem] w-full h-[5rem] bg-[#7C35C566] bg-opacity-70 rounded-lg hidden md:flex items-center justify-center'>
+                    <div className='max-w-[47rem] w-full h-[5rem] bg-gradient-to-r from-[#7C35C5] to-[#00FEBDB2] bg-opacity-70 rounded-lg hidden md:flex items-center justify-center'>
 
                         <ul className='flex items-center justify-center flex-row gap-[68px]'>
 
                             <Link href={"/swap"}><li className={`${pathName === "/swap" ? "font-semibold underline underline-offset-8" : "font-normal no-underline"} text-xl text-white font-normal cursor-pointer`}>Swap</li></Link>
                             <Link href={"/liquidity"}><li className={`${pathName === "/liquidity" ? "font-semibold underline underline-offset-8" : "font-normal no-underline"} text-xl text-white font-normal cursor-pointer`}>Liquidity</li></Link>
-                            <Link href={"/trade"}><li className={`${pathName === "/trade" ? "font-semibold underline underline-offset-8" : "font-normal no-underline"} text-2xl text-white font-normal cursor-pointer`}>Trade</li></Link>
+                            <Link href={"/trade"}><li className={`${pathName === "/trade" ? "font-semibold underline underline-offset-8" : "font-normal no-underline"} text-2xl text-white font-normal cursor-pointer`}>Stake</li></Link>
                             <Link href={"/dashboard"}><li className={`${pathName === "/dashboard" ? "font-semibold underline underline-offset-8" : "font-normal no-underline"} text-xl text-white font-normal cursor-pointer`}>Dashboard</li></Link>
 
                         </ul>
