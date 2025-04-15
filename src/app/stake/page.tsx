@@ -114,8 +114,8 @@ const page = (): React.JSX.Element => {
 
             <div className='flex items-center justify-center flex-row gap-20'>
 
-                <div className={`${activeTab === 0 ? "text-[#7C35C5] border-[#7C35C5] font-semibold" : "text-white border-white font-normal"} text-3xl cursor-pointer border-b-2 pb-2 title-font`} onClick={() => setActiveTab(0)}>Stake</div>
-                <div className={`${activeTab === 1 ? "text-[#7C35C5] border-[#7C35C5] font-semibold" : "text-white border-white font-normal"} text-3xl cursor-pointer border-b-2 pb-2 title-font`} onClick={() => setActiveTab(1)}>Unstake</div>
+                <div className={`${activeTab === 0 ? "text-[#7C35C5] border-[#7C35C5] font-semibold" : "text-white border-white font-normal"} text-3xl cursor-pointer border-b-2 pb-2 content-font`} onClick={() => setActiveTab(0)}>Stake</div>
+                <div className={`${activeTab === 1 ? "text-[#7C35C5] border-[#7C35C5] font-semibold" : "text-white border-white font-normal"} text-3xl cursor-pointer border-b-2 pb-2 content-font`} onClick={() => setActiveTab(1)}>Unstake</div>
 
             </div>
 

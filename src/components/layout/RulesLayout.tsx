@@ -7,7 +7,7 @@ const RulesLayout = (): React.JSX.Element => {
 
             <div className='flex items-center justify-start w-full'>
 
-                <span className='text-left text-xl font-semibold text-[#e7e1e1] title-font'>Rules and Regulations -</span>
+                <span className='text-left text-xl font-semibold text-[#e7e1e1] content-font'>Rules and Regulations -</span>
 
             </div>
 

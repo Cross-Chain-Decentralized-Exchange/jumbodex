@@ -80,15 +80,15 @@ const SubHeadingSection: React.FC<SubHeadingProps> = ({ totalStakedAmount, locke
             {isModalOpen &&
                 (<>
 
-                    <div className='fixed inset-0 flex items-center justify-center bg-black bg-opacity-30 z-10'></div>
+                    <div className='fixed inset-0 flex items-center justify-center bg-black bg-opacity-70 z-10'></div>
                     <div className='fixed z-20 inset-0 flex items-center justify-center flex-col mx-9 md:mx-0'>
 
-                        <span className='text-[#e7e1e1] max-w-[21rem] w-full flex items-center justify-end'>
+                        <span className='text-[#e7e1e1] max-w-[29rem] w-full flex items-center justify-end'>
 
-                            <X size={40} onClick={() => setIsModalOpen(false)} className='cursor-pointer' />
+                            <X size={30} onClick={() => setIsModalOpen(false)} className='cursor-pointer' />
                         </span>
 
-                        <div className='max-w-[20rem] w-full p-6 mx-auto rounded-xl bg-white flex items-center justify-center flex-col shadow-lg'>
+                        <div className='max-w-[28rem] w-full p-6 mx-auto rounded-xl bg-white flex items-center justify-center flex-col shadow-lg'>
 
                             {
 

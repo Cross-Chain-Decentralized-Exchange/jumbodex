@@ -173,7 +173,7 @@ const TransactionsModal: React.FC<TransactionModalProps> = ({stakedNotifications
 
       <div className='flex items-center justify-between'>
 
-        <span className='text-[#e7e1e1] title-font'>Transactions</span>
+        <span className='text-[#e7e1e1] content-font'>Transactions</span>
         <button className='text-xl text-[#7C35C5] border-b-2 border-[#7C35C5] content-font' onClick={() => setTab(3)}>View All</button>
 
       </div>

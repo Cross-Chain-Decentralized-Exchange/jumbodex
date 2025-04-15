@@ -9,6 +9,7 @@ import { StakeABI } from '@/utils/config/ABIs/stake.abi'
 import { Button } from '../ui/button'
 import { TilesSectionProps } from '@/types/types'
 import { errorMsg, successMsg } from '@/utils/utilities/utilities'
+import CustomGradientButton from '../shared/CustomGradientButton'
 
 
 
@@ -129,14 +130,14 @@ const TilesSection: React.FC<TilesSectionProps> = ({ lockedAmount, setLockedAmou
                 <div className='h-full w-[2px] opacity-40 bg-slate-600'></div>
 
                 <div className='flex items-center justify-center flex-col'>
-                    <span className='text-[16px] font-light text-center text-[#e7e1e1] title-font'>Total Locked Amount:</span>
+                    <span className='text-[16px] font-light text-center text-[#e7e1e1] content-font'>Total Locked Amount:</span>
                     <span className='text-[20px] font-bold text-center text-[#7C35C5] w-full content-font'>{`${lockedAmount?.toString() ?? 0} JNFTC`}</span>
                 </div>
             </div>
 
             <div className='flex items-center justify-center flex-row flex-wrap sm:flex-nowrap sm:gap-8 gap-12 min-h-[220px] h-full md:h-[220px] w-full lg:max-w-[648px]'>
                 <div className='flex items-center justify-center flex-col bg-[#9691911A] min-h-[150px] h-full w-[43%] max-w-[50%] px-5'>
-                    <span className='md:text-[16px] text-[14px]  font-light w-full text-center text-[#e7e1e1] title-font'>Last Claimed At:</span>
+                    <span className='md:text-[16px] text-[14px]  font-light w-full text-center text-[#e7e1e1] content-font'>Last Claimed At:</span>
 
                     {
                         stakedNotifications?.length > 0 ?
@@ -149,7 +150,7 @@ const TilesSection: React.FC<TilesSectionProps> = ({ lockedAmount, setLockedAmou
                 </div>
 
                 <div className='flex items-center justify-center flex-col bg-[#9691911A] min-h-[150px] h-full w-[43%] max-w-[50%] px-5'>
-                    <span className='md:text-[16px] text-[14px] font-light w-full text-center text-[#e7e1e1] title-font'>Next Reward At:</span>
+                    <span className='md:text-[16px] text-[14px] font-light w-full text-center text-[#e7e1e1] content-font'>Next Reward At:</span>
 
                     {
                         totalStakedAmount > 0 ? 
@@ -163,12 +164,13 @@ const TilesSection: React.FC<TilesSectionProps> = ({ lockedAmount, setLockedAmou
 
                 <div className='flex items-center justify-center flex-col bg-[#9691911A] min-h-[150px] h-full w-[43%] max-w-[50%] gap-5 px-2'>
                     <div className='flex items-center justify-start flex-col w-full'>
-                        <span className='md:text-[16px] text-[14px] font-light w-full text-center text-[#e7e1e1] title-font'>Available Rewards:</span>
+                        <span className='md:text-[16px] text-[14px] font-light w-full text-center text-[#e7e1e1] content-font'>Available Rewards:</span>
                         <span className='md:text-[20px] text-[14px] font-bold text-center w-full text-[#7C35C5] content-font'>{`${rewardAmount! ?? 0} JNFTC`}</span>
                     </div>
 
                     <div className='flex items-center justify-center w-full'>
-                        <Button variant={"custom"} size={"custom"} className='max-w-[12rem] w-full text-[#7C35C5] border border-[#7C35C5] disabled:opacity-50 hover:text-[#e7e1e1] content-font' onClick={claimUserRewards} disabled={!rewardAmount}>Claim Rewards</Button>
+                        {/* <Button variant={"custom"} size={"custom"} className='max-w-[12rem] w-full text-[#7C35C5] border border-[#7C35C5] disabled:opacity-50 hover:text-[#e7e1e1] content-font' onClick={claimUserRewards} disabled={!rewardAmount}>Claim Rewards</Button> */}
+                        <CustomGradientButton name='Claim Rewards' size='lg' className='h-[3rem] w-[10rem] hover:bg-transparent content-font disabled:opacity-50 hover:text-[#e7e1e1]' disabled={!rewardAmount} onClick={claimUserRewards}/>
                     </div>
                 </div>
             </div>
