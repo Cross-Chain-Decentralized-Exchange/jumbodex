@@ -10,6 +10,7 @@ import { useAccount, useBalance } from 'wagmi';
 import { DexABI } from '@/utils/config/ABIs/dex.abi';
 import { ethers } from 'ethers';
 import { errorMsg, formatBalance, successMsg } from '@/utils/utilities/utilities';
+import CustomGradientButton from '../shared/CustomGradientButton';
 
 
 const LiquidityModal = (): React.JSX.Element => {
@@ -25,6 +26,13 @@ const LiquidityModal = (): React.JSX.Element => {
     const addLiquidity = async(): Promise<void> => {
 
         try {
+
+            if(!wjnftcAmount || !usdtAmount){
+
+                errorMsg("Please Provide All Data");
+                return;
+
+            }
 
             const amountADesired = ethers.parseUnits(wjnftcAmount!.toString(), 18);
             const amountBDesired = ethers.parseUnits(usdtAmount!.toString(), 18);
@@ -86,17 +94,17 @@ const LiquidityModal = (): React.JSX.Element => {
             <div className='flex items-center justify-center gap-3 flex-col w-full'>
 
                 <div className='flex justify-start w-full'>
-                    <span className='text-2xl text-white font-normal p-6'>
+                    <span className='text-2xl text-[#e7e1e1] font-normal p-6 content-font'>
                         Deposit Amount
                     </span>
                 </div>
-                <div className='flex items-center justify-between w-full p-6'>
+                <div className='flex items-center justify-between w-full p-6 content-font'>
 
-                    <span className='text-2xl text-white font-semibold'>JNFTC</span>
+                    <span className='text-2xl text-[#e7e1e1] font-semibold'>JNFTC</span>
 
                     <div>
-                        <span className='text-2xl text-white font-medium'>Balance: </span>
-                        <span className='text-2xl text-white font-medium'>{isFetched && `${formatBalance(balance?.value!)} ${balance?.symbol}`}</span>
+                        <span className='text-2xl text-[#e7e1e1] font-medium'>Balance: </span>
+                        <span className='text-2xl text-[#e7e1e1] font-medium'>{isFetched && `${formatBalance(balance?.value!)}`}</span>
 
                     </div>
 
@@ -104,12 +112,12 @@ const LiquidityModal = (): React.JSX.Element => {
                 <div className='flex items-end justify-end w-full flex-col bg-[#0F0F0F] p-5 rounded-xl gap-3'>
 
                     <Input 
-                    className='w-[5rem] h-[2rem] bg-transparent text-white border-none' 
+                    className='w-[5rem] h-[2rem] bg-transparent text-[#e7e1e1] border-none' 
                     type='number' 
                     value={wjnftcAmount ?? ""}
                     onChange={(e: React.ChangeEvent<HTMLInputElement>) => setWjnftcAmount(e?.target?.value)}
                     />
-                    <span className='text-2xl text-white font-medium'>Max</span>
+                    <span className='text-2xl text-[#e7e1e1] font-medium cursor-pointer content-font' onClick={() => setWjnftcAmount(formatBalance(balance?.value!))}>Max</span>
 
                 </div>
 
@@ -117,14 +125,14 @@ const LiquidityModal = (): React.JSX.Element => {
 
             <div className='flex items-center justify-center gap-4 flex-col w-full'>
 
-                <div className='flex items-center justify-between w-full p-6'>
+                <div className='flex items-center justify-between w-full p-6 content-font'>
 
-                    <span className='text-2xl text-white font-semibold'>USDT</span>
+                    <span className='text-2xl text-[#e7e1e1] font-semibold'>USDT</span>
 
                     <div>
 
-                        <span className='text-2xl text-white font-medium'>Balance: </span>
-                        <span className='text-2xl text-white font-medium'>{isFetched && `${usdtBalance} USDT`}</span>
+                        <span className='text-2xl text-[#e7e1e1] font-medium'>Balance: </span>
+                        <span className='text-2xl text-[#e7e1e1] font-medium'>{isFetched && `${usdtBalance}`}</span>
 
                     </div>
 
@@ -133,12 +141,12 @@ const LiquidityModal = (): React.JSX.Element => {
                 <div className='flex justify-end items-end w-full flex-col gap-3 bg-[#0F0F0F] p-5 rounded-xl'>
 
                     <Input 
-                    className='w-[5rem] h-[2rem] bg-transparent text-white border-none' 
+                    className='w-[5rem] h-[2rem] bg-transparent text-[#e7e1e1] border-none' 
                     type='number' 
                     value={usdtAmount ?? ""}
                     onChange={(e: React.ChangeEvent<HTMLInputElement>) => setUsdtAmount(e?.target?.value)}
                     />
-                    <span className='text-2xl text-white font-medium'>Max</span>
+                    <span className='text-2xl text-[#e7e1e1] font-medium cursor-pointer' onClick={() => setUsdtAmount(usdtBalance)}>Max</span>
 
                 </div>
 
@@ -147,14 +155,14 @@ const LiquidityModal = (): React.JSX.Element => {
 
             <div className='flex items-center justify-center w-full py-2 gap-3 flex-col rounded-xl'>
 
-                <div className='flex items-center justify-between w-full px-5'>
+                <div className='flex items-center justify-between w-full px-5 content-font'>
 
 
-                    <span className='text-xl text-white font-semibold'>Fees</span>
+                    <span className='text-xl text-[#e7e1e1] font-semibold'>Fees</span>
 
                     <div className='flex items-center justify-center gap-2'>
-                        <span className='text-white text-lg'>0.2%</span>
-                        {/* <FaAngleDown className={`text-white cursor-pointer ${showDetails ? "transition transform duration-150 ease-in rotate-180" : "transition transform ease-out duration-300 rotate-0"}`} size={20} onClick={() => setShowDetails(!showDetails)} /> */}
+                        <span className='text-[#e7e1e1] text-lg'>0.2%</span>
+                        {/* <FaAngleDown className={`text-[#e7e1e1] cursor-pointer ${showDetails ? "transition transform duration-150 ease-in rotate-180" : "transition transform ease-out duration-300 rotate-0"}`} size={20} onClick={() => setShowDetails(!showDetails)} /> */}
 
                     </div>
 
@@ -184,13 +192,13 @@ const LiquidityModal = (): React.JSX.Element => {
 
                     <div className='flex justify-start w-full mb-5'>
 
-                        <span className='text-white text-lg font-medium'>Prices And Pool Share</span>
+                        <span className='text-[#e7e1e1] text-lg font-medium'>Prices And Pool Share</span>
 
                     </div>
                     <div className='flex items-center justify-between w-full mb-1'>
 
-                        <span className='text-white text-lg font-normal'>JNFTC per USDT</span>
-                        <span className='text-white text-lg font-normal'>0.001JNFTC</span>
+                        <span className='text-[#e7e1e1] text-lg font-normal'>JNFTC per USDT</span>
+                        <span className='text-[#e7e1e1] text-lg font-normal'>0.001JNFTC</span>
 
                     </div>
 
@@ -198,16 +206,16 @@ const LiquidityModal = (): React.JSX.Element => {
 
                     <div className='flex items-center justify-between w-full mb-1'>
 
-                        <span className='text-white text-lg font-normal'>USDT per JNFTC</span>
-                        <span className='text-white text-lg font-normal'>25.77USDT</span>
+                        <span className='text-[#e7e1e1] text-lg font-normal'>USDT per JNFTC</span>
+                        <span className='text-[#e7e1e1] text-lg font-normal'>25.77USDT</span>
 
                     </div>
 
                     <div className='h-[1px] w-full bg-slate-700'></div>
                     <div className='flex items-center justify-between w-full mt-1'>
 
-                        <span className='text-white text-lg font-normal'>No. Of LP Tokens</span>
-                        <span className='text-white text-lg font-normal'>92LP</span>
+                        <span className='text-[#e7e1e1] text-lg font-normal'>No. Of LP Tokens</span>
+                        <span className='text-[#e7e1e1] text-lg font-normal'>92LP</span>
 
                     </div>
 
@@ -219,7 +227,9 @@ const LiquidityModal = (): React.JSX.Element => {
 
             <div className='flex items-center justify-center mb-2 mt-5'>
 
-                <Button variant={"custom"} size={"custom"} className='bg-[#7C35C5] border-none w-[13rem] text-2xl' onClick={addLiquidity}>Add Liquidity</Button>
+                {/* <Button variant={"custom"} size={"custom"} className='bg-[#7C35C5] border-none w-[13rem] text-2xl' onClick={addLiquidity}>Add Liquidity</Button> */}
+
+                <CustomGradientButton name='Add Liquidity' size='lg' className='h-[3rem] w-[10rem] hover:bg-transparent content-font' onClick={addLiquidity}/>
 
             </div>
 

@@ -213,8 +213,8 @@ const Footer = () => {
           {/* Navigation Links */}
           <div className="lg:col-span-8 md:col-span-4 grid grid-cols-2 md:grid-cols-3 gap-8">
             {/* Pages */}
-            <div>
-              <h3 className="text-white text-lg font-bold mb-4 relative inline-block">
+            <div className="flex items-center justify-center flex-col md:block">
+              <h3 className="text-white text-lg font-bold mb-4 relative inline-flex items-center justify-center">
                 Pages
                 <span className="absolute -bottom-1 left-0 w-12 h-[2px] bg-gradient-to-r from-[#7C35C5] to-[#00FEBD]"></span>
               </h3>
@@ -235,8 +235,8 @@ const Footer = () => {
             </div>
 
             {/* Community */}
-            <div>
-              <h3 className="text-white text-lg font-bold mb-4 relative inline-block">
+            <div className="flex items-center justify-center flex-col md:block">
+              <h3 className="text-white text-lg font-bold mb-4 relative inline-flex items-center justify-center">
                 Community
                 <span className="absolute -bottom-1 left-0 w-12 h-[2px] bg-gradient-to-r from-[#7C35C5] to-[#00FEBD]"></span>
               </h3>
@@ -257,8 +257,8 @@ const Footer = () => {
             </div>
 
             {/* Legal */}
-            <div>
-              <h3 className="text-white text-lg font-bold mb-4 relative inline-block">
+            <div className="flex items-center justify-center flex-col md:block">
+              <h3 className="text-white text-lg font-bold mb-4 relative inline-flex items-center justify-center">
                 Legal
                 <span className="absolute -bottom-1 left-0 w-12 h-[2px] bg-gradient-to-r from-[#7C35C5] to-[#00FEBD]"></span>
               </h3>

@@ -10,6 +10,7 @@ import { STAKING_CONTRACT_ADDRESS } from '@/constants/readFunctions';
 import { StakeABI } from '@/utils/config/ABIs/stake.abi';
 import { UnstakeModalProps } from '@/types/types';
 import { errorMsg, formatBalance, successMsg } from '@/utils/utilities/utilities';
+import CustomGradientButton from '../shared/CustomGradientButton';
 
 
 const UnstakeModal: React.FC<UnstakeModalProps> = ({availableTokenAmount, setAvailableTokenAmount, lockedAmount, totalStakedAmount, rewardAmount}): React.JSX.Element => {
@@ -64,17 +65,17 @@ const UnstakeModal: React.FC<UnstakeModalProps> = ({availableTokenAmount, setAva
             <div className='flex items-center justify-center gap-3 flex-col w-full'>
 
                 <div className='flex justify-start w-full'>
-                    <span className='text-2xl text-white font-normal p-6'>
+                    <span className='text-2xl text-[#e7e1e1] font-normal p-6 content-font'>
                         Unstaking Amount
                     </span>
                 </div>
-                <div className='flex items-center justify-between w-full px-6 py-3'>
+                <div className='flex items-center justify-between w-full px-6 py-3 content-font'>
 
-                    <span className='text-2xl text-white font-semibold'>JNFTC</span>
+                    <span className='text-2xl text-[#e7e1e1] font-semibold '>JNFTC</span>
 
                     <div>
-                        <span className='text-2xl text-white font-medium'>Balance: </span>
-                        <span className='text-2xl text-white font-medium'>{isFetched && (formatBalance(balance?.value!))}</span>
+                        <span className='text-2xl text-[#e7e1e1] font-medium'>Balance: </span>
+                        <span className='text-2xl text-[#e7e1e1] font-medium'>{isFetched && (formatBalance(balance?.value!))}</span>
 
                     </div>
 
@@ -82,12 +83,12 @@ const UnstakeModal: React.FC<UnstakeModalProps> = ({availableTokenAmount, setAva
                 <div className='flex items-end justify-end w-full flex-col bg-[#0F0F0F] p-5 rounded-xl gap-3'>
 
                     <Input 
-                    className='w-[5rem] h-[2rem] bg-transparent text-white border-none' 
+                    className='w-[5rem] h-[2rem] bg-transparent text-[#e7e1e1] border-none' 
                     type='number' 
                     required={true} 
                     value={tokenAmount}
                     onChange={(e: React.ChangeEvent<HTMLInputElement>) => setTokenAmount(Number(e?.target?.value))} />
-                    <span className='text-2xl text-white font-medium'>Max</span>
+                    <span className='text-2xl text-[#e7e1e1] font-medium content-font'>Max</span>
 
                 </div>
 
@@ -95,7 +96,7 @@ const UnstakeModal: React.FC<UnstakeModalProps> = ({availableTokenAmount, setAva
 
             <div className='flex justify-start w-full px-5 py-2'>
 
-                    <span className='text-2xl text-white font-semibold'>Your Position</span>             
+                    <span className='text-2xl text-[#e7e1e1] font-semibold content-font'>Your Position</span>             
 
             </div>
 
@@ -106,8 +107,8 @@ const UnstakeModal: React.FC<UnstakeModalProps> = ({availableTokenAmount, setAva
 
                     <div className='flex items-center justify-between w-full mb-1'>
 
-                        <span className='text-white text-lg font-normal'>Your Staked Amount</span>
-                        <span className='text-white text-lg font-normal'>{totalStakedAmount ?? 0} {balance?.symbol}</span>
+                        <span className='text-[#e7e1e1] text-lg font-normal content-font'>Your Staked Amount</span>
+                        <span className='text-[#e7e1e1] text-lg font-normal content-font'>{totalStakedAmount ?? 0} {balance?.symbol}</span>
 
                     </div>
 
@@ -116,8 +117,8 @@ const UnstakeModal: React.FC<UnstakeModalProps> = ({availableTokenAmount, setAva
 
                     <div className='flex items-center justify-between w-full mb-1'>
 
-                        <span className='text-white text-lg font-normal'>Your Rewards</span>
-                        <span className='text-white text-lg font-normal'>{rewardAmount ?? 0} {balance?.symbol}</span>
+                        <span className='text-[#e7e1e1] text-lg font-normal content-font'>Your Rewards</span>
+                        <span className='text-[#e7e1e1] text-lg font-normal content-font'>{rewardAmount ?? 0} {balance?.symbol}</span>
 
                     </div>
 
@@ -125,8 +126,8 @@ const UnstakeModal: React.FC<UnstakeModalProps> = ({availableTokenAmount, setAva
 
                     <div className='flex items-center justify-between w-full mb-1'>
 
-                        <span className='text-white text-lg font-normal'>JNFTC In Wallet</span>
-                        <span className='text-white text-lg font-normal'>{isFetched && (formatBalance(balance?.value!))} {balance?.symbol}</span>
+                        <span className='text-[#e7e1e1] text-lg font-normal content-font'>JNFTC In Wallet</span>
+                        <span className='text-[#e7e1e1] text-lg font-normal content-font'>{isFetched && (formatBalance(balance?.value!))} {balance?.symbol}</span>
 
                     </div>
 
@@ -138,7 +139,9 @@ const UnstakeModal: React.FC<UnstakeModalProps> = ({availableTokenAmount, setAva
 
             <div className='flex items-center justify-center mb-2 mt-5'>
 
-                <Button variant={"custom"} size={"custom"} className='bg-[#7C35C5] border-none w-[13rem] text-2xl' onClick={() => unstakeTokens()}>Unstake</Button>
+                {/* <Button variant={"custom"} size={"custom"} className='bg-[#7C35C5] border-none w-[13rem] text-2xl' onClick={() => unstakeTokens()}>Unstake</Button> */}
+
+                <CustomGradientButton name='Unstake' size='lg' className='h-[3rem] w-[10rem] hover:bg-transparent content-font' onClick={unstakeTokens}/>
 
             </div>
 

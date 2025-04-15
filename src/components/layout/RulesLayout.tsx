@@ -3,18 +3,18 @@ import React from 'react'
 const RulesLayout = (): React.JSX.Element => {
     return (
 
-        <div className='flex items-center justify-start w-full flex-col p-5 bg-[#9691911A] gap-7 lg:max-w-[648px]'>
+        <div className='flex items-center justify-start w-full flex-col p-5 bg-[#9691911A] gap-7 lg:max-w-[648px] '>
 
             <div className='flex items-center justify-start w-full'>
 
-                <span className='text-left text-xl font-semibold text-white'>Rules and Regulations -</span>
+                <span className='text-left text-xl font-semibold text-[#e7e1e1] title-font'>Rules and Regulations -</span>
 
             </div>
 
-            <div className='flex justify-start flex-col w-full'>
-                <span className='text-left text-xl w-full font-base text-white'>Staking -</span>
+            <div className='flex justify-start flex-col w-full content-font'>
+                <span className='text-left text-xl w-full font-base text-[#e7e1e1]'>Staking -</span>
 
-                <ul className='text-left w-full text-lg font-extralight list-disc px-5 text-white'>
+                <ul className='text-left w-full text-lg font-extralight list-disc px-5 text-[#e7e1e1]'>
 
                     <li>The minimum amount to stake is 2000 JNFTC</li>
 
@@ -25,11 +25,11 @@ const RulesLayout = (): React.JSX.Element => {
 
                 </ul>
             </div>
-            <div className='flex items-center justify-start flex-col w-full'>
+            <div className='flex items-center justify-start flex-col w-full content-font'>
 
-                <span className='text-left text-xl w-full font-base text-white'>Unstaking -</span>
+                <span className='text-left text-xl w-full font-base text-[#e7e1e1]'>Unstaking -</span>
 
-                <ul className='text-left w-full text-lg font-extralight list-disc px-5 text-white'>
+                <ul className='text-left w-full text-lg font-extralight list-disc px-5 text-[#e7e1e1]'>
 
 
                 <li>Only stakes older than the minimum staking period (3 years) can be unstaked.</li>
@@ -40,11 +40,11 @@ const RulesLayout = (): React.JSX.Element => {
 
                 </ul>
             </div>
-            <div className='flex items-center justify-start flex-col'>
+            <div className='flex items-center justify-start flex-col content-font'>
 
-                <span className='text-left text-xl font-base w-full text-white'>Rewards -</span>
+                <span className='text-left text-xl font-base w-full text-[#e7e1e1]'>Rewards -</span>
 
-                <ul className='text-left w-full text-lg font-extralight list-disc px-5 text-white'>
+                <ul className='text-left w-full text-lg font-extralight list-disc px-5 text-[#e7e1e1]'>
 
                 <li>Rewards are calculated for stakes locked for at least 90 days from the last Claim Time stamp.</li>
 

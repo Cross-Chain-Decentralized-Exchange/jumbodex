@@ -13,6 +13,18 @@ html{
 
 }
 
+.title-font{
+
+  font-family: var(--font-inter);
+
+}
+
+.content-font{
+
+  font-family: var(--font-space-grotesk);
+
+}
+
 @layer base {
   :root {
     --background: 0 0% 100%;

@@ -38,9 +38,9 @@ const page = (): React.JSX.Element => {
       <div className='flex items-center justify-center flex-col gap-2'>
 
           {/* <span className='text-transparent bg-clip-text bg-gradient-to-r  from-[#7C35C5] to-[#00FEBDB2] text-3xl font-semibold'>Swap</span> */}
-          <span className="text-transparent bg-custom-gradient bg-clip-text text-3xl font-semibold">Swap</span>
+          <span className="text-transparent bg-custom-gradient bg-clip-text text-3xl font-semibold title-font">Swap</span>
 
-          <span className='text-white text-xl font-normal'>Fast,Fair And Flexible</span>
+          <span className='text-white text-xl font-normal content-font'>Fast,Fair And Flexible</span>
 
       </div>
 

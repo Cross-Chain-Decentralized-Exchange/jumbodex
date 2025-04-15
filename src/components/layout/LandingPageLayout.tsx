@@ -5,7 +5,7 @@ import Image from 'next/image'
 
 const LandingPageLayout = (): React.JSX.Element => {
     return (
-        <div className='relative h-screen bg-cover bg-center mx-5 bg-[url("/assets/LandingPage/LandingPageBg.jpg")]'>
+        <div className='relative h-screen bg-cover bg-center mx-5 bg-[url("/assets/LandingPage/LandingPageBg.png")]'>
 
             <div className='absolute flex items-center justify-center flex-col h-full w-full gap-40'>
 
@@ -15,19 +15,19 @@ const LandingPageLayout = (): React.JSX.Element => {
 
                     <div className='text-center block md:hidden'>
 
-                        <span className='mx-4 text-5xl bg-custom-gradient bg-clip-text text-transparent font-semibold text-center mt-5'>Stake <br/> Swap Thrive<br /></span>
-                        <span className='mx-4 text-5xl bg-custom-gradient bg-clip-text text-transparent font-semibold text-center mt-5'>The Jumbo BlockChain Way</span>
+                        <span className='mx-4 text-5xl bg-custom-gradient bg-clip-text text-transparent font-semibold text-center mt-5 title-font'>Stake <br/> Swap Thrive<br /></span>
+                        <span className='mx-4 text-5xl bg-custom-gradient bg-clip-text text-transparent font-semibold text-center mt-5 title-font'>The Jumbo BlockChain Way</span>
 
                     </div>
 
                     <div className='text-center hidden md:block'>
 
-                        <span className='mx-4 text-7xl bg-custom-gradient bg-clip-text text-transparent font-semibold text-center mt-5'>Stake Swap Thrive<br /></span>
-                        <span className='mx-4 text-7xl bg-custom-gradient bg-clip-text text-transparent font-semibold text-center mt-5'>for Limitless Possibilities</span>
+                        <span className='mx-4 text-7xl bg-custom-gradient bg-clip-text text-transparent font-semibold text-center mt-5 title-font'>Stake Swap Thrive<br /></span>
+                        <span className='mx-4 text-7xl bg-custom-gradient bg-clip-text text-transparent font-semibold text-center mt-5 title-font'>The Jumbo BlockChain Way</span>
 
                     </div>
 
-                    <span className='text-white text-3xl md:text-4xl text-center px-4'>Swap Smarter, Trade Faster  <br />
+                    <span className='text-white text-3xl md:text-4xl text-center px-4 content-font'>Swap Smarter, Trade Faster  <br />
                         Your Gateway to Effortless Currency Exchange</span>
 
                 </div>

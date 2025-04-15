@@ -73,7 +73,7 @@ const SubHeadingSection: React.FC<SubHeadingProps> = ({ totalStakedAmount, locke
 
             <div className='flex items-center justify-end gap-10 py-5 lg:py-0'>
 
-                <button className='text-[16px] border-b-2 border-[#C980FF] text-[#C980FF]' onClick={() => setIsModalOpen(true)}>Unstake</button>
+                <button className='text-[16px] border-b-2 border-[#7C35C5] text-[#7C35C5] content-font' onClick={() => setIsModalOpen(true)}>Unstake</button>
 
             </div>
 
@@ -83,7 +83,7 @@ const SubHeadingSection: React.FC<SubHeadingProps> = ({ totalStakedAmount, locke
                     <div className='fixed inset-0 flex items-center justify-center bg-black bg-opacity-30 z-10'></div>
                     <div className='fixed z-20 inset-0 flex items-center justify-center flex-col mx-9 md:mx-0'>
 
-                        <span className='text-white max-w-[21rem] w-full flex items-center justify-end'>
+                        <span className='text-[#e7e1e1] max-w-[21rem] w-full flex items-center justify-end'>
 
                             <X size={40} onClick={() => setIsModalOpen(false)} className='cursor-pointer' />
                         </span>
@@ -97,7 +97,7 @@ const SubHeadingSection: React.FC<SubHeadingProps> = ({ totalStakedAmount, locke
                                     <>
 
                                         <div>
-                                            <span className='text-black text-[12px]'>Avaiable Tokens For Unstake {availableTokenAmount} JNFTC</span>
+                                            <span className='text-black text-[12px] content-font'>Avaiable Tokens For Unstake {availableTokenAmount} JNFTC</span>
                                         </div>
 
                                         <div>
@@ -110,7 +110,7 @@ const SubHeadingSection: React.FC<SubHeadingProps> = ({ totalStakedAmount, locke
                                                 style={{
                                                     border: 'none',
                                                     borderBottom: '2px solid',
-                                                    borderImage: 'linear-gradient(to right, #7E97FF, #C980FF) 1',
+                                                    borderImage: 'linear-gradient(to right, #7E97FF, #7C35C5) 1',
                                                     boxSizing: 'border-box',
                                                     padding: '0.75rem',
                                                     marginBottom: '1rem',
@@ -126,7 +126,7 @@ const SubHeadingSection: React.FC<SubHeadingProps> = ({ totalStakedAmount, locke
                                             <div className='flex items-center justify-center'>
 
                                                 <Button
-                                                    className=" bg-gradient-to-r from-[#7E97FF] to-[#C980FF] md:w-[169px] w-[130px] rounded-[5px] font-semibold"
+                                                    className=" bg-gradient-to-r from-[#7E97FF] to-[#7C35C5] md:w-[169px] w-[130px] rounded-[5px] font-semibold content-font"
                                                     variant={"default"}
                                                     onClick={unstakeTokens}
                                                 >
@@ -146,7 +146,7 @@ const SubHeadingSection: React.FC<SubHeadingProps> = ({ totalStakedAmount, locke
 
                                         (<div className='text-center'>
 
-                                            <span className='text-2xl text-black'>Staking Period Is Not Over Yet</span>
+                                            <span className='text-2xl text-black content-font'>Staking Period Is Not Over Yet</span>
 
                                         </div>)
 
@@ -154,7 +154,7 @@ const SubHeadingSection: React.FC<SubHeadingProps> = ({ totalStakedAmount, locke
 
                                         (<div className='text-center'>
 
-                                            <span className='text-xl text-black'>Bhai Phle Stake To Karle <br /><Link className='underline text-blue-600' href={"/trade"}>Ye Le Link</Link></span>
+                                            <span className='text-xl text-black content-font'>Bhai Phle Stake To Karle <br /><Link className='underline text-blue-600' href={"/trade"}>Ye Le Link</Link></span>
 
                                         </div>)
 

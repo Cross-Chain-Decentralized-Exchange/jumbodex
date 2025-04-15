@@ -16,8 +16,8 @@ const TransactionDetails: React.FC<TransactionDetailsProps> = ({ amount, time })
   <div className='flex flex-col items-center gap-5'>
     <div className='flex items-center justify-between md:max-w-[50%] lg:max-w-full mt-10 border-b-2 w-full pb-2 border-gray-500'>
 
-      <span className='text-white text-lg'>{amount?.slice(0, 9)} JNFTC</span>
-      <span className='text-white text-lg'>{time}</span>
+      <span className='text-[#e7e1e1] text-lg content-font'>{amount?.slice(0, 9)} JNFTC</span>
+      <span className='text-[#e7e1e1] text-lg content-font'>{time}</span>
 
     </div>
   </div>
@@ -173,16 +173,16 @@ const TransactionsModal: React.FC<TransactionModalProps> = ({stakedNotifications
 
       <div className='flex items-center justify-between'>
 
-        <span>Transactions</span>
-        <button className='text-xl text-[#C980FF] border-b-2 border-[#C980FF]' onClick={() => setTab(3)}>View All</button>
+        <span className='text-[#e7e1e1] title-font'>Transactions</span>
+        <button className='text-xl text-[#7C35C5] border-b-2 border-[#7C35C5] content-font' onClick={() => setTab(3)}>View All</button>
 
       </div>
 
       <div className='flex items-center lg:justify-start justify-center gap-5 w-full mt-5'>
 
-        <span className={`${tab === 0 ? `border-b-2 border-[#C980FF] text-[#C980FF]` : `text-white`} text-lg cursor-pointer`} onClick={() => setTab(0)}>Staked</span>
-        <span className={`${tab === 1 ? `border-b-2 border-[#C980FF] text-[#C980FF]` : `text-white`} text-lg cursor-pointer`} onClick={() => setTab(1)}>Unstaked</span>
-        <span className={`${tab === 2 ? `border-b-2 border-[#C980FF] text-[#C980FF]` : `text-white`} text-lg cursor-pointer`} onClick={() => setTab(2)}>Claimed</span>
+        <span className={`${tab === 0 ? `border-b-2 border-[#7C35C5] text-[#7C35C5]` : `text-[#e7e1e1]`} text-lg cursor-pointer content-font`} onClick={() => setTab(0)}>Staked</span>
+        <span className={`${tab === 1 ? `border-b-2 border-[#7C35C5] text-[#7C35C5]` : `text-[#e7e1e1]`} text-lg cursor-pointer content-font`} onClick={() => setTab(1)}>Unstaked</span>
+        <span className={`${tab === 2 ? `border-b-2 border-[#7C35C5] text-[#7C35C5]` : `text-[#e7e1e1]`} text-lg cursor-pointer content-font`} onClick={() => setTab(2)}>Claimed</span>
 
       </div>
 

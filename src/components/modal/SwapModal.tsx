@@ -10,11 +10,13 @@ import { Button } from '../ui/button';
 import { Input } from '../ui/input';
 import SettingsModal from './SettingsModal';
 import { useAccount, useBalance } from 'wagmi';
-import { getTokenAmountOut, getTokenReserves, getUsdtBalance, USDT_CONTRACT, WJNFTC_CONTRACT } from '@/constants/readFunctions';
+import { DEX_CONTRACT, FACTORY_CONTRACT, getContractInstance, getTokenAmountOut, getTokenReserves, getUsdtBalance, USDT_CONTRACT, WJNFTC_CONTRACT } from '@/constants/readFunctions';
 
 import { swap } from '@/constants/writeFunctions';
 import { errorMsg, formatBalance, successMsg } from '@/utils/utilities/utilities';
 import { ethers } from 'ethers';
+import CustomGradientButton from '../shared/CustomGradientButton';
+import { DexABI } from '@/utils/config/ABIs/dex.abi';
 
 
 const SwapModal = (): React.JSX.Element => {
@@ -31,6 +33,12 @@ const SwapModal = (): React.JSX.Element => {
     const swapTokens = async (): Promise<void> => {
 
         try {
+
+            if(!amount){
+
+                errorMsg("Please Provide Token Amount")
+
+            }
 
             const amountIn = ethers.parseUnits(amount!.toString(), 18);
 
@@ -139,12 +147,39 @@ const SwapModal = (): React.JSX.Element => {
 
         }
 
+        const calculateNetWorkFee = async(): Promise<void> => {
+
+            try {
+                
+                const contract = await getContractInstance(DEX_CONTRACT, DexABI as []);
+
+                const parsedAmountIn = ethers.parseUnits(amount, 18);
+                const parsedAmountOut = ethers.parseUnits(amountOut, 18);
+
+                const gasPrice = await contract?.swapExactTokensForTokens?.estimateGas(parsedAmountIn, parsedAmountOut, [WJNFTC_CONTRACT, USDT_CONTRACT], address, Math.floor(Date.now() / 1000) + 120, FACTORY_CONTRACT, {
+
+                    from: address
+
+                })
+
+                console.log("The Network Fees is", gasPrice);
+
+            } catch (error) {
+
+                console.log(error);
+                
+            }
+
+        }
+
         calculateAmountOut();
+
+        amount && amountOut && calculateNetWorkFee();
 
     }, [amount, tokenChange])
 
     return (
-        <div className="relative min-h-[37rem] max-w-[35rem] w-full rounded-2xl flex items-center justify-center gap-5 text-white flex-col px-6 py-4 shadow-custom">
+        <div className="relative min-h-[37rem] max-w-[35rem] w-full rounded-2xl flex items-center justify-center gap-5 flex-col px-6 py-4 shadow-custom">
 
             {
 
@@ -169,35 +204,36 @@ const SwapModal = (): React.JSX.Element => {
                 <GiSettingsKnobs className='rotate-90 cursor-pointer' size={20} onClick={() => setShowSettings(true)} />
             </div> */}
 
-            <div className='flex items-center justify-center gap-7 flex-col w-full bg-[#0F0F0F] p-5 rounded-xl'>
+            <div className='flex items-center justify-center gap-7 flex-col w-full bg-[#0F0F0F] p-5 rounded-xl content-font'>
 
                 <div className='flex justify-start w-full'>
-                    <span className='text-2xl text-white font-semibold'>
+                    <span className='text-2xl text-[#e7e1e1] font-semibold'>
                         From
                     </span>
                 </div>
                 <div className='flex items-center justify-between w-full'>
 
-                    <span className='text-2xl text-white font-semibold'>{tokenChange ? "USDT" : "JNFTC"}</span>
+                    <span className='text-2xl text-[#e7e1e1] font-semibold'>{tokenChange ? "USDT" : "JNFTC"}</span>
                     <Input
-                        className='w-[5rem] h-[2rem] bg-transparent text-white border-none'
+                        className='w-[5rem] h-[2rem] bg-transparent text-[#e7e1e1] border-none'
                         value={amount ? amount : ""}
                         onChange={(e: React.ChangeEvent<HTMLInputElement>) => setAmount(e.target.value)}
                         type='number'
+                        required={true}
                     />
 
 
                 </div>
                 <div className='flex items-center justify-between w-full'>
 
-                    <span className='text-2xl text-white font-medium'>Balance</span>
-                    <span className='text-2xl text-white font-medium'>{tokenChange ? isFetched && (`${usdtBalance} USDT`) : isFetched && `${(formatBalance(balance?.value!))} ${balance?.symbol}`}</span>
+                    <span className='text-2xl text-[#e7e1e1] font-medium'>Balance</span>
+                    <span className='text-2xl text-[#e7e1e1] font-medium'>{tokenChange ? isFetched && (`${usdtBalance} USDT`) : isFetched && `${(formatBalance(balance?.value!))} ${balance?.symbol}`}</span>
 
                 </div>
 
             </div>
 
-            <div className='absolute flex items-center justify-center top-60'>
+            <div className='absolute flex items-center justify-center top-[123px]'>
 
 
                 <Image
@@ -214,18 +250,18 @@ const SwapModal = (): React.JSX.Element => {
             </div>
 
 
-            <div className='flex items-center justify-center gap-7 flex-col w-full bg-[#0F0F0F] p-5 rounded-xl'>
+            <div className='flex items-center justify-center gap-7 flex-col w-full bg-[#0F0F0F] p-5 rounded-xl content-font'>
 
                 <div className='flex justify-start w-full'>
-                    <span className='text-2xl text-white font-semibold'>
+                    <span className='text-2xl text-[#e7e1e1] font-semibold'>
                         To
                     </span>
                 </div>
                 <div className='flex items-center justify-between w-full'>
 
-                    <span className='text-2xl text-white font-semibold'>{tokenChange ? "JNFTC" : "USDT"}</span>
+                    <span className='text-2xl text-[#e7e1e1] font-semibold'>{tokenChange ? "JNFTC" : "USDT"}</span>
                     <Input
-                        className='w-[5rem] h-[2rem] bg-transparent text-white border-none'
+                        className='w-[5rem] h-[2rem] bg-transparent text-[#e7e1e1] border-none'
                         readOnly={true}
                         value={amount ? amountOut : ""}
 
@@ -234,8 +270,8 @@ const SwapModal = (): React.JSX.Element => {
                 </div>
                 <div className='flex items-center justify-between w-full'>
 
-                    <span className='text-2xl text-white font-medium'>Balance</span>
-                    <span className='text-2xl text-white font-medium'>{tokenChange ? isFetched && `${formatBalance(balance?.value!)} ${balance?.symbol}` : isFetched && (`${usdtBalance} USDT`)}</span>
+                    <span className='text-2xl text-[#e7e1e1] font-medium'>Balance</span>
+                    <span className='text-2xl text-[#e7e1e1] font-medium'>{tokenChange ? isFetched && `${formatBalance(balance?.value!)} ${balance?.symbol}` : isFetched && (`${usdtBalance} USDT`)}</span>
 
                 </div>
 
@@ -244,12 +280,12 @@ const SwapModal = (): React.JSX.Element => {
 
             <div className='flex items-center justify-center w-full px-5 py-2 gap-3 bg-[#0F0F0F] flex-col rounded-xl'>
 
-                <div className='flex items-center justify-between w-full'>
+                <div className='flex items-center justify-between w-full content-font'>
 
 
-                    {/* <span className='text-xl text-white font-medium'>1JNFTC = $30 USDT</span> */}
-                    <span className='text-xl text-white font-medium'>Swap Details</span>
-                    <span><FaAngleDown className={`text-white cursor-pointer ${showDetails ? "transition transform duration-150 ease-in rotate-180" : "transition transform ease-out duration-300 rotate-0"}`} size={20} onClick={() => setShowDetails(!showDetails)} /></span>
+                    {/* <span className='text-xl text-[#e7e1e1] font-medium'>1JNFTC = $30 USDT</span> */}
+                    <span className='text-xl text-[#e7e1e1] font-medium'>Swap Details</span>
+                    <span><FaAngleDown className={`text-[#e7e1e1] cursor-pointer ${showDetails ? "transition transform duration-150 ease-in rotate-180" : "transition transform ease-out duration-300 rotate-0"}`} size={20} onClick={() => setShowDetails(!showDetails)} /></span>
 
                 </div>
 
@@ -260,20 +296,20 @@ const SwapModal = (): React.JSX.Element => {
 
                         {/* <div className='flex items-center justify-between w-full'>
 
-                            <span className='text-white text-lg font-normal'>Slippage Tolerance</span>
-                            <span className='text-white text-lg font-normal'>0.5%</span>
+                            <span className='text-[#e7e1e1] text-lg font-normal'>Slippage Tolerance</span>
+                            <span className='text-[#e7e1e1] text-lg font-normal'>0.5%</span>
 
                         </div> */}
-                        <div className='flex items-center justify-between w-full'>
+                        <div className='flex items-center justify-between w-full content-font'>
 
-                            <span className='text-white text-lg font-normal'>Minimum Receive</span>
-                            <span className='text-white text-lg font-normal'>9.34USDT</span>
+                            <span className='text-[#e7e1e1] text-lg font-normal'>Minimum Receive</span>
+                            <span className='text-[#e7e1e1] text-lg font-normal'>{amount && amountOut ? amountOut : "calculating..."} {amount && amountOut && (tokenChange ? "USDT" : "JNFTC")}</span>
 
                         </div>
-                        <div className='flex items-center justify-between w-full'>
+                        <div className='flex items-center justify-between w-full content-font'>
 
-                            <span className='text-white text-lg font-normal'>Network Fee</span>
-                            <span className='text-white text-lg font-normal'>0.7545JNFTC</span>
+                            <span className='text-[#e7e1e1] text-lg font-normal'>Network Fee</span>
+                            <span className='text-[#e7e1e1] text-lg font-normal'>0.7545JNFTC</span>
 
                         </div>
 
@@ -288,7 +324,9 @@ const SwapModal = (): React.JSX.Element => {
 
             <div className='flex items-center justify-center mb-2 mt-5'>
 
-                <Button variant={"custom"} size={"custom"} className='bg-[#7C35C5] border-none' onClick={swapTokens}>Swap</Button>
+                {/* <Button variant={"custom"} size={"custom"} className='bg-[#7C35C5] border-none' onClick={swapTokens}>Swap</Button> */}
+
+                <CustomGradientButton name='Swap' size='lg' className='h-[3rem] w-[10rem] hover:bg-transparent content-font' onClick={swapTokens}/>
 
             </div>
 

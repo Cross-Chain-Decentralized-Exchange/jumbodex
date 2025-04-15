@@ -74,3 +74,15 @@ export interface StakeModalProps {
     rewardRate: number
 
 }
+
+export interface GradientButtonProps {
+  name: string;
+  link?: string;
+  onClick?: () => void;
+  size?: 'sm' | 'md' | 'lg';
+  className?: string;
+  gradientFrom?: string;
+  gradientTo?: string;
+  disabled?: boolean;
+  icon?: any 
+}

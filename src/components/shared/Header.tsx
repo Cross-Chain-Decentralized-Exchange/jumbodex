@@ -13,12 +13,13 @@ import { useDisconnect, useAccount } from 'wagmi'
 import { usePathname } from 'next/navigation'
 
 import Link from 'next/link'
+import CustomGradientButton from './CustomGradientButton'
 
 const Header = (): React.JSX.Element => {
 
     const {disconnect} = useDisconnect();
 
-    const {isConnected} = useAccount();
+    const {isConnected, address} = useAccount();
 
     const pathName = usePathname();
 
@@ -54,18 +55,25 @@ const Header = (): React.JSX.Element => {
 
                     </div> */}
 
-                    <div className='max-w-[47rem] w-full h-[5rem] bg-gradient-to-r from-[#7C35C5] to-[#00FEBDB2] bg-opacity-70 rounded-lg hidden md:flex items-center justify-center'>
+                    {
 
-                        <ul className='flex items-center justify-center flex-row gap-[68px]'>
+                        address &&
+                        (<div className='max-w-[47rem] w-full h-[5rem] bg-gradient-to-r from-[#7C35C5] to-[#00FEBDB2] bg-opacity-70 rounded-lg hidden md:flex items-center justify-center'>
 
-                            <Link href={"/swap"}><li className={`${pathName === "/swap" ? "font-semibold underline underline-offset-8" : "font-normal no-underline"} text-xl text-white font-normal cursor-pointer`}>Swap</li></Link>
-                            <Link href={"/liquidity"}><li className={`${pathName === "/liquidity" ? "font-semibold underline underline-offset-8" : "font-normal no-underline"} text-xl text-white font-normal cursor-pointer`}>Liquidity</li></Link>
-                            <Link href={"/trade"}><li className={`${pathName === "/trade" ? "font-semibold underline underline-offset-8" : "font-normal no-underline"} text-2xl text-white font-normal cursor-pointer`}>Stake</li></Link>
-                            <Link href={"/dashboard"}><li className={`${pathName === "/dashboard" ? "font-semibold underline underline-offset-8" : "font-normal no-underline"} text-xl text-white font-normal cursor-pointer`}>Dashboard</li></Link>
+                            <ul className='flex items-center justify-center flex-row gap-[68px]'>
+    
+                                <Link href={"/swap"}><li className={`${pathName === "/swap" ? "font-semibold underline underline-offset-8" : "font-normal no-underline"} text-xl text-[#e7e1e1] font-normal cursor-pointer title-font`}>Swap</li></Link>
+                                <Link href={"/liquidity"}><li className={`${pathName === "/liquidity" ? "font-semibold underline underline-offset-8" : "font-normal no-underline"} text-xl text-[#e7e1e1] font-normal cursor-pointer title-font`}>Liquidity</li></Link>
+                                <Link href={"/stake"}><li className={`${pathName === "/stake" ? "font-semibold underline underline-offset-8" : "font-normal no-underline"} text-2xl text-[#e7e1e1] font-normal cursor-pointer title-font`}>Stake</li></Link>
+                                <Link href={"/dashboard"}><li className={`${pathName === "/dashboard" ? "font-semibold underline underline-offset-8" : "font-normal no-underline"} text-xl text-[#e7e1e1] font-normal cursor-pointer title-font`}>Dashboard</li></Link>
+    
+                            </ul>
+    
+                        </div>)
 
-                        </ul>
+                    }
 
-                    </div>
+                    
 
                 {/* </div> */}
 
@@ -75,7 +83,9 @@ const Header = (): React.JSX.Element => {
 
                         isConnected ?
 
-                            <Button variant={"custom"} size={"custom"} className='w-[10rem] h-[3rem]' onClick={() => disconnect()}>Disconnect</Button>
+                            // <Button variant={"custom"} size={"custom"} className='w-[10rem] h-[3rem]' onClick={() => disconnect()}>Disconnect</Button>
+
+                            <CustomGradientButton name='Disconnect' size='lg' className='h-[4rem] w-[10rem] hover:bg-transparent content-font text-xl' onClick={disconnect} />
                             :
                             <ConnectWallet/>
                         
@@ -83,7 +93,7 @@ const Header = (): React.JSX.Element => {
 
                     <div className='flex items-center justify-center md:hidden'>
 
-                        <span className='text-white text-6xl mb-3 ml-2' onClick={() => setIsOpen(!isOpen)}>&#9776;</span>
+                        <span className='text-[#e7e1e1] text-6xl mb-3 ml-2' onClick={() => setIsOpen(!isOpen)}>&#9776;</span>
 
                     </div>
 

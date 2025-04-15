@@ -277,7 +277,7 @@ export const unStake = async (amount: bigint, userAddress: `0x${string}`, contra
 
 }
 
-export const stake = async (amount: bigint, contractAddress: `0x${string}`, Abi: {}) => {
+export const stake = async (amount: string, contractAddress: `0x${string}`, Abi: {}) => {
 
     try {
 
