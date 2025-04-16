@@ -86,6 +86,7 @@ const SubHeadingSection: React.FC<SubHeadingProps> = ({ totalStakedAmount, locke
                         <span className='text-[#e7e1e1] max-w-[29rem] w-full flex items-center justify-end'>
 
                             <X size={30} onClick={() => setIsModalOpen(false)} className='cursor-pointer' />
+                                
                         </span>
 
                         <div className='max-w-[28rem] w-full p-6 mx-auto rounded-xl bg-white flex items-center justify-center flex-col shadow-lg'>

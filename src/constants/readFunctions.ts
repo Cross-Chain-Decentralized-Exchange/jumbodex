@@ -1,7 +1,8 @@
 import { DexABI } from "@/utils/config/ABIs/dex.abi";
+import { FactoryABI } from "@/utils/config/ABIs/factory.abi";
 import {StakeABI} from "@/utils/config/ABIs/stake.abi";
 import { UsdtABI } from "@/utils/config/ABIs/usdt.abi";
-import { formatBalance } from "@/utils/utilities/utilities";
+import { errorMsg, formatBalance } from "@/utils/utilities/utilities";
 
 import {ethers} from "ethers";
 
@@ -11,12 +12,16 @@ export const STAKING_CONTRACT_ADDRESS: `0x${string}` = "0xAA3D220f91750E39E6DbCC
 export const ANOTHER_CONTRACT_ADDRESS: `0x${string}` = "0xa9cE71b2102B20135eDac904AC6C64379E2a3A0f";
 
 
-export const USDT_CONTRACT = "0xbccDEec258315096261229A2769430220875A533";
-export const WJNFTC_CONTRACT = "0x3Caba939BeBF3BCbe8f1c535232E3c43d1c4796B";
-export const UNIERC20_CONTRACT = "0x3480Bc2a34e0F4E65296e43881d4EEDa9ce48466";
-export const FACTORY_CONTRACT = "0xdA4Eb83E2C09D5Aa91aFBa1eDF50959Be6527E13";
-export const PAIR_CONTRACT  = "0x4d32Dfe43cBfF592D76D956315018ab843AA1696";
+// export const USDT_CONTRACT = "0xbccDEec258315096261229A2769430220875A533"; //old
+// export const WJNFTC_CONTRACT = "0x3Caba939BeBF3BCbe8f1c535232E3c43d1c4796B"; //old
+// export const FACTORY_CONTRACT = "0xdA4Eb83E2C09D5Aa91aFBa1eDF50959Be6527E13"; //old
 // export const DEX_CONTRACT = "0x9B10F538FF138Dbf4848dbA291B37a9b95444954"; //old
+
+export const USDT_CONTRACT = "0xc950003fEF4963cc590a5e7dAc48BAcF0e3dD274";
+export const WJNFTC_CONTRACT = "0x37328C7998fb9511F8C78e23f174EbB1D1CFB22D";
+export const UNIERC20_CONTRACT = "0x3480Bc2a34e0F4E65296e43881d4EEDa9ce48466";
+export const FACTORY_CONTRACT = "0x00846842DD43cBC7190F61817237213F02212f30";
+export const PAIR_CONTRACT  = "0x4d32Dfe43cBfF592D76D956315018ab843AA1696";
 export const DEX_CONTRACT = "0xF8C40e33876e74F40123b4F22B02B1D2D5c57C04";
 
 
@@ -302,6 +307,38 @@ export const getTokenReserves = async(tokenAddress1: `0x${string}`, tokenAddress
         console.log(error);
 
         return [];
+        
+    }
+
+}
+
+export const getUserLPTokens = async(userAddress: `0x${string}`, tokenA: `0x${string}`, tokenB: `0x${string}`): Promise<bigint  | void> => {
+
+    try {
+
+        const dexContract = await getContractInstance(DEX_CONTRACT, DexABI as []);
+        const factoryContract = await getContractInstance(FACTORY_CONTRACT, FactoryABI as []);
+
+        const pairAddress = await factoryContract?.getPair(tokenA, tokenB);
+
+        console.log("The Pair Address is", pairAddress);
+
+        if(pairAddress.toString().startsWith("0x000")){
+
+            errorMsg("Pair Doesnt Exist");
+
+            return;
+
+        }
+
+        const userLPTokenBalance = await dexContract?.getLPTokens(userAddress, pairAddress);
+
+        return userLPTokenBalance;
+
+        
+    } catch (error) {
+
+        console.log(error);
         
     }
 

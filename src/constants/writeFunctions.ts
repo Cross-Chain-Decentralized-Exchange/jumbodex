@@ -1,11 +1,12 @@
 import { Contract, ethers } from "ethers";
-import { DEX_CONTRACT, FACTORY_CONTRACT, getContractInstance, USDT_CONTRACT, WJNFTC_CONTRACT } from "./readFunctions";
+import { DEX_CONTRACT, FACTORY_CONTRACT, getContractInstance, getUserLPTokens, USDT_CONTRACT, WJNFTC_CONTRACT } from "./readFunctions";
 import { WjnftcABI } from "@/utils/config/ABIs/wnjftc.abi";
 import { UsdtABI } from "@/utils/config/ABIs/usdt.abi";
 import { errorMsg } from "@/utils/utilities/utilities";
 import { DexABI } from "@/utils/config/ABIs/dex.abi";
+import { FactoryABI } from "@/utils/config/ABIs/factory.abi";
 
-const _addLiquidityToPair = async (tokenA: `0x${string}`, tokenB: `0x${string}`, amountADesired: bigint, amountBDesired: bigint, amountAMin: bigint, amountBMin: bigint, factoryAddress: `0x${string}`, to: `0x${string}`, deadline: number, contractAddress: `0x${string}`, Abi: {}, dexContract: Contract, wjnftc: Contract, usdt: Contract): Promise<void> => {
+const _addLiquidityToPair = async (tokenA: `0x${string}`, tokenB: `0x${string}`, amountADesired: bigint, amountBDesired: bigint, amountAMin: bigint, amountBMin: bigint, factoryAddress: `0x${string}`, to: `0x${string}`, deadline: number, contractAddress: `0x${string}`, dexContract: Contract, wjnftc: Contract, usdt: Contract): Promise<void> => {
 
     try {
 
@@ -120,6 +121,21 @@ const _swap = async (address: `0x${string}`, amountIn: bigint, path: string[], d
 
         console.log(error);
 
+    }
+
+}
+
+const _removeLiquidity = async(): Promise<void> => {
+
+    try {
+
+        
+
+
+    } catch (error) {
+
+        console.log(error);
+        
     }
 
 }
@@ -300,7 +316,7 @@ export const stake = async (amount: string, contractAddress: `0x${string}`, Abi:
 
 }
 
-export const addLiquidityToPair = async (tokenA: `0x${string}`, tokenB: `0x${string}`, amountADesired: bigint, amountBDesired: bigint, amountAMin: bigint, amountBMin: bigint, factoryAddress: `0x${string}`, to: `0x${string}`, deadline: number, contractAddress: `0x${string}`, Abi: {}): Promise<void> => {
+export const addLiquidityToPair = async (tokenA: `0x${string}`, tokenB: `0x${string}`, amountADesired: bigint, amountBDesired: bigint, amountAMin: bigint, amountBMin: bigint, factoryAddress: `0x${string}`, to: `0x${string}`, deadline: number, contractAddress: `0x${string}`): Promise<void> => {
 
     try {
 
@@ -312,7 +328,7 @@ export const addLiquidityToPair = async (tokenA: `0x${string}`, tokenB: `0x${str
 
         if (userWjnftcBalance >= amountADesired) {
 
-            const receipt = await _addLiquidityToPair(tokenA, tokenB, amountADesired, amountBDesired, amountAMin, amountBMin, factoryAddress, to, deadline, contractAddress, Abi, dexContract!, wjnftc!, usdt!);
+            const receipt = await _addLiquidityToPair(tokenA, tokenB, amountADesired, amountBDesired, amountAMin, amountBMin, factoryAddress, to, deadline, contractAddress,dexContract!, wjnftc!, usdt!);
 
             return receipt;
 
@@ -326,7 +342,7 @@ export const addLiquidityToPair = async (tokenA: `0x${string}`, tokenB: `0x${str
 
             const amountToDeposit = wrappedAmountNeeded + userWjnftcBalance;
 
-            const reciept = await _addLiquidityToPair(tokenA, tokenB, amountToDeposit, amountBDesired, amountAMin, amountBMin, factoryAddress, to, deadline, contractAddress, Abi, dexContract!, wjnftc!, usdt!);
+            const reciept = await _addLiquidityToPair(tokenA, tokenB, amountToDeposit, amountBDesired, amountAMin, amountBMin, factoryAddress, to, deadline, contractAddress,dexContract!, wjnftc!, usdt!);
 
             return reciept;
 
@@ -402,6 +418,50 @@ export const swap = async (address: `0x${string}`, amountIn: bigint, path: strin
 
         console.log(error);
 
+    }
+
+}
+
+export const removeLiquidityFromPair = async(tokenA: `0x${string}`, tokenB: `0x${string}`, liquidity: bigint, amountAMin: bigint, amountBMin: bigint, factoryAddress: `0x${string}`, to: `0x${string}`, deadline: number): Promise<void> => {
+
+    try {
+        
+            const dexContract = await getContractInstance(DEX_CONTRACT, DexABI as []);
+            const factoryContract = await  getContractInstance(FACTORY_CONTRACT, FactoryABI as []);
+
+            const pairAddress = await factoryContract?.getPair(tokenA, tokenB);
+            
+            console.log("The pair address is", pairAddress);
+
+            if(!pairAddress){
+
+                errorMsg("Pair Doesnt Exist");
+                return;
+
+            }
+
+            const userLPTokenBalance = await getUserLPTokens(to, tokenA, tokenB)!;
+
+            console.log("The User LP Token Balance is", userLPTokenBalance);
+
+            if(userLPTokenBalance! == BigInt(0) || userLPTokenBalance! < liquidity){
+
+                errorMsg("You Dont Have Enough LP Tokens");
+
+                return;
+
+            }
+
+            const receiept = await dexContract?.removeLiquidity(tokenA, tokenB, liquidity, amountAMin, amountBMin, to, deadline, factoryAddress);
+
+            await receiept?.wait();
+
+            return receiept;
+
+    } catch (error) {
+
+        console.log(error);
+        
     }
 
 }
