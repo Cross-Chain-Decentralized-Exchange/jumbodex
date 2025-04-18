@@ -431,9 +431,9 @@ export const removeLiquidityFromPair = async(tokenA: `0x${string}`, tokenB: `0x$
 
             const pairAddress = await factoryContract?.getPair(tokenA, tokenB);
             
-            console.log("The pair address is", pairAddress);
+            // console.log("The pair address is", pairAddress);
 
-            if(!pairAddress){
+            if(pairAddress.toString().startsWith("0x000")){
 
                 errorMsg("Pair Doesnt Exist");
                 return;

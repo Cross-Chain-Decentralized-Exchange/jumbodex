@@ -1,6 +1,7 @@
 import { DexABI } from "@/utils/config/ABIs/dex.abi";
 import { FactoryABI } from "@/utils/config/ABIs/factory.abi";
 import {StakeABI} from "@/utils/config/ABIs/stake.abi";
+import { UniswapErc20ABI } from "@/utils/config/ABIs/uniswaperc20.abi";
 import { UsdtABI } from "@/utils/config/ABIs/usdt.abi";
 import { errorMsg, formatBalance } from "@/utils/utilities/utilities";
 
@@ -321,7 +322,7 @@ export const getUserLPTokens = async(userAddress: `0x${string}`, tokenA: `0x${st
 
         const pairAddress = await factoryContract?.getPair(tokenA, tokenB);
 
-        console.log("The Pair Address is", pairAddress);
+        // console.log("The Pair Address is", pairAddress);
 
         if(pairAddress.toString().startsWith("0x000")){
 
@@ -336,6 +337,44 @@ export const getUserLPTokens = async(userAddress: `0x${string}`, tokenA: `0x${st
         return userLPTokenBalance;
 
         
+    } catch (error) {
+
+        console.log(error);
+        
+    }
+
+}
+
+export const getUserAddedReserves = async(userAddress: `0x${string}`): Promise<{} | void> => {
+
+    try {
+        
+        const dexContract = await getContractInstance(DEX_CONTRACT, DexABI as []);
+        const factoryContract = await getContractInstance(FACTORY_CONTRACT, FactoryABI as []);
+
+        const reserves = await dexContract?.getMyReserve(FACTORY_CONTRACT, WJNFTC_CONTRACT, USDT_CONTRACT);
+
+        console.log("The user reserves are ", reserves);
+
+        const userLPTokenBalance = await getUserLPTokens(userAddress, WJNFTC_CONTRACT, USDT_CONTRACT);
+
+        console.log("The User LP Token Balance is", userLPTokenBalance);
+
+        const pairAddress = await factoryContract?.getPair(WJNFTC_CONTRACT, USDT_CONTRACT);
+
+        const pairContract = await getContractInstance(pairAddress, UniswapErc20ABI as []);
+
+        const totalSupply = await pairContract?.totalSupply();
+
+        console.log("The Total Supply is", totalSupply);
+
+        const amount0 = (reserves[0]! * userLPTokenBalance!) / totalSupply;
+        const amount1 = (reserves[1]! * userLPTokenBalance!) / totalSupply;
+
+        console.log("The Token1 Amount is", amount0);
+
+        console.log("The Token2 Amount is", amount1);
+
     } catch (error) {
 
         console.log(error);

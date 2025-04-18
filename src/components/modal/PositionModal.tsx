@@ -5,7 +5,7 @@ import CustomGradientButton from '../shared/CustomGradientButton'
 import { removeLiquidityFromPair } from '@/constants/writeFunctions'
 
 import { useAccount } from 'wagmi'
-import { FACTORY_CONTRACT, getUserLPTokens, USDT_CONTRACT, WJNFTC_CONTRACT } from '@/constants/readFunctions'
+import { FACTORY_CONTRACT, getUserAddedReserves, getUserLPTokens, USDT_CONTRACT, WJNFTC_CONTRACT } from '@/constants/readFunctions'
 import { ethers } from 'ethers'
 import { errorMsg, formatBalance, successMsg } from '@/utils/utilities/utilities'
 import { X } from 'lucide-react'
@@ -24,9 +24,11 @@ const PositionModal = (): React.JSX.Element => {
 
     try {
 
-      if (!tokenAmount) {
+      if (!tokenAmount || tokenAmount > lpTokenBalance) {
 
         errorMsg("Please Provide Valid Amount")
+
+        return;
 
       }
 
@@ -92,6 +94,13 @@ const PositionModal = (): React.JSX.Element => {
     getUserLPTokenBalance();
 
   }, [reciept])
+
+  useEffect(() => {
+
+    getUserAddedReserves(address!);
+
+
+  }, [])
 
   return (
 
