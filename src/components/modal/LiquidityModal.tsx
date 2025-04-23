@@ -5,13 +5,14 @@ import { Button } from '../ui/button';
 import { FaAngleDown } from 'react-icons/fa6';
 import { Input } from '../ui/input';
 import { addLiquidityToPair } from '@/constants/writeFunctions';
-import { DEX_CONTRACT, FACTORY_CONTRACT, getUsdtBalance, USDT_CONTRACT, WJNFTC_CONTRACT } from '@/constants/readFunctions';
+
+
+import { DEX_CONTRACT, FACTORY_CONTRACT, getUsdtBalance, getUserWftBalance, USDT_CONTRACT, WFT_CONTRACT, WJNFTC_CONTRACT } from '@/constants/readFunctions';
 import { useAccount, useBalance } from 'wagmi';
 import { DexABI } from '@/utils/config/ABIs/dex.abi';
 import { ethers } from 'ethers';
 import { errorMsg, formatBalance, successMsg } from '@/utils/utilities/utilities';
 import CustomGradientButton from '../shared/CustomGradientButton';
-
 
 const LiquidityModal = (): React.JSX.Element => {
 
@@ -21,7 +22,9 @@ const LiquidityModal = (): React.JSX.Element => {
     const [showDetails, setShowDetails] = useState<boolean>(false);
     const [wjnftcAmount, setWjnftcAmount] = useState<string>();
     const [usdtAmount, setUsdtAmount] = useState<string>();
+    const [wftAmount, setWftAmount] = useState<string>();
     const [usdtBalance , setUsdtBalance] = useState<string>("");
+    const [wftBalance, setWftBalance] = useState<string>("");
 
     const addLiquidity = async(): Promise<void> => {
 
@@ -35,23 +38,27 @@ const LiquidityModal = (): React.JSX.Element => {
             }
 
             const amountADesired = ethers.parseUnits(wjnftcAmount!.toString(), 18);
-            const amountBDesired = ethers.parseUnits(usdtAmount!.toString(), 18);
+            // const amountBDesired = ethers.parseUnits(usdtAmount!.toString(), 18);
+            const amountBDesired = ethers.parseUnits(wftAmount!.toString(), 18);
 
-            const reciept = await addLiquidityToPair(WJNFTC_CONTRACT, USDT_CONTRACT, amountADesired, amountBDesired, BigInt(0), BigInt(0), FACTORY_CONTRACT, address!, Math.floor(Date.now() / 1000) + 1200, DEX_CONTRACT, DexABI);
+            // const reciept = await addLiquidityToPair(WJNFTC_CONTRACT, USDT_CONTRACT, amountADesired, amountBDesired, BigInt(0), BigInt(0), FACTORY_CONTRACT, address!, Math.floor(Date.now() / 1000) + 1200, DEX_CONTRACT);
+            const reciept = await addLiquidityToPair(WJNFTC_CONTRACT, WFT_CONTRACT, amountADesired, amountBDesired, BigInt(0), BigInt(0), FACTORY_CONTRACT, address!, Math.floor(Date.now() / 1000) + 1200, DEX_CONTRACT);
 
             if(reciept!){
 
                 successMsg("Liquidity Has Been Added Successfully");
 
                 setWjnftcAmount("");
-                setUsdtAmount("");
+                // setUsdtAmount("");
+                setWftAmount("");
 
             }else{
 
                 errorMsg("Failed To Add Liquidity");
 
                 setWjnftcAmount("");
-                setUsdtAmount("");
+                // setUsdtAmount("");
+                setWftAmount("");
 
             }
             
@@ -69,11 +76,17 @@ const LiquidityModal = (): React.JSX.Element => {
 
             try {
                 
-                const userUsdtBalance = await getUsdtBalance(address!);
+                // const userUsdtBalance = await getUsdtBalance(address!);
+                // const formattedUsdtBalance = formatBalance(userUsdtBalance!);
+                // setUsdtBalance(formattedUsdtBalance);
 
-                const formattedUsdtBalance = formatBalance(userUsdtBalance!);
+                const userWftBalance = await getUserWftBalance(address!);
 
-                setUsdtBalance(formattedUsdtBalance);
+                const formattedWftBalance = formatBalance(userWftBalance!);
+                setWftBalance(formattedWftBalance);
+
+
+
 
             } catch (error) {
 
@@ -127,12 +140,14 @@ const LiquidityModal = (): React.JSX.Element => {
 
                 <div className='flex items-center justify-between w-full p-6 content-font'>
 
-                    <span className='text-2xl text-[#e7e1e1] font-semibold'>USDT</span>
+                    {/* <span className='text-2xl text-[#e7e1e1] font-semibold'>USDT</span> */}
+                    <span className='text-2xl text-[#e7e1e1] font-semibold'>WFT</span>
 
                     <div>
 
                         <span className='text-2xl text-[#e7e1e1] font-medium'>Balance: </span>
-                        <span className='text-2xl text-[#e7e1e1] font-medium'>{isFetched && `${usdtBalance}`}</span>
+                        {/* <span className='text-2xl text-[#e7e1e1] font-medium'>{isFetched && `${usdtBalance}`}</span> */}
+                        <span className='text-2xl text-[#e7e1e1] font-medium'>{isFetched && `${wftBalance}`}</span>
 
                     </div>
 
@@ -143,10 +158,10 @@ const LiquidityModal = (): React.JSX.Element => {
                     <Input 
                     className='w-[5rem] h-[2rem] bg-transparent text-[#e7e1e1] border-none' 
                     type='number' 
-                    value={usdtAmount ?? ""}
-                    onChange={(e: React.ChangeEvent<HTMLInputElement>) => setUsdtAmount(e?.target?.value)}
+                    value={wftAmount ?? ""}
+                    onChange={(e: React.ChangeEvent<HTMLInputElement>) => setWftAmount(e?.target?.value)}
                     />
-                    <span className='text-2xl text-[#e7e1e1] font-medium cursor-pointer' onClick={() => setUsdtAmount(usdtBalance)}>Max</span>
+                    <span className='text-2xl text-[#e7e1e1] font-medium cursor-pointer' onClick={() => setWftAmount(wftBalance)}>Max</span>
 
                 </div>
 

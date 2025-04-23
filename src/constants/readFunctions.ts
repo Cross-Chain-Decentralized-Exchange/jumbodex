@@ -3,6 +3,7 @@ import { FactoryABI } from "@/utils/config/ABIs/factory.abi";
 import {StakeABI} from "@/utils/config/ABIs/stake.abi";
 import { UniswapErc20ABI } from "@/utils/config/ABIs/uniswaperc20.abi";
 import { UsdtABI } from "@/utils/config/ABIs/usdt.abi";
+import { WftAbi } from "@/utils/config/ABIs/wft.abi";
 import { errorMsg, formatBalance } from "@/utils/utilities/utilities";
 
 import {ethers} from "ethers";
@@ -18,12 +19,15 @@ export const ANOTHER_CONTRACT_ADDRESS: `0x${string}` = "0xa9cE71b2102B20135eDac9
 // export const FACTORY_CONTRACT = "0xdA4Eb83E2C09D5Aa91aFBa1eDF50959Be6527E13"; //old
 // export const DEX_CONTRACT = "0x9B10F538FF138Dbf4848dbA291B37a9b95444954"; //old
 
-export const USDT_CONTRACT = "0xc950003fEF4963cc590a5e7dAc48BAcF0e3dD274";
-export const WJNFTC_CONTRACT = "0x37328C7998fb9511F8C78e23f174EbB1D1CFB22D";
-export const UNIERC20_CONTRACT = "0x3480Bc2a34e0F4E65296e43881d4EEDa9ce48466";
-export const FACTORY_CONTRACT = "0x00846842DD43cBC7190F61817237213F02212f30";
-export const PAIR_CONTRACT  = "0x4d32Dfe43cBfF592D76D956315018ab843AA1696";
-export const DEX_CONTRACT = "0xF8C40e33876e74F40123b4F22B02B1D2D5c57C04";
+export const USDT_CONTRACT: `0x${string}` = "0xc950003fEF4963cc590a5e7dAc48BAcF0e3dD274";
+export const WJNFTC_CONTRACT: `0x${string}` = "0x37328C7998fb9511F8C78e23f174EbB1D1CFB22D";
+export const UNIERC20_CONTRACT: `0x${string}` = "0x3480Bc2a34e0F4E65296e43881d4EEDa9ce48466";
+export const FACTORY_CONTRACT: `0x${string}` = "0x00846842DD43cBC7190F61817237213F02212f30";
+export const PAIR_CONTRACT: `0x${string}`  = "0x4d32Dfe43cBfF592D76D956315018ab843AA1696";
+export const DEX_CONTRACT: `0x${string}` = "0xF8C40e33876e74F40123b4F22B02B1D2D5c57C04";
+export const WFT_CONTRACT: `0x${string}` = "0x7c1160c3D275D78565a09E28B4968E47C87C6846"
+
+export const base_url: string = process?.env?.NEXT_PUBLIC_BASE_URL!;
 
 
 export const getContractInstance = async(contractAddress: `0x${string}`, abi:[]) => {
@@ -266,6 +270,24 @@ export const getUsdtBalance = async(address: `0x${string}`): Promise<bigint | vo
         const userBalance = await usdt!.balanceOf(address);
 
         return userBalance;
+
+    } catch (error) {
+
+        console.log(error);
+        
+    }
+
+}
+
+export const getUserWftBalance = async(address: `0x${string}`): Promise<bigint | void> => {
+
+    try {
+        
+        const wftContract = await getContractInstance(WFT_CONTRACT, WftAbi as []);
+
+        const userWftBalance = await wftContract?.balanceOf(address);
+
+        return userWftBalance;
 
     } catch (error) {
 

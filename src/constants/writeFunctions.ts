@@ -1,12 +1,15 @@
 import { Contract, ethers } from "ethers";
-import { DEX_CONTRACT, FACTORY_CONTRACT, getContractInstance, getUserLPTokens, USDT_CONTRACT, WJNFTC_CONTRACT } from "./readFunctions";
+import { DEX_CONTRACT, FACTORY_CONTRACT, getContractInstance, getUserLPTokens, USDT_CONTRACT, WFT_CONTRACT, WJNFTC_CONTRACT , base_url} from "./readFunctions";
 import { WjnftcABI } from "@/utils/config/ABIs/wnjftc.abi";
 import { UsdtABI } from "@/utils/config/ABIs/usdt.abi";
 import { errorMsg } from "@/utils/utilities/utilities";
 import { DexABI } from "@/utils/config/ABIs/dex.abi";
 import { FactoryABI } from "@/utils/config/ABIs/factory.abi";
 
-const _addLiquidityToPair = async (tokenA: `0x${string}`, tokenB: `0x${string}`, amountADesired: bigint, amountBDesired: bigint, amountAMin: bigint, amountBMin: bigint, factoryAddress: `0x${string}`, to: `0x${string}`, deadline: number, contractAddress: `0x${string}`, dexContract: Contract, wjnftc: Contract, usdt: Contract): Promise<void> => {
+import axios from "axios";
+import { WftAbi } from "@/utils/config/ABIs/wft.abi";
+
+const _addLiquidityToPair = async (tokenA: `0x${string}`, tokenB: `0x${string}`, amountADesired: bigint, amountBDesired: bigint, amountAMin: bigint, amountBMin: bigint, factoryAddress: `0x${string}`, to: `0x${string}`, deadline: number, contractAddress: `0x${string}`, dexContract: Contract, wjnftc: Contract, usdt: Contract, wft: Contract): Promise<void> => {
 
     try {
 
@@ -14,11 +17,12 @@ const _addLiquidityToPair = async (tokenA: `0x${string}`, tokenB: `0x${string}`,
 
         await wjnftcApproval?.wait();
 
-        const usdtApproval = await usdt!.approve(contractAddress, amountBDesired);
+        // const usdtApproval = await usdt!.approve(contractAddress, amountBDesired);
+        const wftApproval = await wft.approve(contractAddress, amountBDesired);
 
-        await usdtApproval?.wait();
+        await wftApproval?.wait();
 
-        if (wjnftcApproval && usdtApproval) {
+        if (wjnftcApproval && wftApproval) {
 
             const reciept = await dexContract!.addLiquidity(tokenA, tokenB, amountADesired, amountBDesired, amountAMin, amountBMin, factoryAddress, to, deadline);
 
@@ -45,6 +49,7 @@ const _swap = async (address: `0x${string}`, amountIn: bigint, path: string[], d
     try {
 
         const wjnftc = await getContractInstance(WJNFTC_CONTRACT, WjnftcABI as []);
+        const wft = await getContractInstance(WFT_CONTRACT, WftAbi as []);
 
         const reserves = await dexContract?.getMyReserve(FACTORY_CONTRACT, WJNFTC_CONTRACT, USDT_CONTRACT);
 
@@ -65,11 +70,32 @@ const _swap = async (address: `0x${string}`, amountIn: bigint, path: string[], d
             
             await wjnftcApproval?.wait();
 
-            console.log("Getting WJNFTC Approval in line 60", wjnftcApproval);
 
             if (wjnftcApproval) {
 
                 const reciept = await dexContract?.swapExactTokensForTokens(amountIn, amountOut, path, address, Math.floor(Date.now() / 1000) + 120, FACTORY_CONTRACT);
+
+                //From here new code for burning the tokens after swapping them till line 97.
+
+                await reciept?.wait();
+
+                if(reciept){
+
+                    let url: string = `${base_url}/burn`;
+
+                    let body = {
+
+                        wrappedToken:WFT_CONTRACT,
+                        amount: amountOut,
+                        destination: address,
+                        targetChainId: 545
+                    }
+
+                    const response = await axios?.post(url, body);
+
+                    console.log(response?.data?.success);
+
+                }
 
                 return reciept;
 
@@ -89,15 +115,17 @@ const _swap = async (address: `0x${string}`, amountIn: bigint, path: string[], d
 
             console.log("WJNFTC We Will Get Is", amountOut);
 
-            const usdtApproval = await wjnftcOrUsdt!.approve(DEX_CONTRACT, amountIn);
+            // const usdtApproval = await wjnftcOrUsdt!.approve(DEX_CONTRACT, amountIn);
+            const wftApproval = await wft?.approve(DEX_CONTRACT, amountIn);
 
-            await usdtApproval?.wait();
+            await wftApproval?.wait();
 
-            console.log("Getting USDT Approval in line 86", usdtApproval);
+            console.log("Getting USDT Approval in line 86", wftApproval);
 
-            if (usdtApproval) {
+            if (wftApproval) {
 
-                const reciept = await dexContract?.swapExactTokensForTokens(amountIn, amountOut, [USDT_CONTRACT, WJNFTC_CONTRACT], address, Math.floor(Date.now() / 1000) + 120, FACTORY_CONTRACT);
+                // const reciept = await dexContract?.swapExactTokensForTokens(amountIn, amountOut, [USDT_CONTRACT, WJNFTC_CONTRACT], address, Math.floor(Date.now() / 1000) + 120, FACTORY_CONTRACT);
+                const reciept = await dexContract?.swapExactTokensForTokens(amountIn, amountOut, [WFT_CONTRACT, WJNFTC_CONTRACT], address, Math.floor(Date.now() / 1000) + 120, FACTORY_CONTRACT);
 
                 console.log(reciept);
 
@@ -125,20 +153,6 @@ const _swap = async (address: `0x${string}`, amountIn: bigint, path: string[], d
 
 }
 
-const _removeLiquidity = async(): Promise<void> => {
-
-    try {
-
-        
-
-
-    } catch (error) {
-
-        console.log(error);
-        
-    }
-
-}
 
 // const _giveApproval = async(approvalGiver: Contract, approvalReciever: `0x${string}`, amountIn: bigint): Promise<any> => {
 
@@ -323,12 +337,14 @@ export const addLiquidityToPair = async (tokenA: `0x${string}`, tokenB: `0x${str
         const dexContract = await getContractInstance(DEX_CONTRACT, DexABI as []);
         const wjnftc = await getContractInstance(WJNFTC_CONTRACT, WjnftcABI as []);
         const usdt = await getContractInstance(USDT_CONTRACT, UsdtABI as []);
+        const wft = await getContractInstance(WFT_CONTRACT, WftAbi as []);
 
         const userWjnftcBalance = await wjnftc!.balanceOf(to);
+        const userWftBalance = await wft?.balanceOf(to);
 
-        if (userWjnftcBalance >= amountADesired) {
+        if (userWjnftcBalance >= amountADesired && userWftBalance >= amountBDesired) {
 
-            const receipt = await _addLiquidityToPair(tokenA, tokenB, amountADesired, amountBDesired, amountAMin, amountBMin, factoryAddress, to, deadline, contractAddress,dexContract!, wjnftc!, usdt!);
+            const receipt = await _addLiquidityToPair(tokenA, tokenB, amountADesired, amountBDesired, amountAMin, amountBMin, factoryAddress, to, deadline, contractAddress,dexContract!, wjnftc!, usdt!, wft!);
 
             return receipt;
 
@@ -342,7 +358,7 @@ export const addLiquidityToPair = async (tokenA: `0x${string}`, tokenB: `0x${str
 
             const amountToDeposit = wrappedAmountNeeded + userWjnftcBalance;
 
-            const reciept = await _addLiquidityToPair(tokenA, tokenB, amountToDeposit, amountBDesired, amountAMin, amountBMin, factoryAddress, to, deadline, contractAddress,dexContract!, wjnftc!, usdt!);
+            const reciept = await _addLiquidityToPair(tokenA, tokenB, amountToDeposit, amountBDesired, amountAMin, amountBMin, factoryAddress, to, deadline, contractAddress,dexContract!, wjnftc!, usdt!, wft!);
 
             return reciept;
 
