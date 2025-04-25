@@ -81,8 +81,7 @@ const _swap = async (address: `0x${string}`, amountIn: bigint, path: string[], d
 
                 if(reciept){
 
-                    // let url: string = `${base_url}/burn`;
-                    const url: string = `http://localhost:8000/api/v1/jumbobridge/burn`;
+                    let url: string = `${base_url}/burn`;
 
                     const body = {
 

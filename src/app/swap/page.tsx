@@ -1,7 +1,7 @@
 "use client"
 
 import SwapModal from '@/components/modal/SwapModal';
-import React from 'react';
+import React, { useEffect } from 'react';
 
 
 const Page = (): React.JSX.Element => {
@@ -31,6 +31,7 @@ const Page = (): React.JSX.Element => {
   //   run();
 
   // }, [])
+
 
   return (
     <div className='flex items-center justify-center mt-20 gap-8 flex-col mx-5 mb-40'>

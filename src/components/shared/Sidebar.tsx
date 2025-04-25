@@ -30,8 +30,8 @@ const Navlinks: NavlinksProps[] = [
 
     {
 
-        title: "Trade",
-        href: "/trade"
+        title: "Stake",
+        href: "/stake"
 
     },
 
