@@ -1,4 +1,5 @@
 import { EventLog, Log } from "ethers"
+import { ComponentClass, FunctionComponent, JSX } from "react"
 
 export interface SidebarProps{
 
@@ -84,5 +85,5 @@ export interface GradientButtonProps {
   gradientFrom?: string;
   gradientTo?: string;
   disabled?: boolean;
-  icon?: any 
+  icon?: any;
 }

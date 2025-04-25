@@ -16,7 +16,7 @@ const PositionModal = (): React.JSX.Element => {
 
   const [tokenAmount, setTokenAmount] = useState<string>("");
   const [lpTokenBalance, setLpTokenBalance] = useState<string>("");
-  const [reciept, setReciept] = useState<{}>();
+  const [reciept, setReciept] = useState<object>();
   const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
   const [tokenAInvestment, setTokenAInvestment] = useState<string>("");
   const [tokenBInvestment, setTokenBInvestment] = useState<string>("");

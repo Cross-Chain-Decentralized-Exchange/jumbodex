@@ -119,7 +119,7 @@ const SwapModal = (): React.JSX.Element => {
 
             if(!amount) return;
 
-            const amountIn = ethers.parseUnits(amount?.toString()! ?? "0" , 18);
+            const amountIn = ethers.parseUnits(amount?.toString() ?? "0" , 18);
 
             if(!tokenChange){
 
@@ -130,7 +130,7 @@ const SwapModal = (): React.JSX.Element => {
 
                 console.log(amountOut);
 
-                const amountOutFormatted = ethers.formatUnits(amountOut?.toString()!, 18);
+                const amountOutFormatted = ethers.formatUnits(amountOut?.toString() ?? "0", 18);
 
                 setAmountOut(amountOutFormatted!.toString());
 
@@ -141,7 +141,7 @@ const SwapModal = (): React.JSX.Element => {
 
                 const amountOut = await getTokenAmountOut(amountIn, reserves[1], reserves[0]);
 
-                const fomattedAmountOut = ethers.formatUnits(amountOut?.toString()! ?? "0", 18);
+                const fomattedAmountOut = ethers.formatUnits(amountOut?.toString() ?? "0", 18);
 
                 console.log(amountOut);
 
@@ -233,7 +233,7 @@ const SwapModal = (): React.JSX.Element => {
 
                     <span className='text-2xl text-[#e7e1e1] font-medium'>Balance</span>
                     {/* <span className='text-2xl text-[#e7e1e1] font-medium'>{tokenChange ? isFetched && (`${usdtBalance} USDT`) : isFetched && `${(formatBalance(balance?.value!))} ${balance?.symbol}`}</span> */}
-                    <span className='text-2xl text-[#e7e1e1] font-medium'>{tokenChange ? isFetched && (`${wftBalance} WFT`) : isFetched && `${(formatBalance(balance?.value!))} ${balance?.symbol}`}</span>
+                    <span className='text-2xl text-[#e7e1e1] font-medium'>{tokenChange ? isFetched && (`${wftBalance} WFT`) : isFetched && `${(formatBalance(balance?.value ?? BigInt(0)))} ${balance?.symbol}`}</span>
 
                 </div>
 
@@ -278,7 +278,7 @@ const SwapModal = (): React.JSX.Element => {
                 <div className='flex items-center justify-between w-full'>
 
                     <span className='text-2xl text-[#e7e1e1] font-medium'>Balance</span>
-                    <span className='text-2xl text-[#e7e1e1] font-medium'>{tokenChange ? isFetched && `${formatBalance(balance?.value!)} ${balance?.symbol}` : isFetched && (`${wftBalance} WFT`)}</span>
+                    <span className='text-2xl text-[#e7e1e1] font-medium'>{tokenChange ? isFetched && `${formatBalance(balance?.value ?? BigInt(0))} ${balance?.symbol}` : isFetched && (`${wftBalance} WFT`)}</span>
 
                 </div>
 

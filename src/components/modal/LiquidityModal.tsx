@@ -115,7 +115,7 @@ const LiquidityModal = (): React.JSX.Element => {
 
                     <div>
                         <span className='text-2xl text-[#e7e1e1] font-medium'>Balance: </span>
-                        <span className='text-2xl text-[#e7e1e1] font-medium'>{isFetched && `${formatBalance(balance?.value!)}`}</span>
+                        <span className='text-2xl text-[#e7e1e1] font-medium'>{isFetched && `${formatBalance(balance?.value ?? BigInt(0))}`}</span>
 
                     </div>
 
@@ -128,7 +128,7 @@ const LiquidityModal = (): React.JSX.Element => {
                     value={wjnftcAmount ?? ""}
                     onChange={(e: React.ChangeEvent<HTMLInputElement>) => setWjnftcAmount(e?.target?.value)}
                     />
-                    <span className='text-2xl text-[#e7e1e1] font-medium cursor-pointer content-font' onClick={() => setWjnftcAmount(formatBalance(balance?.value!))}>Max</span>
+                    <span className='text-2xl text-[#e7e1e1] font-medium cursor-pointer content-font' onClick={() => setWjnftcAmount(formatBalance(balance?.value ?? BigInt(0)))}>Max</span>
 
                 </div>
 

@@ -66,7 +66,7 @@ const StakeModal: React.FC<StakeModalProps> = ({ totalStakedAmount, rewardRate }
 
                     <div>
                         <span className='text-2xl text-[#e7e1e1] font-medium'>Balance: </span>
-                        <span className='text-2xl text-[#e7e1e1] font-medium'>{isFetched && (formatBalance(balance?.value!))}</span>
+                        <span className='text-2xl text-[#e7e1e1] font-medium'>{isFetched && (formatBalance(balance?.value ?? BigInt(0)))}</span>
 
                     </div>
 
@@ -80,7 +80,7 @@ const StakeModal: React.FC<StakeModalProps> = ({ totalStakedAmount, rewardRate }
                     required={true} 
                     onChange={(e: React.ChangeEvent<HTMLInputElement>) => setTokenAmount(e?.target?.value)}
                     />
-                    <span className='text-2xl text-[#e7e1e1] font-medium cursor-pointer' onClick={() => setTokenAmount(formatBalance(balance?.value!))}>Max</span>
+                    <span className='text-2xl text-[#e7e1e1] font-medium cursor-pointer' onClick={() => setTokenAmount(formatBalance(balance?.value ?? BigInt(0)))}>Max</span>
 
                 </div>
 
@@ -119,7 +119,7 @@ const StakeModal: React.FC<StakeModalProps> = ({ totalStakedAmount, rewardRate }
                     <div className='flex items-center justify-between w-full mb-1'>
 
                         <span className='text-[#e7e1e1] text-lg font-normal content-font'>JNFTC In Wallet</span>
-                        <span className='text-[#e7e1e1] text-lg font-normal content-font'>{isFetched && (formatBalance(balance?.value!))} {balance?.symbol}</span>
+                        <span className='text-[#e7e1e1] text-lg font-normal content-font'>{isFetched && (formatBalance(balance?.value ?? BigInt(0)))} {balance?.symbol}</span>
 
                     </div>
 

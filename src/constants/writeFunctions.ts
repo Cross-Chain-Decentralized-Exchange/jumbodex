@@ -140,7 +140,7 @@ const _swap = async (address: `0x${string}`, amountIn: bigint, path: string[], d
 
                     const receipt = await _convertWjnftcAndSend(wjnftc!, address);
 
-                    return receipt;
+                    return receipt!;
 
                 }
 
@@ -199,7 +199,7 @@ const _swap = async (address: `0x${string}`, amountIn: bigint, path: string[], d
 
 // }
 
-const _convertWjnftcAndSend = async(wjnftc: Contract, address: `0x${string}`): Promise<any> => {
+const _convertWjnftcAndSend = async(wjnftc: Contract, address: `0x${string}`): Promise<void | null> => {
 
     try {
         
@@ -247,7 +247,7 @@ const _convertWjnftcAndSend = async(wjnftc: Contract, address: `0x${string}`): P
 }
 
 
-export const claimRewards = async (userAddress: `0x${string}`, contractAddress: `0x${string}`, abi: {}): Promise<void> => {
+export const claimRewards = async (userAddress: `0x${string}`, contractAddress: `0x${string}`, abi: object): Promise<void> => {
 
     console.log("Inside Claim Rewards Function")
 
@@ -281,7 +281,7 @@ export const claimRewards = async (userAddress: `0x${string}`, contractAddress: 
 
 }
 
-export const unStake = async (amount: bigint, userAddress: `0x${string}`, contractAddress: `0x${string}`, Abi: {}): Promise<void> => {
+export const unStake = async (amount: bigint, userAddress: `0x${string}`, contractAddress: `0x${string}`, Abi: object): Promise<void> => {
 
     try {
 
@@ -314,7 +314,7 @@ export const unStake = async (amount: bigint, userAddress: `0x${string}`, contra
 
 }
 
-export const stake = async (amount: string, contractAddress: `0x${string}`, Abi: {}) => {
+export const stake = async (amount: string, contractAddress: `0x${string}`, Abi: object) => {
 
     try {
 

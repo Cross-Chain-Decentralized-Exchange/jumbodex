@@ -43,7 +43,7 @@ const TransactionsModal: React.FC<TransactionModalProps> = ({stakedNotifications
 
       // console.log(stakedNotifications![0].args);
 
-      setStakedNotifications(stakedNotifications?.reverse()!);
+      setStakedNotifications(stakedNotifications?.reverse() ?? []);
 
     } catch (error) {
 
@@ -61,7 +61,7 @@ const TransactionsModal: React.FC<TransactionModalProps> = ({stakedNotifications
 
       // console.log(unstakedNotifications![0].args);
 
-      setUnstakedNotifications(unstakedNotifications?.reverse()!);
+      setUnstakedNotifications(unstakedNotifications?.reverse() ?? []);
 
     } catch (error) {
 
@@ -79,7 +79,7 @@ const TransactionsModal: React.FC<TransactionModalProps> = ({stakedNotifications
 
       // console.log(claimRewardsNotifications![0].args);
 
-      setClaimRewardsNotifications(claimRewardsNotifications?.reverse()!);
+      setClaimRewardsNotifications(claimRewardsNotifications?.reverse() ?? []);
 
     } catch (error) {
 
