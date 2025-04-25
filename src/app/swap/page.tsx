@@ -1,6 +1,7 @@
 "use client"
 
 import SwapModal from '@/components/modal/SwapModal';
+import { base_url } from '@/constants/readFunctions';
 import React, { useEffect } from 'react';
 
 
@@ -31,6 +32,7 @@ const Page = (): React.JSX.Element => {
   //   run();
 
   // }, [])
+
 
 
   return (

@@ -81,7 +81,7 @@ const _swap = async (address: `0x${string}`, amountIn: bigint, path: string[], d
 
                 if(reciept){
 
-                    let url: string = `${base_url}/burn`;
+                    const url: string = `${base_url}/burn`;
 
                     const body = {
 
