@@ -8,7 +8,7 @@ import { ethers } from 'ethers';
 import React, { useEffect, useState } from 'react'
 import { useAccount } from 'wagmi';
 
-const page = (): React.JSX.Element => {
+const Page = (): React.JSX.Element => {
 
     const { address } = useAccount();
 
@@ -141,4 +141,4 @@ const page = (): React.JSX.Element => {
     )
 }
 
-export default page
+export default Page

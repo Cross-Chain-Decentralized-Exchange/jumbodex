@@ -6,7 +6,6 @@ import { claimRewards } from '@/constants/writeFunctions'
 import { useAccount } from 'wagmi'
 import { ethers } from 'ethers'
 import { StakeABI } from '@/utils/config/ABIs/stake.abi'
-import { Button } from '../ui/button'
 import { TilesSectionProps } from '@/types/types'
 import { errorMsg, successMsg } from '@/utils/utilities/utilities'
 import CustomGradientButton from '../shared/CustomGradientButton'
@@ -107,7 +106,7 @@ const TilesSection: React.FC<TilesSectionProps> = ({ lockedAmount, setLockedAmou
         try {
             const receipt1 = await claimRewards(address!, STAKING_CONTRACT_ADDRESS, StakeABI as []);
 
-            if (receipt1?.hash) {
+            if (receipt1!) {
                 successMsg("Rewards has been claimed successfully");
                 console.log(receipt1);
 

@@ -5,7 +5,7 @@ import CustomGradientButton from '../shared/CustomGradientButton'
 import { removeLiquidityFromPair } from '@/constants/writeFunctions'
 
 import { useAccount } from 'wagmi'
-import { FACTORY_CONTRACT, getUserAddedReserves, getUserInvestments, getUserLPTokens, USDT_CONTRACT, WFT_CONTRACT, WJNFTC_CONTRACT } from '@/constants/readFunctions'
+import { FACTORY_CONTRACT, getUserInvestments, getUserLPTokens, WFT_CONTRACT, WJNFTC_CONTRACT } from '@/constants/readFunctions'
 import { ethers } from 'ethers'
 import { errorMsg, formatBalance, successMsg } from '@/utils/utilities/utilities'
 import { X } from 'lucide-react'
@@ -43,7 +43,7 @@ const PositionModal = (): React.JSX.Element => {
       // const reciept = await removeLiquidityFromPair(WJNFTC_CONTRACT, USDT_CONTRACT, liquidity, BigInt(0), BigInt(0), FACTORY_CONTRACT, address!, Math.floor(Date.now() / 1000) + 1200);
       const reciept = await removeLiquidityFromPair(WJNFTC_CONTRACT, WFT_CONTRACT, liquidity, BigInt(0), BigInt(0), FACTORY_CONTRACT, address!, Math.floor(Date.now() / 1000) + 1200);
 
-      if (reciept?.hash!) {
+      if (reciept!) {
 
         setTokenAmount("");
 

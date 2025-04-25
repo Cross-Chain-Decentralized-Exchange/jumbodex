@@ -4,7 +4,7 @@ import {StakeABI} from "@/utils/config/ABIs/stake.abi";
 import { UniswapErc20ABI } from "@/utils/config/ABIs/uniswaperc20.abi";
 import { UsdtABI } from "@/utils/config/ABIs/usdt.abi";
 import { WftAbi } from "@/utils/config/ABIs/wft.abi";
-import { errorMsg, formatBalance } from "@/utils/utilities/utilities";
+import { errorMsg } from "@/utils/utilities/utilities";
 
 import {ethers} from "ethers";
 

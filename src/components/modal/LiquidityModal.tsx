@@ -2,14 +2,12 @@
 
 import React, { useEffect, useState } from 'react'
 import { Button } from '../ui/button';
-import { FaAngleDown } from 'react-icons/fa6';
 import { Input } from '../ui/input';
 import { addLiquidityToPair } from '@/constants/writeFunctions';
 
 
-import { DEX_CONTRACT, FACTORY_CONTRACT, getUsdtBalance, getUserWftBalance, USDT_CONTRACT, WFT_CONTRACT, WJNFTC_CONTRACT } from '@/constants/readFunctions';
+import { DEX_CONTRACT, FACTORY_CONTRACT, getUserWftBalance, WFT_CONTRACT, WJNFTC_CONTRACT } from '@/constants/readFunctions';
 import { useAccount, useBalance } from 'wagmi';
-import { DexABI } from '@/utils/config/ABIs/dex.abi';
 import { ethers } from 'ethers';
 import { errorMsg, formatBalance, successMsg } from '@/utils/utilities/utilities';
 import CustomGradientButton from '../shared/CustomGradientButton';
@@ -21,9 +19,9 @@ const LiquidityModal = (): React.JSX.Element => {
 
     const [showDetails, setShowDetails] = useState<boolean>(false);
     const [wjnftcAmount, setWjnftcAmount] = useState<string>();
-    const [usdtAmount, setUsdtAmount] = useState<string>();
+    // const [usdtAmount, setUsdtAmount] = useState<string>();
     const [wftAmount, setWftAmount] = useState<string>();
-    const [usdtBalance , setUsdtBalance] = useState<string>("");
+    // const [usdtBalance , setUsdtBalance] = useState<string>("");
     const [wftBalance, setWftBalance] = useState<string>("");
 
     const addLiquidity = async(): Promise<void> => {

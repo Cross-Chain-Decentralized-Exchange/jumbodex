@@ -1,7 +1,6 @@
 "use client"
 
 import React, { useEffect, useState } from 'react'
-import { Button } from '../ui/button';
 import { Input } from '../ui/input';
 import { unStake } from '@/constants/writeFunctions';
 import { ethers } from 'ethers';
@@ -28,7 +27,7 @@ const UnstakeModal: React.FC<UnstakeModalProps> = ({availableTokenAmount, setAva
 
             const reciept = await unStake(ethers.parseUnits(tokenAmount!.toString()), address!, STAKING_CONTRACT_ADDRESS, StakeABI);
 
-            if (!reciept?.hash) return errorMsg("Failed to unstake the tokens");
+            if (!reciept!) return errorMsg("Failed to unstake the tokens");
 
             setTokenAmount(Number(""));
 

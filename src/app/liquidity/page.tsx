@@ -5,7 +5,7 @@ import PositionModal from '@/components/modal/PositionModal';
 import React, { useState } from 'react';
 
 
-const page = (): React.JSX.Element => {
+const Page = (): React.JSX.Element => {
 
   const [changePage, setChangePage] = useState<number>(0);
 
@@ -60,4 +60,4 @@ const page = (): React.JSX.Element => {
   )
 }
 
-export default page
+export default Page

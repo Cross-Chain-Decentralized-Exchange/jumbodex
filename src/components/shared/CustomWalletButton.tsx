@@ -1,5 +1,4 @@
 import { ConnectButton } from '@rainbow-me/rainbowkit';
-import { Button } from '../ui/button';
 import CustomGradientButton from './CustomGradientButton';
 export const ConnectWallet = () => {
   return (

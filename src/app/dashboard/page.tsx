@@ -8,7 +8,7 @@ import TransactionsModal from '@/components/modal/TransactionModal'
 import { EventLog, Log } from 'ethers'
 
 
-const page = (): React.JSX.Element => {
+const Page = (): React.JSX.Element => {
 
     const [totalStakedAmount , setTotalStakedAmount] = useState<number>(0);
     const [lockedAmount, setLockedAmount] = useState<number>(0);
@@ -88,4 +88,4 @@ const page = (): React.JSX.Element => {
     )
 }
 
-export default page
+export default Page

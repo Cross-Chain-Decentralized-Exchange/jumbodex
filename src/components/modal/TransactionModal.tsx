@@ -109,21 +109,21 @@ const TransactionsModal: React.FC<TransactionModalProps> = ({stakedNotifications
 
   }
 
-  const connectWallet = async () => {
+  // const connectWallet = async () => {
 
-    try {
+  //   try {
 
-      const accounts = await window.ethereum.request({ method: "eth_requestAccounts" });
+  //     const accounts = await window.ethereum.request({ method: "eth_requestAccounts" });
 
-      console.log("Connected Accounts", accounts[0]);
+  //     console.log("Connected Accounts", accounts[0]);
 
-    } catch (error) {
+  //   } catch (error) {
 
-      console.log(error);
+  //     console.log(error);
 
-    }
+  //   }
 
-  }
+  // }
 
   const fetchData = async() => {
 
@@ -197,6 +197,7 @@ const TransactionsModal: React.FC<TransactionModalProps> = ({stakedNotifications
               const event = item as ethers.EventLog;
 
               const [address, amount, timestamp] = event.args;
+              console.log(address)
 
               const formattedAmount = ethers.formatEther(amount.toString());
 
@@ -227,6 +228,8 @@ const TransactionsModal: React.FC<TransactionModalProps> = ({stakedNotifications
               const event = item as ethers.EventLog;
 
               const [address, amount, timestamp] = event.args;
+              console.log(address)
+
 
               const formattedAmount = ethers.formatEther(amount.toString());
 
@@ -262,6 +265,8 @@ const TransactionsModal: React.FC<TransactionModalProps> = ({stakedNotifications
               const event = item as ethers.EventLog;
 
               const [address, amount, timestamp] = event.args;
+              console.log(address)
+
 
               const formattedAmount = ethers.formatEther(amount.toString());
 
@@ -293,6 +298,8 @@ const TransactionsModal: React.FC<TransactionModalProps> = ({stakedNotifications
 
               if (Array.isArray(item) && item.length === 3) {
                 const [actionType, amount, timestamp] = item;
+              console.log(actionType)
+                
             
                 const formattedAmount = ethers.formatEther(amount.toString());
                 const formattedTimestamp = new Date(Number(timestamp.toString()) * 1000).toLocaleDateString("en-GB");

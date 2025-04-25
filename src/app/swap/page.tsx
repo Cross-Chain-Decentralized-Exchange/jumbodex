@@ -4,7 +4,7 @@ import SwapModal from '@/components/modal/SwapModal';
 import React from 'react';
 
 
-const page = (): React.JSX.Element => {
+const Page = (): React.JSX.Element => {
 
 
 
@@ -50,4 +50,4 @@ const page = (): React.JSX.Element => {
   )
 }
 
-export default page
+export default Page

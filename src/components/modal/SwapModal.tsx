@@ -2,21 +2,18 @@
 
 import React, { useEffect, useState } from 'react'
 
-import { GiSettingsKnobs } from "react-icons/gi";
-
 import { FaAngleDown } from "react-icons/fa6";
 import Image from 'next/image';
-import { Button } from '../ui/button';
 import { Input } from '../ui/input';
 import SettingsModal from './SettingsModal';
 import { useAccount, useBalance } from 'wagmi';
-import { DEX_CONTRACT, FACTORY_CONTRACT, getContractInstance, getTokenAmountOut, getTokenReserves, getUsdtBalance, getUserWftBalance, USDT_CONTRACT, WFT_CONTRACT, WJNFTC_CONTRACT } from '@/constants/readFunctions';
+import {getTokenAmountOut, getTokenReserves,getUserWftBalance, WFT_CONTRACT, WJNFTC_CONTRACT } from '@/constants/readFunctions';
 
 import { swap } from '@/constants/writeFunctions';
 import { errorMsg, formatBalance, successMsg } from '@/utils/utilities/utilities';
 import { ethers } from 'ethers';
 import CustomGradientButton from '../shared/CustomGradientButton';
-import { DexABI } from '@/utils/config/ABIs/dex.abi';
+
 
 
 const SwapModal = (): React.JSX.Element => {
@@ -27,7 +24,7 @@ const SwapModal = (): React.JSX.Element => {
     const [showSetings, setShowSettings] = useState<boolean>(false);
     const [amount, setAmount] = useState<string>("");
     const [amountOut , setAmountOut] = useState<string>("");
-    const [usdtBalance , setUsdtBalance] = useState<string>();
+    // const [usdtBalance , setUsdtBalance] = useState<string>();
     const [wftBalance, setWftBalance] = useState<string>();
     const [tokenChange, setTokenChange] = useState<boolean>(false);
 
