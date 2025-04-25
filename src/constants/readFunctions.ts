@@ -29,7 +29,7 @@ export const FACTORY_CONTRACT: `0x${string}` = "0x15F0ec131039C8a8f812D9C030fDEe
 export const DEX_CONTRACT: `0x${string}` = "0x7896A8B8464D56b44269363382b8F72DC9b14b03";
 export const WFT_CONTRACT: `0x${string}` = "0xaaa5F2eC8B120b6E5068184c18f796BC8390f2e7"
 
-export const base_url: string = process?.env?.NEXT_PUBLIC_BASE_URL ?? "";
+export const base_url: string = process.env.NEXT_PUBLIC_BASE_URL ?? "";
 
 
 export const getContractInstance = async(contractAddress: `0x${string}`, abi:[]) => {
