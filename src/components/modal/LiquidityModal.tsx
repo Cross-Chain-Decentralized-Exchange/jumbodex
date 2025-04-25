@@ -30,7 +30,7 @@ const LiquidityModal = (): React.JSX.Element => {
 
         try {
 
-            if(!wjnftcAmount || !usdtAmount){
+            if(!wjnftcAmount || !wftBalance){
 
                 errorMsg("Please Provide All Data");
                 return;

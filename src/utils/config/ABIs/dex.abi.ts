@@ -5,27 +5,58 @@ export const DexABI =
 		"anonymous": false,
 		"inputs": [
 			{
-				"indexed": false,
+				"indexed": true,
 				"internalType": "address",
-				"name": "",
+				"name": "user",
 				"type": "address"
 			},
 			{
-				"indexed": false,
+				"indexed": true,
 				"internalType": "address",
-				"name": "",
+				"name": "pair",
 				"type": "address"
 			},
 			{
 				"indexed": false,
 				"internalType": "uint256",
-				"name": "",
+				"name": "newTokenABalance",
 				"type": "uint256"
 			},
 			{
 				"indexed": false,
 				"internalType": "uint256",
-				"name": "",
+				"name": "newTokenBBalance",
+				"type": "uint256"
+			}
+		],
+		"name": "LiquidityUpdated",
+		"type": "event"
+	},
+	{
+		"anonymous": false,
+		"inputs": [
+			{
+				"indexed": true,
+				"internalType": "address",
+				"name": "user",
+				"type": "address"
+			},
+			{
+				"indexed": true,
+				"internalType": "address",
+				"name": "pair",
+				"type": "address"
+			},
+			{
+				"indexed": false,
+				"internalType": "uint256",
+				"name": "amountA",
+				"type": "uint256"
+			},
+			{
+				"indexed": false,
+				"internalType": "uint256",
+				"name": "amountB",
 				"type": "uint256"
 			}
 		],
@@ -109,6 +140,35 @@ export const DexABI =
 	{
 		"inputs": [
 			{
+				"internalType": "address",
+				"name": "user",
+				"type": "address"
+			}
+		],
+		"name": "getAllUserPositions",
+		"outputs": [
+			{
+				"internalType": "address[]",
+				"name": "pairs",
+				"type": "address[]"
+			},
+			{
+				"internalType": "uint256[]",
+				"name": "tokenABalances",
+				"type": "uint256[]"
+			},
+			{
+				"internalType": "uint256[]",
+				"name": "tokenBBalances",
+				"type": "uint256[]"
+			}
+		],
+		"stateMutability": "view",
+		"type": "function"
+	},
+	{
+		"inputs": [
+			{
 				"internalType": "uint256",
 				"name": "amountIn",
 				"type": "uint256"
@@ -139,12 +199,12 @@ export const DexABI =
 		"inputs": [
 			{
 				"internalType": "address",
-				"name": "_user",
+				"name": "user",
 				"type": "address"
 			},
 			{
 				"internalType": "address",
-				"name": "_pair",
+				"name": "pair",
 				"type": "address"
 			}
 		],
@@ -152,7 +212,7 @@ export const DexABI =
 		"outputs": [
 			{
 				"internalType": "uint256",
-				"name": "balance",
+				"name": "",
 				"type": "uint256"
 			}
 		],
@@ -216,6 +276,35 @@ export const DexABI =
 			{
 				"internalType": "uint256",
 				"name": "reserveB",
+				"type": "uint256"
+			}
+		],
+		"stateMutability": "view",
+		"type": "function"
+	},
+	{
+		"inputs": [
+			{
+				"internalType": "address",
+				"name": "user",
+				"type": "address"
+			},
+			{
+				"internalType": "address",
+				"name": "pair",
+				"type": "address"
+			}
+		],
+		"name": "getUserPosition",
+		"outputs": [
+			{
+				"internalType": "uint256",
+				"name": "tokenA",
+				"type": "uint256"
+			},
+			{
+				"internalType": "uint256",
+				"name": "tokenB",
 				"type": "uint256"
 			}
 		],
@@ -323,6 +412,35 @@ export const DexABI =
 			}
 		],
 		"stateMutability": "nonpayable",
+		"type": "function"
+	},
+	{
+		"inputs": [
+			{
+				"internalType": "address",
+				"name": "",
+				"type": "address"
+			},
+			{
+				"internalType": "address",
+				"name": "",
+				"type": "address"
+			}
+		],
+		"name": "userLiquidity",
+		"outputs": [
+			{
+				"internalType": "uint256",
+				"name": "tokenABalance",
+				"type": "uint256"
+			},
+			{
+				"internalType": "uint256",
+				"name": "tokenBBalance",
+				"type": "uint256"
+			}
+		],
+		"stateMutability": "view",
 		"type": "function"
 	}
 ]

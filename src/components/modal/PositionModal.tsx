@@ -5,7 +5,7 @@ import CustomGradientButton from '../shared/CustomGradientButton'
 import { removeLiquidityFromPair } from '@/constants/writeFunctions'
 
 import { useAccount } from 'wagmi'
-import { FACTORY_CONTRACT, getUserAddedReserves, getUserLPTokens, USDT_CONTRACT, WJNFTC_CONTRACT } from '@/constants/readFunctions'
+import { FACTORY_CONTRACT, getUserAddedReserves, getUserInvestments, getUserLPTokens, USDT_CONTRACT, WFT_CONTRACT, WJNFTC_CONTRACT } from '@/constants/readFunctions'
 import { ethers } from 'ethers'
 import { errorMsg, formatBalance, successMsg } from '@/utils/utilities/utilities'
 import { X } from 'lucide-react'
@@ -18,15 +18,21 @@ const PositionModal = (): React.JSX.Element => {
   const [lpTokenBalance, setLpTokenBalance] = useState<string>("");
   const [reciept, setReciept] = useState<{}>();
   const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
+  const [tokenAInvestment, setTokenAInvestment] = useState<string>("");
+  const [tokenBInvestment, setTokenBInvestment] = useState<string>("");
 
 
   const removeLiquidity = async (): Promise<void> => {
 
     try {
 
-      if (!tokenAmount || tokenAmount > lpTokenBalance) {
+      console.log("The Token Amount is", tokenAmount);
 
-        errorMsg("Please Provide Valid Amount")
+      console.log("The LP Token Balance is", lpTokenBalance);
+
+      if (!tokenAmount || Number(tokenAmount) > Number(lpTokenBalance)) {
+
+        errorMsg("Please Provide Valid LP Token Amount")
 
         return;
 
@@ -34,7 +40,8 @@ const PositionModal = (): React.JSX.Element => {
 
       const liquidity: bigint = ethers.parseUnits(tokenAmount, 18);
 
-      const reciept = await removeLiquidityFromPair(WJNFTC_CONTRACT, USDT_CONTRACT, liquidity, BigInt(0), BigInt(0), FACTORY_CONTRACT, address!, Math.floor(Date.now() / 1000) + 1200);
+      // const reciept = await removeLiquidityFromPair(WJNFTC_CONTRACT, USDT_CONTRACT, liquidity, BigInt(0), BigInt(0), FACTORY_CONTRACT, address!, Math.floor(Date.now() / 1000) + 1200);
+      const reciept = await removeLiquidityFromPair(WJNFTC_CONTRACT, WFT_CONTRACT, liquidity, BigInt(0), BigInt(0), FACTORY_CONTRACT, address!, Math.floor(Date.now() / 1000) + 1200);
 
       if (reciept?.hash!) {
 
@@ -71,36 +78,53 @@ const PositionModal = (): React.JSX.Element => {
 
   }
 
-  useEffect(() => {
+  const getUserLPTokenBalance = async (): Promise<void> => {
 
-    const getUserLPTokenBalance = async (): Promise<void> => {
+    try {
 
-      try {
+      // const lpTokenBalance = await getUserLPTokens(address!, WJNFTC_CONTRACT, USDT_CONTRACT);
+      const lpTokenBalance = await getUserLPTokens(address!, WJNFTC_CONTRACT, WFT_CONTRACT);
 
-        const lpTokenBalance = await getUserLPTokens(address!, WJNFTC_CONTRACT, USDT_CONTRACT);
+      console.log(lpTokenBalance);
 
-        console.log(lpTokenBalance);
+      setLpTokenBalance(formatBalance(lpTokenBalance!));
 
-        setLpTokenBalance(formatBalance(lpTokenBalance!));
+    } catch (error) {
 
-      } catch (error) {
-
-        console.log(error);
-
-      }
+      console.log(error);
 
     }
 
-    getUserLPTokenBalance();
+  }
 
-  }, [reciept])
+  const getUserInvestmentInPool = async(): Promise<void> => {
+
+    try {
+      
+        const reserves = await getUserInvestments(address!);
+
+        const [tokenA, tokenB] = reserves as [bigint , bigint];
+
+       setTokenAInvestment(formatBalance(tokenA));
+       setTokenBInvestment(formatBalance(tokenB));
+      
+    } catch (error) {
+
+      console.log(error);
+      
+    }
+
+  }
+
 
   useEffect(() => {
 
-    getUserAddedReserves(address!);
+    getUserLPTokenBalance();
+    getUserInvestmentInPool()
+
+  }, [reciept, address])
 
 
-  }, [])
 
   return (
 
@@ -109,16 +133,16 @@ const PositionModal = (): React.JSX.Element => {
 
       <div className='flex justify-between flex-row text-[#e7e1e1] w-full content-font'>
 
-        <span>Token A</span>
-        <span>100</span>
+        <span>WJNFTC</span>
+        <span>{tokenAInvestment ?? 0}</span>
 
       </div>
 
       <span className='h-[1px] w-full bg-gray-500'></span>
       <div className='flex items-center justify-between flex-row text-[#e7e1e1] w-full content-font'>
 
-        <span>Token B</span>
-        <span>200</span>
+        <span>WFT</span>
+        <span>{tokenBInvestment ?? 0}</span>
 
       </div>
 

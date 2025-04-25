@@ -18,14 +18,16 @@ export const ANOTHER_CONTRACT_ADDRESS: `0x${string}` = "0xa9cE71b2102B20135eDac9
 // export const WJNFTC_CONTRACT = "0x3Caba939BeBF3BCbe8f1c535232E3c43d1c4796B"; //old
 // export const FACTORY_CONTRACT = "0xdA4Eb83E2C09D5Aa91aFBa1eDF50959Be6527E13"; //old
 // export const DEX_CONTRACT = "0x9B10F538FF138Dbf4848dbA291B37a9b95444954"; //old
+// export const PAIR_CONTRACT: `0x${string}`  = "0x4d32Dfe43cBfF592D76D956315018ab843AA1696";
+// export const UNIERC20_CONTRACT: `0x${string}` = "0x3480Bc2a34e0F4E65296e43881d4EEDa9ce48466";
 
 export const USDT_CONTRACT: `0x${string}` = "0xc950003fEF4963cc590a5e7dAc48BAcF0e3dD274";
-export const WJNFTC_CONTRACT: `0x${string}` = "0x37328C7998fb9511F8C78e23f174EbB1D1CFB22D";
-export const UNIERC20_CONTRACT: `0x${string}` = "0x3480Bc2a34e0F4E65296e43881d4EEDa9ce48466";
-export const FACTORY_CONTRACT: `0x${string}` = "0x00846842DD43cBC7190F61817237213F02212f30";
-export const PAIR_CONTRACT: `0x${string}`  = "0x4d32Dfe43cBfF592D76D956315018ab843AA1696";
-export const DEX_CONTRACT: `0x${string}` = "0xF8C40e33876e74F40123b4F22B02B1D2D5c57C04";
-export const WFT_CONTRACT: `0x${string}` = "0x7c1160c3D275D78565a09E28B4968E47C87C6846"
+
+
+export const WJNFTC_CONTRACT: `0x${string}` = "0xD0cCdaa842474F63cb592b8C448B2eA939AaeBfa";
+export const FACTORY_CONTRACT: `0x${string}` = "0x15F0ec131039C8a8f812D9C030fDEeE780206428";
+export const DEX_CONTRACT: `0x${string}` = "0x7896A8B8464D56b44269363382b8F72DC9b14b03";
+export const WFT_CONTRACT: `0x${string}` = "0xaaa5F2eC8B120b6E5068184c18f796BC8390f2e7"
 
 export const base_url: string = process?.env?.NEXT_PUBLIC_BASE_URL!;
 
@@ -373,17 +375,18 @@ export const getUserAddedReserves = async(userAddress: `0x${string}`): Promise<{
         
         const dexContract = await getContractInstance(DEX_CONTRACT, DexABI as []);
         const factoryContract = await getContractInstance(FACTORY_CONTRACT, FactoryABI as []);
-
-        const reserves = await dexContract?.getMyReserve(FACTORY_CONTRACT, WJNFTC_CONTRACT, USDT_CONTRACT);
-
-        console.log("The user reserves are ", reserves);
-
-        const userLPTokenBalance = await getUserLPTokens(userAddress, WJNFTC_CONTRACT, USDT_CONTRACT);
-
+        
+        const reserves = await dexContract?.getMyReserve(FACTORY_CONTRACT, WJNFTC_CONTRACT, WFT_CONTRACT);
+        
+        console.log("The pool reserves are ", reserves);
+        
+        const userLPTokenBalance = await getUserLPTokens(userAddress, WJNFTC_CONTRACT, WFT_CONTRACT);
+        
         console.log("The User LP Token Balance is", userLPTokenBalance);
-
-        const pairAddress = await factoryContract?.getPair(WJNFTC_CONTRACT, USDT_CONTRACT);
-
+        
+        const pairAddress = await factoryContract?.getPair(WJNFTC_CONTRACT, WFT_CONTRACT);
+        
+        
         const pairContract = await getContractInstance(pairAddress, UniswapErc20ABI as []);
 
         const totalSupply = await pairContract?.totalSupply();
@@ -394,8 +397,33 @@ export const getUserAddedReserves = async(userAddress: `0x${string}`): Promise<{
         const amount1 = (reserves[1]! * userLPTokenBalance!) / totalSupply;
 
         console.log("The Token1 Amount is", amount0);
-
         console.log("The Token2 Amount is", amount1);
+
+    } catch (error) {
+
+        console.log(error);
+        
+    }
+
+}
+
+export const getUserInvestments = async(userAddress: `0x${string}`): Promise<[bigint, bigint] | void> => {
+
+    try {
+
+        const dexContract = await getContractInstance(DEX_CONTRACT, DexABI as []);
+        const factoryContract = await getContractInstance(FACTORY_CONTRACT, FactoryABI as []);
+
+        const pairAddress = await factoryContract?.getPair(WJNFTC_CONTRACT, WFT_CONTRACT);
+
+        console.log("The Pair Address is", pairAddress);
+
+        const userInvestment = await dexContract?.getUserPosition(userAddress, pairAddress);
+
+        console.log("The user investments are", userInvestment);
+
+        return userInvestment;
+
 
     } catch (error) {
 

@@ -8,6 +8,7 @@ import { FactoryABI } from "@/utils/config/ABIs/factory.abi";
 
 import axios from "axios";
 import { WftAbi } from "@/utils/config/ABIs/wft.abi";
+import { UniswapErc20ABI } from "@/utils/config/ABIs/uniswaperc20.abi";
 
 const _addLiquidityToPair = async (tokenA: `0x${string}`, tokenB: `0x${string}`, amountADesired: bigint, amountBDesired: bigint, amountAMin: bigint, amountBMin: bigint, factoryAddress: `0x${string}`, to: `0x${string}`, deadline: number, contractAddress: `0x${string}`, dexContract: Contract, wjnftc: Contract, usdt: Contract, wft: Contract): Promise<void> => {
 
@@ -51,10 +52,9 @@ const _swap = async (address: `0x${string}`, amountIn: bigint, path: string[], d
         const wjnftc = await getContractInstance(WJNFTC_CONTRACT, WjnftcABI as []);
         const wft = await getContractInstance(WFT_CONTRACT, WftAbi as []);
 
-        const reserves = await dexContract?.getMyReserve(FACTORY_CONTRACT, WJNFTC_CONTRACT, USDT_CONTRACT);
+        const reserves = await dexContract?.getMyReserve(FACTORY_CONTRACT, WJNFTC_CONTRACT, WFT_CONTRACT);
 
         console.log(reserves)
-
 
         if (path[0] === WJNFTC_CONTRACT) {
 
@@ -64,7 +64,7 @@ const _swap = async (address: `0x${string}`, amountIn: bigint, path: string[], d
 
             const amountOut: bigint = await dexContract?.getAmountOut(amountIn, reserves[0], reserves[1]);
 
-            console.log("The USDT We Will Get Is", amountOut);
+            console.log("The WFT We Will Get Is", amountOut);
 
             const wjnftcApproval = await wjnftcOrUsdt!.approve(DEX_CONTRACT, amountIn);
             
@@ -81,23 +81,30 @@ const _swap = async (address: `0x${string}`, amountIn: bigint, path: string[], d
 
                 if(reciept){
 
-                    let url: string = `${base_url}/burn`;
+                    // let url: string = `${base_url}/burn`;
+                    let url: string = `http://localhost:8000/api/v1/jumbobridge/burn`;
 
                     let body = {
 
                         wrappedToken:WFT_CONTRACT,
-                        amount: amountOut,
+                        amount: amountOut?.toString(),
                         destination: address,
-                        targetChainId: 545
+                        targetChainId: 545?.toString()
                     }
 
+
+                    console.log(body);
+
                     const response = await axios?.post(url, body);
+                    
+                    console.log(response);
 
                     console.log(response?.data?.success);
+                    
+                    return reciept;
 
                 }
 
-                return reciept;
 
             } else {
 
@@ -120,7 +127,7 @@ const _swap = async (address: `0x${string}`, amountIn: bigint, path: string[], d
 
             await wftApproval?.wait();
 
-            console.log("Getting USDT Approval in line 86", wftApproval);
+            console.log("Getting WFT Approval in line 86", wftApproval);
 
             if (wftApproval) {
 
@@ -382,6 +389,8 @@ export const swap = async (address: `0x${string}`, amountIn: bigint, path: strin
 
         const usdt = await getContractInstance(USDT_CONTRACT, UsdtABI as []);
 
+        console.log(path)
+
         if (path[0] === WJNFTC_CONTRACT) {
 
             const userBalance = await wjnftc!.balanceOf(address);
@@ -446,8 +455,8 @@ export const removeLiquidityFromPair = async(tokenA: `0x${string}`, tokenB: `0x$
             const factoryContract = await  getContractInstance(FACTORY_CONTRACT, FactoryABI as []);
 
             const pairAddress = await factoryContract?.getPair(tokenA, tokenB);
-            
-            // console.log("The pair address is", pairAddress);
+
+            const lpTokenContract = await getContractInstance(pairAddress, UniswapErc20ABI as []);
 
             if(pairAddress.toString().startsWith("0x000")){
 
@@ -467,6 +476,10 @@ export const removeLiquidityFromPair = async(tokenA: `0x${string}`, tokenB: `0x$
                 return;
 
             }
+
+            const lpTokenApproval = await lpTokenContract?.approve(DEX_CONTRACT, liquidity);
+
+            await lpTokenApproval?.wait();
 
             const receiept = await dexContract?.removeLiquidity(tokenA, tokenB, liquidity, amountAMin, amountBMin, to, deadline, factoryAddress);
 

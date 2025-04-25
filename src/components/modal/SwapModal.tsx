@@ -142,7 +142,7 @@ const SwapModal = (): React.JSX.Element => {
                 // const reserves = await getTokenReserves(USDT_CONTRACT, WJNFTC_CONTRACT);
                 const reserves = await getTokenReserves(WFT_CONTRACT, WJNFTC_CONTRACT);
 
-                const amountOut = await getTokenAmountOut(amountIn, reserves[0], reserves[1]);
+                const amountOut = await getTokenAmountOut(amountIn, reserves[1], reserves[0]);
 
                 const fomattedAmountOut = ethers.formatUnits(amountOut?.toString()! ?? "0", 18);
 
