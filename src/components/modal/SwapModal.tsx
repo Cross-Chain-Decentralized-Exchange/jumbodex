@@ -220,7 +220,7 @@ const SwapModal = (): React.JSX.Element => {
 
                     <span className='text-2xl text-[#e7e1e1] font-semibold'>{tokenChange ? "WFT" : "JNFTC"}</span>
                     <Input
-                        className='w-[5rem] h-[2rem] bg-transparent text-[#e7e1e1] border-none'
+                        className='w-[5rem] h-[2rem] bg-transparent text-[#e7e1e1] border border-white'
                         value={amount ? amount : ""}
                         onChange={(e: React.ChangeEvent<HTMLInputElement>) => setAmount(e.target.value)}
                         type='number'
@@ -333,7 +333,7 @@ const SwapModal = (): React.JSX.Element => {
 
                 {/* <Button variant={"custom"} size={"custom"} className='bg-[#7C35C5] border-none' onClick={swapTokens}>Swap</Button> */}
 
-                <CustomGradientButton name='Swap' size='lg' className='h-[3rem] w-[10rem] hover:bg-transparent content-font' onClick={swapTokens}/>
+                <CustomGradientButton name='Cross Chain Swap' size='lg' className='h-[3rem] w-[12rem] hover:bg-transparent content-font' onClick={swapTokens}/>
 
             </div>
 

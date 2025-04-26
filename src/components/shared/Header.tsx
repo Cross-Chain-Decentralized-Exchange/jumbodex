@@ -16,9 +16,9 @@ import CustomGradientButton from './CustomGradientButton'
 
 const Header = (): React.JSX.Element => {
 
-    const {disconnect} = useDisconnect();
+    const { disconnect } = useDisconnect();
 
-    const {isConnected, address} = useAccount();
+    const { isConnected, address } = useAccount();
 
     const pathName = usePathname();
 
@@ -32,7 +32,13 @@ const Header = (): React.JSX.Element => {
 
                 {/* <div className='flex items-center justify-center gap-8 h-full'> */}
 
-                    <div className='flex items-center justify-center'>
+                <div className='flex items-center justify-center'>
+
+                    <Link
+
+                        href={"/"}
+                    
+                    >
 
                         <Image
 
@@ -43,10 +49,11 @@ const Header = (): React.JSX.Element => {
                             className='h-[5rem] w-[14rem] md:h-[6rem] md:w-[16rem]'
 
                         />
-                    </div>
+                    </Link>
+                </div>
 
 
-                    {/* <div className='md:flex items-center justify-center gap-8 h-full hidden'>
+                {/* <div className='md:flex items-center justify-center gap-8 h-full hidden'>
                     <Link href={"/swap"}><Button variant={"custom"} size={"custom"} className={`${pathName === "/swap" ? "bg-[#7c35c5] border-none hidden" : ""}`}>Swap</Button></Link>
                     <Link href={"/liquidity"}><Button variant={"custom"} size={"custom"} className={`${pathName === "/liquidity" ? "bg-[#7c35c5] border-none hidden" : ""}`}>Liquidity</Button></Link>
                     <Link href={"/trade"}><Button variant={"custom"} size={"custom"} className={`${pathName === "/trade" ? "bg-[#7c35c5] border-none hidden" : ""}`}>Trade</Button></Link>
@@ -54,25 +61,25 @@ const Header = (): React.JSX.Element => {
 
                     </div> */}
 
-                    {
+                {
 
-                        address &&
-                        (<div className='max-w-[47rem] w-full h-[5rem] bg-gradient-to-r from-[#7C35C5] to-[#00FEBDB2] bg-opacity-70 rounded-lg hidden md:flex items-center justify-center'>
+                    address &&
+                    (<div className='max-w-[47rem] w-full h-[5rem] bg-gradient-to-r from-[#7C35C5] to-[#00FEBDB2] bg-opacity-70 rounded-lg hidden md:flex items-center justify-center'>
 
-                            <ul className='flex items-center justify-center flex-row gap-[68px]'>
-    
-                                <Link href={"/swap"}><li className={`${pathName === "/swap" ? "font-bold underline underline-offset-8" : "font-semibold no-underline"} text-xl text-[#e7e1e1] cursor-pointer content-font`}>Swap</li></Link>
-                                <Link href={"/liquidity"}><li className={`${pathName === "/liquidity" ? "font-bold underline underline-offset-8" : "font-semibold no-underline"} text-xl text-[#e7e1e1] cursor-pointer content-font`}>Liquidity</li></Link>
-                                <Link href={"/stake"}><li className={`${pathName === "/stake" ? "font-bold underline underline-offset-8" : "font-semibold no-underline"} text-xl text-[#e7e1e1] cursor-pointer content-font`}>Stake</li></Link>
-                                <Link href={"/dashboard"}><li className={`${pathName === "/dashboard" ? "font-bold underline underline-offset-8" : "font-semibold no-underline"} text-xl text-[#e7e1e1]  cursor-pointer content-font`}>Dashboard</li></Link>
-    
-                            </ul>
-    
-                        </div>)
+                        <ul className='flex items-center justify-center flex-row gap-[68px]'>
 
-                    }
+                            <Link href={"/swap"}><li className={`${pathName === "/swap" ? "font-bold underline underline-offset-8" : "font-semibold no-underline"} text-xl text-[#e7e1e1] cursor-pointer content-font`}>Swap</li></Link>
+                            <Link href={"/liquidity"}><li className={`${pathName === "/liquidity" ? "font-bold underline underline-offset-8" : "font-semibold no-underline"} text-xl text-[#e7e1e1] cursor-pointer content-font`}>Liquidity</li></Link>
+                            <Link href={"/stake"}><li className={`${pathName === "/stake" ? "font-bold underline underline-offset-8" : "font-semibold no-underline"} text-xl text-[#e7e1e1] cursor-pointer content-font`}>Stake</li></Link>
+                            <Link href={"/dashboard"}><li className={`${pathName === "/dashboard" ? "font-bold underline underline-offset-8" : "font-semibold no-underline"} text-xl text-[#e7e1e1]  cursor-pointer content-font`}>Dashboard</li></Link>
 
-                    
+                        </ul>
+
+                    </div>)
+
+                }
+
+
 
                 {/* </div> */}
 
@@ -86,14 +93,14 @@ const Header = (): React.JSX.Element => {
 
                             <CustomGradientButton name='Disconnect' size='lg' className='h-[4rem] w-[10rem] hover:bg-transparent content-font text-xl' onClick={disconnect} />
                             :
-                            <ConnectWallet/>
-                        
+                            <ConnectWallet />
+
                     }
 
                     {
 
                         address &&
-                        
+
                         <div className='flex items-center justify-center md:hidden'>
 
                             <span className='text-[#e7e1e1] text-6xl mb-3 ml-2' onClick={() => setIsOpen(!isOpen)}>&#9776;</span>

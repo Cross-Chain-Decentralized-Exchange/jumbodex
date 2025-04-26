@@ -74,7 +74,7 @@ const StakeModal: React.FC<StakeModalProps> = ({ totalStakedAmount, rewardRate }
                 <div className='flex items-end justify-end w-full flex-col bg-[#0F0F0F] p-5 rounded-xl gap-3'>
 
                     <Input 
-                    className='w-[5rem] h-[2rem] bg-transparent text-[#e7e1e1] border-none' 
+                    className='w-[5rem] h-[2rem] bg-transparent text-[#e7e1e1] border border-white' 
                     type='number' 
                     value={tokenAmount && Number(tokenAmount)}
                     required={true} 

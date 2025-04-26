@@ -123,7 +123,7 @@ const LiquidityModal = (): React.JSX.Element => {
                 <div className='flex items-end justify-end w-full flex-col bg-[#0F0F0F] p-5 rounded-xl gap-3'>
 
                     <Input 
-                    className='w-[5rem] h-[2rem] bg-transparent text-[#e7e1e1] border-none' 
+                    className='w-[5rem] h-[2rem] bg-transparent text-[#e7e1e1] border border-white' 
                     type='number' 
                     value={wjnftcAmount ?? ""}
                     onChange={(e: React.ChangeEvent<HTMLInputElement>) => setWjnftcAmount(e?.target?.value)}
@@ -154,7 +154,7 @@ const LiquidityModal = (): React.JSX.Element => {
                 <div className='flex justify-end items-end w-full flex-col gap-3 bg-[#0F0F0F] p-5 rounded-xl'>
 
                     <Input 
-                    className='w-[5rem] h-[2rem] bg-transparent text-[#e7e1e1] border-none' 
+                    className='w-[5rem] h-[2rem] bg-transparent text-[#e7e1e1] border border-white' 
                     type='number' 
                     value={wftAmount ?? ""}
                     onChange={(e: React.ChangeEvent<HTMLInputElement>) => setWftAmount(e?.target?.value)}
