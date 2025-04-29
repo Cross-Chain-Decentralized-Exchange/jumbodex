@@ -36,8 +36,9 @@ export const getContractInstance = async(contractAddress: `0x${string}`, abi:[])
 
     try {
         
-        const provider = new ethers.BrowserProvider(window?.ethereum);
-
+        // const provider = new ethers.BrowserProvider(window?.ethereum);
+        const provider = new ethers.JsonRpcProvider("https://testnode.jumbochain.org");
+         
         const signer = await provider.getSigner();
 
         return new ethers.Contract(contractAddress , abi , signer);

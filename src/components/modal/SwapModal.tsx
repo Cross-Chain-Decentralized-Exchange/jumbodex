@@ -117,69 +117,53 @@ const SwapModal = (): React.JSX.Element => {
 
         const calculateAmountOut = async(): Promise<void> => {
 
-            if(!amount) return;
+            try {
+                
+                if(!amount) return;
 
-            const amountIn = ethers.parseUnits(amount?.toString() ?? "0" , 18);
+                const amountIn = ethers.parseUnits(amount?.toString() ?? "0" , 18);
+    
+                if(!tokenChange){
+    
+                    // const reserves = await getTokenReserves(WJNFTC_CONTRACT, USDT_CONTRACT);
+                    const reserves = await getTokenReserves(WJNFTC_CONTRACT, WFT_CONTRACT);
+    
+                    const amountOut = await getTokenAmountOut(amountIn, reserves[0], reserves[1]);
+    
+                    console.log(amountOut);
+    
+                    const amountOutFormatted = ethers.formatUnits(amountOut?.toString() ?? "0", 18);
+    
+                    setAmountOut(amountOutFormatted!.toString());
+    
+                }else{
+    
+                    // const reserves = await getTokenReserves(USDT_CONTRACT, WJNFTC_CONTRACT);
+                    const reserves = await getTokenReserves(WFT_CONTRACT, WJNFTC_CONTRACT);
+    
+                    const amountOut = await getTokenAmountOut(amountIn, reserves[0], reserves[1]);
+    
+                    const fomattedAmountOut = ethers.formatUnits(amountOut?.toString() ?? "0", 18);
+    
+                    console.log(amountOut);
+    
+                    setAmountOut(fomattedAmountOut!.toString());
+    
+    
+                }
 
-            if(!tokenChange){
+            } catch (error) {
 
-                // const reserves = await getTokenReserves(WJNFTC_CONTRACT, USDT_CONTRACT);
-                const reserves = await getTokenReserves(WJNFTC_CONTRACT, WFT_CONTRACT);
-
-                const amountOut = await getTokenAmountOut(amountIn, reserves[0], reserves[1]);
-
-                console.log(amountOut);
-
-                const amountOutFormatted = ethers.formatUnits(amountOut?.toString() ?? "0", 18);
-
-                setAmountOut(amountOutFormatted!.toString());
-
-            }else{
-
-                // const reserves = await getTokenReserves(USDT_CONTRACT, WJNFTC_CONTRACT);
-                const reserves = await getTokenReserves(WFT_CONTRACT, WJNFTC_CONTRACT);
-
-                const amountOut = await getTokenAmountOut(amountIn, reserves[1], reserves[0]);
-
-                const fomattedAmountOut = ethers.formatUnits(amountOut?.toString() ?? "0", 18);
-
-                console.log(amountOut);
-
-                setAmountOut(fomattedAmountOut!.toString());
-
-
+                console.log(error);
+                
             }
+
+           
 
         }
 
-        // const calculateNetWorkFee = async(): Promise<void> => {
-
-        //     try {
-                
-        //         const contract = await getContractInstance(DEX_CONTRACT, DexABI as []);
-
-        //         const parsedAmountIn = ethers.parseUnits(amount, 18);
-        //         const parsedAmountOut = ethers.parseUnits(amountOut, 18);
-
-        //         const gasPrice = await contract?.swapExactTokensForTokens?.estimateGas(parsedAmountIn, parsedAmountOut, [WJNFTC_CONTRACT, USDT_CONTRACT], address, Math.floor(Date.now() / 1000) + 120, FACTORY_CONTRACT, {
-
-        //             from: address
-
-        //         })
-
-        //         console.log("The Network Fees is", gasPrice);
-
-        //     } catch (error) {
-
-        //         console.log(error);
-                
-        //     }
-
-        // }
-
         calculateAmountOut();
 
-        // amount && amountOut && calculateNetWorkFee();
 
     }, [amount, tokenChange])
 
@@ -310,15 +294,15 @@ const SwapModal = (): React.JSX.Element => {
                         <div className='flex items-center justify-between w-full content-font'>
 
                             <span className='text-[#e7e1e1] text-lg font-normal'>Minimum Receive</span>
-                            <span className='text-[#e7e1e1] text-lg font-normal'>{amount && amountOut ? amountOut : "calculating..."} {amount && amountOut && (tokenChange ? "WFT" : "JNFTC")}</span>
+                            <span className='text-[#e7e1e1] text-lg font-normal'>{amount && amountOut ? amountOut : "calculating..."} {amount && amountOut && (tokenChange ? "JNFTC" : "WFT")}</span>
 
                         </div>
-                        <div className='flex items-center justify-between w-full content-font'>
+                        {/* <div className='flex items-center justify-between w-full content-font'>
 
                             <span className='text-[#e7e1e1] text-lg font-normal'>Network Fee</span>
                             <span className='text-[#e7e1e1] text-lg font-normal'>0.7545JNFTC</span>
 
-                        </div>
+                        </div> */}
 
 
                     </div>)
