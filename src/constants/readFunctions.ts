@@ -1,4 +1,5 @@
 import { DexABI } from "@/utils/config/ABIs/dex.abi";
+import { Erc20Abi } from "@/utils/config/ABIs/erc20.abi";
 import { FactoryABI } from "@/utils/config/ABIs/factory.abi";
 import {StakeABI} from "@/utils/config/ABIs/stake.abi";
 import { UniswapErc20ABI } from "@/utils/config/ABIs/uniswaperc20.abi";
@@ -9,21 +10,11 @@ import { errorMsg } from "@/utils/utilities/utilities";
 import {ethers} from "ethers";
 
 
-// export const CONTRACT_ADDRESS: `0x${string}` = "0x5F0DD1658CE345678B1c280890aA5E6FB9DB67b9"; 
 export const STAKING_CONTRACT_ADDRESS: `0x${string}` = "0xAA3D220f91750E39E6DbCCCd0DD48c4d1d31ed7a"; 
-export const ANOTHER_CONTRACT_ADDRESS: `0x${string}` = "0xa9cE71b2102B20135eDac904AC6C64379E2a3A0f";
 
 
-// export const USDT_CONTRACT = "0xbccDEec258315096261229A2769430220875A533"; //old
-// export const WJNFTC_CONTRACT = "0x3Caba939BeBF3BCbe8f1c535232E3c43d1c4796B"; //old
-// export const FACTORY_CONTRACT = "0xdA4Eb83E2C09D5Aa91aFBa1eDF50959Be6527E13"; //old
-// export const DEX_CONTRACT = "0x9B10F538FF138Dbf4848dbA291B37a9b95444954"; //old
-// export const PAIR_CONTRACT: `0x${string}`  = "0x4d32Dfe43cBfF592D76D956315018ab843AA1696";
-// export const UNIERC20_CONTRACT: `0x${string}` = "0x3480Bc2a34e0F4E65296e43881d4EEDa9ce48466";
 
-export const USDT_CONTRACT: `0x${string}` = "0xc950003fEF4963cc590a5e7dAc48BAcF0e3dD274";
-
-
+export const USDT_CONTRACT: `0x${string}` = "0x7169D38820dfd117C3FA1f22a697dBA58d90BA06";
 export const WJNFTC_CONTRACT: `0x${string}` = "0xD0cCdaa842474F63cb592b8C448B2eA939AaeBfa";
 export const FACTORY_CONTRACT: `0x${string}` = "0x15F0ec131039C8a8f812D9C030fDEeE780206428";
 export const DEX_CONTRACT: `0x${string}` = "0x7896A8B8464D56b44269363382b8F72DC9b14b03";
@@ -425,6 +416,42 @@ export const getUserInvestments = async(userAddress: `0x${string}`): Promise<[bi
         console.log("The user investments are", userInvestment);
 
         return userInvestment;
+
+
+    } catch (error) {
+
+        console.log(error);
+        
+    }
+
+}
+
+export const getUserTokenBalance = async(userAddress: `0x${string}` , contractAddress: string): Promise<bigint | void> => {
+
+    try {
+        
+        if(!userAddress || !contractAddress){
+
+            errorMsg("Please Provide Both UserAddress And contractAddress");
+
+            return;
+
+        }
+
+        console.log(userAddress, contractAddress);
+
+        console.log(`0x${contractAddress?.slice(2)}`);
+
+        const erc20Contract = await getContractInstance(`0x${contractAddress.slice(2)}`, Erc20Abi as []);
+
+        console.log(erc20Contract);
+
+        const userBalance = await erc20Contract!.balanceOf(userAddress);
+
+        console.log("The user balance is", userBalance);
+
+        return userBalance;
+
 
 
     } catch (error) {

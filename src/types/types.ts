@@ -91,9 +91,9 @@ export interface GradientButtonProps {
 
 export interface ComboboxProps{
 
-    data: SwapConfigProps[] | LiquidityConfigProps[];
-    selectedToken: string;
-    setSelectedToken: React.Dispatch<React.SetStateAction<string>>;
+    tokenData: SwapConfigProps[] | LiquidityConfigProps[];
+    selectedToken: {label: string, value: string} | null;
+    setSelectedToken: React.Dispatch<React.SetStateAction<{label: string, value: string} | null>>;
 
 }
 

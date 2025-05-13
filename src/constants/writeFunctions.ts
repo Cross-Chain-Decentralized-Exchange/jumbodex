@@ -9,21 +9,35 @@ import { FactoryABI } from "@/utils/config/ABIs/factory.abi";
 import axios from "axios";
 import { WftAbi } from "@/utils/config/ABIs/wft.abi";
 import { UniswapErc20ABI } from "@/utils/config/ABIs/uniswaperc20.abi";
+import { Erc20Abi } from "@/utils/config/ABIs/erc20.abi";
 
 const _addLiquidityToPair = async (tokenA: `0x${string}`, tokenB: `0x${string}`, amountADesired: bigint, amountBDesired: bigint, amountAMin: bigint, amountBMin: bigint, factoryAddress: `0x${string}`, to: `0x${string}`, deadline: number, contractAddress: `0x${string}`, dexContract: Contract, wjnftc: Contract, usdt: Contract, wft: Contract): Promise<void> => {
 
     try {
 
-        const wjnftcApproval = await wjnftc!.approve(contractAddress, amountADesired);
+        // const wjnftcApproval = await wjnftc!.approve(contractAddress, amountADesired);
 
-        await wjnftcApproval?.wait();
+        // await wjnftcApproval?.wait();
 
-        // const usdtApproval = await usdt!.approve(contractAddress, amountBDesired);
-        const wftApproval = await wft.approve(contractAddress, amountBDesired);
+        // // const usdtApproval = await usdt!.approve(contractAddress, amountBDesired);
+        // const wftApproval = await wft.approve(contractAddress, amountBDesired);
 
-        await wftApproval?.wait();
+        // await wftApproval?.wait();
 
-        if (wjnftcApproval && wftApproval) {
+        const customErc20A = await getContractInstance(tokenA , Erc20Abi as []);
+        const customErc20B = await getContractInstance(tokenB , Erc20Abi as []);
+
+        const tokenAApproval = await customErc20A?.approve(DEX_CONTRACT, amountADesired);
+
+        await tokenAApproval?.wait();
+
+        const tokenBApproval = await customErc20B?.approve(DEX_CONTRACT, amountBDesired);
+
+        await tokenBApproval?.wait();
+
+
+        // if (wjnftcApproval && wftApproval) {
+        if (tokenAApproval && tokenBApproval) {
 
             const reciept = await dexContract!.addLiquidity(tokenA, tokenB, amountADesired, amountBDesired, amountAMin, amountBMin, factoryAddress, to, deadline);
 
@@ -52,26 +66,20 @@ const _swap = async (address: `0x${string}`, amountIn: bigint, path: string[], d
         const wjnftc = await getContractInstance(WJNFTC_CONTRACT, WjnftcABI as []);
         const wft = await getContractInstance(WFT_CONTRACT, WftAbi as []);
 
-        const reserves = await dexContract?.getMyReserve(FACTORY_CONTRACT, WJNFTC_CONTRACT, WFT_CONTRACT);
+        const customErc20 = await getContractInstance(`0x${path[0].slice(2)}` , Erc20Abi as [])
 
+        // const reserves = await dexContract?.getMyReserve(FACTORY_CONTRACT, WJNFTC_CONTRACT, WFT_CONTRACT);
+
+        const reserves = await dexContract?.getMyReserve(FACTORY_CONTRACT, path[0], path[1]);
+        
         console.log(reserves)
 
-        if (path[0] === WJNFTC_CONTRACT) {
+        const amountOut: bigint = await dexContract?.getAmountOut(amountIn, reserves[0], reserves[1]);
 
-            console.log("The amount in is", amountIn);
-            console.log("The reserveA is", reserves[0]);
-            console.log("The reserveB is", reserves[1]);
-
-            const amountOut: bigint = await dexContract?.getAmountOut(amountIn, reserves[0], reserves[1]);
-
-            console.log("The WFT We Will Get Is", amountOut);
-
-            const wjnftcApproval = await wjnftcOrUsdt!.approve(DEX_CONTRACT, amountIn);
-            
-            await wjnftcApproval?.wait();
+        const tokenApproval = await customErc20?.approve(DEX_CONTRACT, amountIn);
 
 
-            if (wjnftcApproval) {
+            if (tokenApproval) {
 
                 const reciept = await dexContract?.swapExactTokensForTokens(amountIn, amountOut, path, address, Math.floor(Date.now() / 1000) + 120, FACTORY_CONTRACT);
 
@@ -85,7 +93,8 @@ const _swap = async (address: `0x${string}`, amountIn: bigint, path: string[], d
 
                     const body = {
 
-                        wrappedToken:WFT_CONTRACT,
+                        // wrappedToken:WFT_CONTRACT,
+                        wrappedToken:path[1],
                         amount: amountOut?.toString(),
                         destination: address,
                         targetChainId: 545?.toString()
@@ -111,45 +120,102 @@ const _swap = async (address: `0x${string}`, amountIn: bigint, path: string[], d
 
             }
 
-        } else {
 
-            console.log("The amount in is", amountIn);
-            console.log("The reserveA is", reserves[1]);
-            console.log("The reserveB is", reserves[0]);
 
-            const amountOut: bigint = await dexContract?.getAmountOut(amountIn, reserves[1], reserves[0]);
+        // if (path[0] === WJNFTC_CONTRACT) {
 
-            console.log("WJNFTC We Will Get Is", amountOut);
+        //     console.log("The amount in is", amountIn);
+        //     console.log("The reserveA is", reserves[0]);
+        //     console.log("The reserveB is", reserves[1]);
 
-            // const usdtApproval = await wjnftcOrUsdt!.approve(DEX_CONTRACT, amountIn);
-            const wftApproval = await wft?.approve(DEX_CONTRACT, amountIn);
+        //     const amountOut: bigint = await dexContract?.getAmountOut(amountIn, reserves[0], reserves[1]);
 
-            await wftApproval?.wait();
+        //     console.log("The WFT We Will Get Is", amountOut);
 
-            console.log("Getting WFT Approval in line 86", wftApproval);
+        //     const wjnftcApproval = await wjnftcOrUsdt!.approve(DEX_CONTRACT, amountIn);
+            
+        //     await wjnftcApproval?.wait();
 
-            if (wftApproval) {
 
-                // const reciept = await dexContract?.swapExactTokensForTokens(amountIn, amountOut, [USDT_CONTRACT, WJNFTC_CONTRACT], address, Math.floor(Date.now() / 1000) + 120, FACTORY_CONTRACT);
-                const reciept = await dexContract?.swapExactTokensForTokens(amountIn, amountOut, [WFT_CONTRACT, WJNFTC_CONTRACT], address, Math.floor(Date.now() / 1000) + 120, FACTORY_CONTRACT);
+        //     if (wjnftcApproval) {
 
-                console.log(reciept);
+        //         const reciept = await dexContract?.swapExactTokensForTokens(amountIn, amountOut, path, address, Math.floor(Date.now() / 1000) + 120, FACTORY_CONTRACT);
 
-                if (reciept) {
+        //         //From here new code for burning the tokens after swapping them till line 97.
 
-                    const receipt = await _convertWjnftcAndSend(wjnftc!, address);
+        //         await reciept?.wait();
 
-                    return receipt!;
+        //         if(reciept){
 
-                }
+        //             const url: string = `${base_url}/api/v1/jumbobridge/burn`;
 
-            } else {
+        //             const body = {
 
-                errorMsg("Please Provide Approval And Then Try Again");
+        //                 wrappedToken:WFT_CONTRACT,
+        //                 amount: amountOut?.toString(),
+        //                 destination: address,
+        //                 targetChainId: 545?.toString()
+        //             }
 
-            }
 
-        }
+        //             console.log(body);
+
+        //             const response = await axios?.post(url, body);
+                    
+        //             console.log(response);
+
+        //             console.log(response?.data?.success);
+                    
+        //             return reciept;
+
+        //         }
+
+
+        //     } else {
+
+        //         errorMsg("Please Provide Approval And Then Try Again");
+
+        //     }
+
+        // } else {
+
+        //     console.log("The amount in is", amountIn);
+        //     console.log("The reserveA is", reserves[1]);
+        //     console.log("The reserveB is", reserves[0]);
+
+        //     const amountOut: bigint = await dexContract?.getAmountOut(amountIn, reserves[1], reserves[0]);
+
+        //     console.log("WJNFTC We Will Get Is", amountOut);
+
+        //     // const usdtApproval = await wjnftcOrUsdt!.approve(DEX_CONTRACT, amountIn);
+        //     const wftApproval = await wft?.approve(DEX_CONTRACT, amountIn);
+
+        //     await wftApproval?.wait();
+
+        //     console.log("Getting WFT Approval in line 86", wftApproval);
+
+        //     if (wftApproval) {
+
+        //         // const reciept = await dexContract?.swapExactTokensForTokens(amountIn, amountOut, [USDT_CONTRACT, WJNFTC_CONTRACT], address, Math.floor(Date.now() / 1000) + 120, FACTORY_CONTRACT);
+        //         const reciept = await dexContract?.swapExactTokensForTokens(amountIn, amountOut, [WFT_CONTRACT, WJNFTC_CONTRACT], address, Math.floor(Date.now() / 1000) + 120, FACTORY_CONTRACT);
+
+        //         console.log(reciept);
+
+        //         if (reciept) {
+
+        //             const receipt = await _convertWjnftcAndSend(wjnftc!, address);
+
+        //             return receipt!;
+
+        //         }
+
+        //     } else {
+
+        //         errorMsg("Please Provide Approval And Then Try Again");
+
+        //     }
+
+        // }
 
     } catch (error) {
 
@@ -387,6 +453,7 @@ export const swap = async (address: `0x${string}`, amountIn: bigint, path: strin
         const wjnftc = await getContractInstance(WJNFTC_CONTRACT, WjnftcABI as []);
 
         const usdt = await getContractInstance(USDT_CONTRACT, UsdtABI as []);
+
 
         console.log(path)
 

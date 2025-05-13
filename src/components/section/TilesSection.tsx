@@ -1,7 +1,7 @@
 "use client"
 
 import React, { useEffect, useState } from 'react'
-import { getTotalStakedAmount, getTotalLockedAmount, getLastClaimedAt, getNextRewardAt, getTotalRewards, STAKING_CONTRACT_ADDRESS, ANOTHER_CONTRACT_ADDRESS } from '@/constants/readFunctions'
+import { getTotalStakedAmount, getTotalLockedAmount, getLastClaimedAt, getNextRewardAt, getTotalRewards, STAKING_CONTRACT_ADDRESS} from '@/constants/readFunctions'
 import { claimRewards } from '@/constants/writeFunctions'
 import { useAccount } from 'wagmi'
 import { ethers } from 'ethers'
