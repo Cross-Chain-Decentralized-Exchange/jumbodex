@@ -411,30 +411,37 @@ export const addLiquidityToPair = async (tokenA: `0x${string}`, tokenB: `0x${str
         const usdt = await getContractInstance(USDT_CONTRACT, UsdtABI as []);
         const wft = await getContractInstance(WFT_CONTRACT, WftAbi as []);
 
-        const userWjnftcBalance = await wjnftc!.balanceOf(to);
-        const userWftBalance = await wft?.balanceOf(to);
 
-        if (userWjnftcBalance >= amountADesired && userWftBalance >= amountBDesired) {
+        if(tokenA === WJNFTC_CONTRACT || tokenB === WJNFTC_CONTRACT){
 
-            const receipt = await _addLiquidityToPair(tokenA, tokenB, amountADesired, amountBDesired, amountAMin, amountBMin, factoryAddress, to, deadline, contractAddress,dexContract!, wjnftc!, usdt!, wft!);
+            const userWjnftcBalance = await wjnftc!.balanceOf(to);
+            const userWftBalance = await wft?.balanceOf(to);
 
-            return receipt;
+            if (userWjnftcBalance >= amountADesired && userWftBalance >= amountBDesired) {
 
-        } else {
+                const receipt = await _addLiquidityToPair(tokenA, tokenB, amountADesired, amountBDesired, amountAMin, amountBMin, factoryAddress, to, deadline, contractAddress,dexContract!, wjnftc!, usdt!, wft!);
 
-            const wrappedAmountNeeded = amountADesired - userWjnftcBalance;
+                return receipt;
 
-            const addWjnftcTokens = await wjnftc!.deposit({ value: wrappedAmountNeeded });
+            } else {
 
-            console.log("WJNFTC Minted", addWjnftcTokens?.hash);
+                const wrappedAmountNeeded = amountADesired - userWjnftcBalance;
 
-            const amountToDeposit = wrappedAmountNeeded + userWjnftcBalance;
+                const addWjnftcTokens = await wjnftc!.deposit({ value: wrappedAmountNeeded });
 
-            const reciept = await _addLiquidityToPair(tokenA, tokenB, amountToDeposit, amountBDesired, amountAMin, amountBMin, factoryAddress, to, deadline, contractAddress,dexContract!, wjnftc!, usdt!, wft!);
+                console.log("WJNFTC Minted", addWjnftcTokens?.hash);
 
-            return reciept;
+                const amountToDeposit = wrappedAmountNeeded + userWjnftcBalance;
+
+                const reciept = await _addLiquidityToPair(tokenA, tokenB, amountToDeposit, amountBDesired, amountAMin, amountBMin, factoryAddress, to, deadline, contractAddress,dexContract!, wjnftc!, usdt!, wft!);
+
+                return reciept;
+
+            }
 
         }
+
+        
 
     } catch (error) {
 
@@ -453,6 +460,8 @@ export const swap = async (address: `0x${string}`, amountIn: bigint, path: strin
         const wjnftc = await getContractInstance(WJNFTC_CONTRACT, WjnftcABI as []);
 
         const usdt = await getContractInstance(USDT_CONTRACT, UsdtABI as []);
+
+        const customErc20 = await getContractInstance(`0x${path[0]}`, Erc20Abi as []);
 
 
         console.log(path)
@@ -485,11 +494,13 @@ export const swap = async (address: `0x${string}`, amountIn: bigint, path: strin
 
         } else {
 
-            const userBalance = await usdt!.balanceOf(address!);
+            // const userBalance = await usdt!.balanceOf(address!);
+
+            const userBalance = await customErc20?.balanceOf(address);
 
             if (userBalance < amountIn) {
 
-                errorMsg("You Dont Have Enough USDT Tokens");
+                errorMsg("You Dont Have Enough Tokens");
 
                 return;
 

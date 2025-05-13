@@ -6,11 +6,13 @@ import { Input } from '../ui/input';
 import { addLiquidityToPair } from '@/constants/writeFunctions';
 
 
-import { DEX_CONTRACT, FACTORY_CONTRACT, getUserWftBalance, WFT_CONTRACT, WJNFTC_CONTRACT } from '@/constants/readFunctions';
+import { DEX_CONTRACT, FACTORY_CONTRACT, getUserTokenBalance, getUserWftBalance, WFT_CONTRACT, WJNFTC_CONTRACT } from '@/constants/readFunctions';
 import { useAccount, useBalance } from 'wagmi';
 import { ethers } from 'ethers';
 import { errorMsg, formatBalance, successMsg } from '@/utils/utilities/utilities';
 import CustomGradientButton from '../shared/CustomGradientButton';
+import Combobox from '../ui/combobox';
+import { liquidityConfig } from '@/utils/config/liquidityConfig';
 
 const LiquidityModal = (): React.JSX.Element => {
 
@@ -24,39 +26,70 @@ const LiquidityModal = (): React.JSX.Element => {
     // const [usdtBalance , setUsdtBalance] = useState<string>("");
     const [wftBalance, setWftBalance] = useState<string>("");
 
+    const [tokenA , setTokenA] = useState<{label: string , value: string} | null>(null);
+    const [tokenB , setTokenB] = useState<{label: string , value: string} | null>(null);
+
+    const [tokenABalance, setTokenABalance] = useState<string>("");
+    const [tokenBBalance, setTokenBBalance] = useState<string>("");
+
+    const [tokenAAmount, setTokenAAmount] = useState<string>("");
+    const [tokenBAmount, setTokenBAmount] = useState<string>("");
+
     const addLiquidity = async(): Promise<void> => {
 
         try {
 
-            if(!wjnftcAmount || !wftBalance){
+            // if(!wjnftcAmount || !wftBalance){
+
+            //     errorMsg("Please Provide All Data");
+            //     return;
+
+            // }
+
+            if(!tokenAAmount || !tokenBAmount){
 
                 errorMsg("Please Provide All Data");
+
                 return;
 
             }
 
-            const amountADesired = ethers.parseUnits(wjnftcAmount!.toString(), 18);
-            // const amountBDesired = ethers.parseUnits(usdtAmount!.toString(), 18);
-            const amountBDesired = ethers.parseUnits(wftAmount!.toString(), 18);
+            const amountADesired = ethers.parseUnits(tokenAAmount!.toString(), 18);
+            const amountBDesired = ethers.parseUnits(tokenBAmount!.toString(), 18);
+            // const amountADesired = ethers.parseUnits(wjnftcAmount!.toString(), 18);
+            // const amountBDesired = ethers.parseUnits(wftAmount!.toString(), 18);
 
             // const reciept = await addLiquidityToPair(WJNFTC_CONTRACT, USDT_CONTRACT, amountADesired, amountBDesired, BigInt(0), BigInt(0), FACTORY_CONTRACT, address!, Math.floor(Date.now() / 1000) + 1200, DEX_CONTRACT);
-            const reciept = await addLiquidityToPair(WJNFTC_CONTRACT, WFT_CONTRACT, amountADesired, amountBDesired, BigInt(0), BigInt(0), FACTORY_CONTRACT, address!, Math.floor(Date.now() / 1000) + 1200, DEX_CONTRACT);
+            // const reciept = await addLiquidityToPair(WJNFTC_CONTRACT, WFT_CONTRACT, amountADesired, amountBDesired, BigInt(0), BigInt(0), FACTORY_CONTRACT, address!, Math.floor(Date.now() / 1000) + 1200, DEX_CONTRACT);
+            const reciept = await addLiquidityToPair(`0x${tokenA?.value.slice(2)}`, `0x${tokenB?.value?.slice(2)}`, amountADesired, amountBDesired, BigInt(0), BigInt(0), FACTORY_CONTRACT, address!, Math.floor(Date.now() / 1000) + 1200, DEX_CONTRACT);
 
             if(reciept!){
 
                 successMsg("Liquidity Has Been Added Successfully");
 
-                setWjnftcAmount("");
+                // setWjnftcAmount("");
                 // setUsdtAmount("");
-                setWftAmount("");
+                // setWftAmount("");
+
+                setTokenAAmount("");
+                setTokenBAmount("");
+
+                setTokenA(null);
+                setTokenB(null);
 
             }else{
 
                 errorMsg("Failed To Add Liquidity");
 
-                setWjnftcAmount("");
+                // setWjnftcAmount("");
                 // setUsdtAmount("");
-                setWftAmount("");
+                // setWftAmount("");
+
+                setTokenAAmount("");
+                setTokenBAmount("");
+
+                setTokenA(null);
+                setTokenB(null);
 
             }
             
@@ -78,11 +111,24 @@ const LiquidityModal = (): React.JSX.Element => {
                 // const formattedUsdtBalance = formatBalance(userUsdtBalance!);
                 // setUsdtBalance(formattedUsdtBalance);
 
-                const userWftBalance = await getUserWftBalance(address!);
+                // const userWftBalance = await getUserWftBalance(address!);
+                // const formattedWftBalance = formatBalance(userWftBalance!);
+                // setWftBalance(formattedWftBalance);
 
-                const formattedWftBalance = formatBalance(userWftBalance!);
-                setWftBalance(formattedWftBalance);
+                if(tokenA){
+                    
+                    const userTokenABalance = await getUserTokenBalance(address!, tokenA?.value!);
+                    setTokenABalance(formatBalance(userTokenABalance!));
 
+
+                }
+
+                if(tokenB){
+
+                    const userTokenBBalance = await getUserTokenBalance(address! , tokenB?.value!);
+                    setTokenBBalance(formatBalance(userTokenBBalance!));
+
+                }
 
 
 
@@ -96,7 +142,7 @@ const LiquidityModal = (): React.JSX.Element => {
 
         updateData();
 
-    }, [address])
+    }, [address, tokenA, tokenB])
 
     return (
         <div className="min-h-[37rem] max-w-[35rem] w-full rounded-2xl flex items-center justify-center gap-3 flex-col px-6 py-4 shadow-custom">
@@ -111,11 +157,13 @@ const LiquidityModal = (): React.JSX.Element => {
                 </div>
                 <div className='flex items-center justify-between w-full p-6 content-font'>
 
-                    <span className='text-2xl text-[#e7e1e1] font-semibold'>JNFTC</span>
+                    {/* <span className='text-2xl text-[#e7e1e1] font-semibold'>JNFTC</span> */}
+                    <Combobox tokenData={liquidityConfig} selectedToken={tokenA} setSelectedToken={setTokenA}/>
 
                     <div>
                         <span className='text-2xl text-[#e7e1e1] font-medium'>Balance: </span>
-                        <span className='text-2xl text-[#e7e1e1] font-medium'>{isFetched && `${formatBalance(balance?.value ?? BigInt(0))}`}</span>
+                        {/* <span className='text-2xl text-[#e7e1e1] font-medium'>{isFetched && `${formatBalance(balance?.value ?? BigInt(0))}`}</span> */}
+                        <span className='text-2xl text-[#e7e1e1] font-medium'>{tokenA ? tokenA?.label === "JNFTC" ? formatBalance(balance?.value!) : tokenABalance : "No Token"}</span>
 
                     </div>
 
@@ -125,10 +173,13 @@ const LiquidityModal = (): React.JSX.Element => {
                     <Input 
                     className='w-[5rem] h-[2rem] bg-transparent text-[#e7e1e1] border border-white' 
                     type='number' 
-                    value={wjnftcAmount ?? ""}
-                    onChange={(e: React.ChangeEvent<HTMLInputElement>) => setWjnftcAmount(e?.target?.value)}
+                    // value={wjnftcAmount ?? ""}
+                    value={tokenAAmount ?? ""}
+                    // onChange={(e: React.ChangeEvent<HTMLInputElement>) => setWjnftcAmount(e?.target?.value)}
+                    onChange={(e: React.ChangeEvent<HTMLInputElement>) => setTokenAAmount(e?.target?.value)}
                     />
-                    <span className='text-2xl text-[#e7e1e1] font-medium cursor-pointer content-font' onClick={() => setWjnftcAmount(formatBalance(balance?.value ?? BigInt(0)))}>Max</span>
+                    {/* <span className='text-2xl text-[#e7e1e1] font-medium cursor-pointer content-font' onClick={() => setWjnftcAmount(formatBalance(balance?.value ?? BigInt(0)))}>Max</span> */}
+                    <span className='text-2xl text-[#e7e1e1] font-medium cursor-pointer content-font' onClick={() => setTokenAAmount(tokenA?.label === "JNFTC" ? formatBalance(balance?.value!): tokenABalance)}>Max</span>
 
                 </div>
 
@@ -139,13 +190,16 @@ const LiquidityModal = (): React.JSX.Element => {
                 <div className='flex items-center justify-between w-full p-6 content-font'>
 
                     {/* <span className='text-2xl text-[#e7e1e1] font-semibold'>USDT</span> */}
-                    <span className='text-2xl text-[#e7e1e1] font-semibold'>WFT</span>
+                    {/* <span className='text-2xl text-[#e7e1e1] font-semibold'>WFT</span> */}
+
+                    <Combobox tokenData={liquidityConfig} selectedToken={tokenB} setSelectedToken={setTokenB}/>
 
                     <div>
 
                         <span className='text-2xl text-[#e7e1e1] font-medium'>Balance: </span>
                         {/* <span className='text-2xl text-[#e7e1e1] font-medium'>{isFetched && `${usdtBalance}`}</span> */}
-                        <span className='text-2xl text-[#e7e1e1] font-medium'>{isFetched && `${wftBalance}`}</span>
+                        {/* <span className='text-2xl text-[#e7e1e1] font-medium'>{isFetched && `${wftBalance}`}</span> */}
+                        <span className='text-2xl text-[#e7e1e1] font-medium'>{tokenB ? tokenB?.label === "JNFTC" ? formatBalance(balance?.value!) : tokenBBalance : "No Token"}</span>
 
                     </div>
 
@@ -156,10 +210,12 @@ const LiquidityModal = (): React.JSX.Element => {
                     <Input 
                     className='w-[5rem] h-[2rem] bg-transparent text-[#e7e1e1] border border-white' 
                     type='number' 
-                    value={wftAmount ?? ""}
-                    onChange={(e: React.ChangeEvent<HTMLInputElement>) => setWftAmount(e?.target?.value)}
+                    // value={wftAmount ?? ""}
+                    value={tokenBAmount ?? ""}
+                    onChange={(e: React.ChangeEvent<HTMLInputElement>) => setTokenBAmount(e?.target?.value)}
                     />
-                    <span className='text-2xl text-[#e7e1e1] font-medium cursor-pointer' onClick={() => setWftAmount(wftBalance)}>Max</span>
+                    {/* <span className='text-2xl text-[#e7e1e1] font-medium cursor-pointer' onClick={() => setWftAmount(wftBalance)}>Max</span> */}
+                    <span className='text-2xl text-[#e7e1e1] font-medium cursor-pointer' onClick={() => setTokenBAmount(tokenB?.label === "JNFTC" ? formatBalance(balance?.value!) : tokenBBalance)}>Max</span>
 
                 </div>
 

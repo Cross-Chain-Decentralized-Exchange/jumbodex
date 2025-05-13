@@ -64,10 +64,16 @@ const SwapModal = (): React.JSX.Element => {
 
                     setAmount("");
 
+                    setTokenA(null);
+                    setTokenB(null);
+
                 } else {
 
                     errorMsg("Failed To Swap Tokens");
                     setAmount("");
+
+                    setTokenA(null);
+                    setTokenB(null);
 
                 }
 
@@ -80,13 +86,18 @@ const SwapModal = (): React.JSX.Element => {
                 if (reciept!) {
 
                     successMsg("Tokens Swaped Successfully");
-
                     setAmount("");
+
+                    setTokenA(null);
+                    setTokenB(null);
 
                 } else {
 
                     errorMsg("Failed To Swap Tokens");
                     setAmount("");
+
+                    setTokenA(null);
+                    setTokenB(null);
 
                 }
 
