@@ -102,6 +102,8 @@ export interface SwapConfigProps{
 
     label: string;
     value: string;
+    chainId?: number;
+    isNative?: boolean;
 
 }
 
@@ -109,5 +111,7 @@ export interface LiquidityConfigProps{
 
     label: string;
     value: string;
+    chainId: number;
+    isNative: boolean;
 
 }

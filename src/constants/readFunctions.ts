@@ -15,10 +15,11 @@ export const STAKING_CONTRACT_ADDRESS: `0x${string}` = "0xAA3D220f91750E39E6DbCC
 
 
 export const USDT_CONTRACT: `0x${string}` = "0x7169D38820dfd117C3FA1f22a697dBA58d90BA06";
+export const WUSDT_CONTRACT: `0x${string}` = "0xAe170e9BACF2EA5ea70485E62e837E4F8Bb6A551";
 export const WJNFTC_CONTRACT: `0x${string}` = "0xD0cCdaa842474F63cb592b8C448B2eA939AaeBfa";
 export const FACTORY_CONTRACT: `0x${string}` = "0x15F0ec131039C8a8f812D9C030fDEeE780206428";
 export const DEX_CONTRACT: `0x${string}` = "0x7896A8B8464D56b44269363382b8F72DC9b14b03";
-export const WFT_CONTRACT: `0x${string}` = "0xaaa5F2eC8B120b6E5068184c18f796BC8390f2e7"
+export const WFT_CONTRACT: `0x${string}` = "0xdDa60Ba27885EF6F4D56DBfccd3DB71C727Bf2f9"
 
 export const base_url: string = process.env.NEXT_PUBLIC_BASE_URL ?? "";
 

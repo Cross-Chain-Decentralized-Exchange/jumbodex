@@ -34,7 +34,7 @@ const Combobox: React.FC<ComboboxProps> = ({tokenData, selectedToken, setSelecte
           variant="outline"
           role="combobox"
           aria-expanded={open}
-          className="w-[100px] justify-between"
+          className="w-[100px] justify-between bg-transparent text-white"
         >
           {selectedToken
             ? tokenData.find((token) => token.value === selectedToken?.value)?.label
