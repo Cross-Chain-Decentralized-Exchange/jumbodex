@@ -331,24 +331,27 @@ export const getTokenReserves = async(tokenAddress1: `0x${string}`, tokenAddress
 
 }
 
-export const getUserLPTokens = async(userAddress: `0x${string}`, tokenA: `0x${string}`, tokenB: `0x${string}`): Promise<bigint  | void> => {
+// export const getUserLPTokens = async(userAddress: `0x${string}`, tokenA: `0x${string}`, tokenB: `0x${string}`): Promise<bigint  | void> => {
+export const getUserLPTokens = async(userAddress: `0x${string}`, pairAddress: string): Promise<bigint  | void> => {
 
     try {
 
-        const dexContract = await getContractInstance(DEX_CONTRACT, DexABI as []);
-        const factoryContract = await getContractInstance(FACTORY_CONTRACT, FactoryABI as []);
-
-        const pairAddress = await factoryContract?.getPair(tokenA, tokenB);
-
+        // const factoryContract = await getContractInstance(FACTORY_CONTRACT, FactoryABI as []);
+        
+        // const pairAddress = await factoryContract?.getPair(tokenA, tokenB);
+        
         // console.log("The Pair Address is", pairAddress);
 
+        
         if(pairAddress.toString().startsWith("0x000")){
-
+            
             errorMsg("Pair Doesnt Exist");
-
+            
             return;
-
+            
         }
+        
+        const dexContract = await getContractInstance(DEX_CONTRACT, DexABI as []);
 
         const userLPTokenBalance = await dexContract?.getLPTokens(userAddress, pairAddress);
 
@@ -363,54 +366,63 @@ export const getUserLPTokens = async(userAddress: `0x${string}`, tokenA: `0x${st
 
 }
 
-export const getUserAddedReserves = async(userAddress: `0x${string}`): Promise<object | void> => {
+// export const getUserAddedReserves = async(userAddress: `0x${string}`): Promise<object | void> => {
+
+//     try {
+        
+//         const dexContract = await getContractInstance(DEX_CONTRACT, DexABI as []);
+//         const factoryContract = await getContractInstance(FACTORY_CONTRACT, FactoryABI as []);
+        
+//         const reserves = await dexContract?.getMyReserve(FACTORY_CONTRACT, WJNFTC_CONTRACT, WFT_CONTRACT);
+        
+//         console.log("The pool reserves are ", reserves);
+        
+//         const userLPTokenBalance = await getUserLPTokens(userAddress, WJNFTC_CONTRACT, WFT_CONTRACT);
+        
+//         console.log("The User LP Token Balance is", userLPTokenBalance);
+        
+//         const pairAddress = await factoryContract?.getPair(WJNFTC_CONTRACT, WFT_CONTRACT);
+        
+        
+//         const pairContract = await getContractInstance(pairAddress, UniswapErc20ABI as []);
+
+//         const totalSupply = await pairContract?.totalSupply();
+
+//         console.log("The Total Supply is", totalSupply);
+
+//         const amount0 = (reserves[0]! * userLPTokenBalance!) / totalSupply;
+//         const amount1 = (reserves[1]! * userLPTokenBalance!) / totalSupply;
+
+//         console.log("The Token1 Amount is", amount0);
+//         console.log("The Token2 Amount is", amount1);
+
+//     } catch (error) {
+
+//         console.log(error);
+        
+//     }
+
+// }
+
+export const getUserInvestments = async(userAddress: `0x${string}`, pairAddress: string): Promise<[bigint, bigint] | void> => {
 
     try {
-        
-        const dexContract = await getContractInstance(DEX_CONTRACT, DexABI as []);
-        const factoryContract = await getContractInstance(FACTORY_CONTRACT, FactoryABI as []);
-        
-        const reserves = await dexContract?.getMyReserve(FACTORY_CONTRACT, WJNFTC_CONTRACT, WFT_CONTRACT);
-        
-        console.log("The pool reserves are ", reserves);
-        
-        const userLPTokenBalance = await getUserLPTokens(userAddress, WJNFTC_CONTRACT, WFT_CONTRACT);
-        
-        console.log("The User LP Token Balance is", userLPTokenBalance);
-        
-        const pairAddress = await factoryContract?.getPair(WJNFTC_CONTRACT, WFT_CONTRACT);
-        
-        
-        const pairContract = await getContractInstance(pairAddress, UniswapErc20ABI as []);
 
-        const totalSupply = await pairContract?.totalSupply();
-
-        console.log("The Total Supply is", totalSupply);
-
-        const amount0 = (reserves[0]! * userLPTokenBalance!) / totalSupply;
-        const amount1 = (reserves[1]! * userLPTokenBalance!) / totalSupply;
-
-        console.log("The Token1 Amount is", amount0);
-        console.log("The Token2 Amount is", amount1);
-
-    } catch (error) {
-
-        console.log(error);
+        // const factoryContract = await getContractInstance(FACTORY_CONTRACT, FactoryABI as []);
         
-    }
+        // const pairAddress = await factoryContract?.getPair(WJNFTC_CONTRACT, WFT_CONTRACT);
+        
+        // console.log("The Pair Address is", pairAddress);
 
-}
-
-export const getUserInvestments = async(userAddress: `0x${string}`): Promise<[bigint, bigint] | void> => {
-
-    try {
+        if(pairAddress.toString().startsWith("0x000")){
+            
+            errorMsg("Pair Doesnt Exist");
+            
+            return;
+            
+        }
 
         const dexContract = await getContractInstance(DEX_CONTRACT, DexABI as []);
-        const factoryContract = await getContractInstance(FACTORY_CONTRACT, FactoryABI as []);
-
-        const pairAddress = await factoryContract?.getPair(WJNFTC_CONTRACT, WFT_CONTRACT);
-
-        console.log("The Pair Address is", pairAddress);
 
         const userInvestment = await dexContract?.getUserPosition(userAddress, pairAddress);
 
@@ -454,6 +466,26 @@ export const getUserTokenBalance = async(userAddress: `0x${string}` , contractAd
         return userBalance;
 
 
+
+    } catch (error) {
+
+        console.log(error);
+        
+    }
+
+}
+
+export const getUserAllPairs = async(userAddress: `0x${string}`): Promise<string[] | void> => {
+
+    try {
+        
+        const dexContract = await getContractInstance(DEX_CONTRACT, DexABI as []);
+
+        const allPairs = await dexContract?.getAllUserPositions(userAddress);
+
+        console.log("The pairs we are getting are", allPairs);
+
+        return allPairs;
 
     } catch (error) {
 

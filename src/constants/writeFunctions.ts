@@ -569,7 +569,7 @@ export const removeLiquidityFromPair = async (tokenA: `0x${string}`, tokenB: `0x
 
         }
 
-        const userLPTokenBalance = await getUserLPTokens(to, tokenA, tokenB)!;
+        const userLPTokenBalance = await getUserLPTokens(to, pairAddress);
 
         console.log("The User LP Token Balance is", userLPTokenBalance);
 

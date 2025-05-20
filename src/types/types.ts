@@ -91,7 +91,7 @@ export interface GradientButtonProps {
 
 export interface ComboboxProps{
 
-    tokenData: SwapConfigProps[] | LiquidityConfigProps[];
+    tokenData: SwapConfigProps[] | LiquidityConfigProps[] | PairConfigProps[];
     selectedToken: {label: string, value: string} | null;
     setSelectedToken: React.Dispatch<React.SetStateAction<{label: string, value: string} | null>>;
 
@@ -113,5 +113,14 @@ export interface LiquidityConfigProps{
     value: string;
     chainId: number;
     isNative: boolean;
+
+}
+
+export interface PairConfigProps{
+
+    label: string;
+    value: string;
+    // tokenA: string;
+    // tokenB: string;
 
 }

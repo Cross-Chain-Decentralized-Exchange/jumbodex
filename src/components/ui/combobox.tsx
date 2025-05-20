@@ -37,7 +37,7 @@ const Combobox: React.FC<ComboboxProps> = ({tokenData, selectedToken, setSelecte
           className="w-[100px] justify-between bg-transparent text-white"
         >
           {selectedToken
-            ? tokenData.find((token) => token.value === selectedToken?.value)?.label
+            ? tokenData.find((token) => token?.value === selectedToken?.value)?.label
             : "Select Token"}
           <ChevronsUpDown className="opacity-50" />
         </Button>
@@ -48,18 +48,18 @@ const Combobox: React.FC<ComboboxProps> = ({tokenData, selectedToken, setSelecte
           <CommandList>
             <CommandEmpty>No Token found.</CommandEmpty>
             <CommandGroup>
-              {tokenData.map((token) => (
+              {tokenData?.map((token) => (
                 <CommandItem
-                    key={token.value}
+                    key={token?.value}
                     onSelect={(label) => {
-                    const selected = tokenData.find(t => t.label.toLowerCase() === label.toLowerCase())
+                    const selected = tokenData?.find(t => t?.label?.toLowerCase() === label.toLowerCase())
                     if (selected) {
                     setSelectedToken({label: token.label, value: selected.value})
                     }
                     setOpen(false)
                 }}
                 >
-                  {token.label}
+                  {token?.label}
                   <Check
                     className={cn(
                       "ml-auto",
