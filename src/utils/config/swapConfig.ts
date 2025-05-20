@@ -12,13 +12,13 @@ export const swapConfig: SwapConfigProps[] = [
     },
     {
         label: "USDT",
-        value: "0xAe170e9BACF2EA5ea70485E62e837E4F8Bb6A551",
+        value: "0x76bF37D00eA2792C6AD8C6354bAA08B7c2dF7186",
         isNative: false,
         chainId: 11155111
     },
     {
         label: "WFT",
-        value: "0xdDa60Ba27885EF6F4D56DBfccd3DB71C727Bf2f9",
+        value: "0x56F664a299Ec98c87A02426eD063A5dFCdBED44c",
         isNative: false,
         chainId: 545
 

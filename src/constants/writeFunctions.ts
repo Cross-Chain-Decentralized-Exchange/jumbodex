@@ -460,6 +460,12 @@ export const addLiquidityToPair = async (tokenA: `0x${string}`, tokenB: `0x${str
 
             }
 
+        }else{
+
+            const receiept = await _addLiquidityToPair(tokenA, tokenB, amountADesired, amountBDesired , amountAMin, amountBMin , factoryAddress, to, deadline , contractAddress , dexContract!, wjnftc!, usdt!, wft!);
+
+            return receiept;
+
         }
 
 

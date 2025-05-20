@@ -30,7 +30,8 @@ const ProtoJumbo: Chain = {
     decimals: 18,
   },
   rpcUrls: {
-    default: { http: ["https://inter-test.jumbochain.org"] },
+    // default: { http: ["https://inter-test.jumbochain.org"] },
+    default: { http: ["https://testnode.jumbochain.org"] },
   },
   blockExplorers: {
     default: { name: "protojumbo", url: "https://protojumbo.jumbochain.org/" },

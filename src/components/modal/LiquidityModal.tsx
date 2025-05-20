@@ -59,6 +59,9 @@ const LiquidityModal = (): React.JSX.Element => {
             // const amountADesired = ethers.parseUnits(wjnftcAmount!.toString(), 18);
             // const amountBDesired = ethers.parseUnits(wftAmount!.toString(), 18);
 
+            // console.log("The amountA destired is", amountADesired);
+            // console.log("The amountB destired is", amountBDesired);
+
             // const reciept = await addLiquidityToPair(WJNFTC_CONTRACT, USDT_CONTRACT, amountADesired, amountBDesired, BigInt(0), BigInt(0), FACTORY_CONTRACT, address!, Math.floor(Date.now() / 1000) + 1200, DEX_CONTRACT);
             // const reciept = await addLiquidityToPair(WJNFTC_CONTRACT, WFT_CONTRACT, amountADesired, amountBDesired, BigInt(0), BigInt(0), FACTORY_CONTRACT, address!, Math.floor(Date.now() / 1000) + 1200, DEX_CONTRACT);
             const reciept = await addLiquidityToPair(`0x${tokenA?.value.slice(2)}`, `0x${tokenB?.value?.slice(2)}`, amountADesired, amountBDesired, BigInt(0), BigInt(0), FACTORY_CONTRACT, address!, Math.floor(Date.now() / 1000) + 1200, DEX_CONTRACT);
