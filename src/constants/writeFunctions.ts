@@ -13,6 +13,7 @@ import { Erc20Abi } from "@/utils/config/ABIs/erc20.abi";
 import { swapConfig } from "@/utils/config/swapConfig";
 import { SwapConfigProps } from "@/types/types";
 
+
 const _addLiquidityToPair = async (tokenA: `0x${string}`, tokenB: `0x${string}`, amountADesired: bigint, amountBDesired: bigint, amountAMin: bigint, amountBMin: bigint, factoryAddress: `0x${string}`, to: `0x${string}`, deadline: number, contractAddress: `0x${string}`, dexContract: Contract, wjnftc: Contract, usdt: Contract, wft: Contract): Promise<void> => {
 
     try {
@@ -301,6 +302,8 @@ const _convertWjnftcAndSend = async (wjnftc: Contract, address: `0x${string}`): 
 
                     if (Number(userBalance) > 0) {
 
+                        console.log("The wjnftc contract instance is", wjnftc);
+
                         const reciept = await wjnftc!.withdraw(userBalance);
 
                         resolve(reciept);
@@ -431,14 +434,16 @@ export const addLiquidityToPair = async (tokenA: `0x${string}`, tokenB: `0x${str
         const wjnftc = await getContractInstance(WJNFTC_CONTRACT, WjnftcABI as []);
         const usdt = await getContractInstance(USDT_CONTRACT, UsdtABI as []);
         const wft = await getContractInstance(WFT_CONTRACT, WftAbi as []);
+        const customToken = await getContractInstance(tokenB, Erc20Abi as [])
 
 
         if (tokenA === WJNFTC_CONTRACT || tokenB === WJNFTC_CONTRACT) {
 
             const userWjnftcBalance = await wjnftc!.balanceOf(to);
-            const userWftBalance = await wft?.balanceOf(to);
+            // const userWftBalance = await wft?.balanceOf(to);
+            const customTokenBalance = await customToken?.balanceOf(to);
 
-            if (userWjnftcBalance >= amountADesired && userWftBalance >= amountBDesired) {
+            if (userWjnftcBalance >= amountADesired && customTokenBalance >= amountBDesired) {
 
                 const receipt = await _addLiquidityToPair(tokenA, tokenB, amountADesired, amountBDesired, amountAMin, amountBMin, factoryAddress, to, deadline, contractAddress, dexContract!, wjnftc!, usdt!, wft!);
 
@@ -447,6 +452,9 @@ export const addLiquidityToPair = async (tokenA: `0x${string}`, tokenB: `0x${str
             } else {
 
                 const wrappedAmountNeeded = amountADesired - userWjnftcBalance;
+
+                console.log("The wrapped amount we needed is", wrappedAmountNeeded);
+
 
                 const addWjnftcTokens = await wjnftc!.deposit({ value: wrappedAmountNeeded });
 
@@ -585,11 +593,34 @@ export const removeLiquidityFromPair = async (tokenA: `0x${string}`, tokenB: `0x
 
         await lpTokenApproval?.wait();
 
-        const receiept = await dexContract?.removeLiquidity(tokenA, tokenB, liquidity, amountAMin, amountBMin, to, deadline, factoryAddress);
+        const reciept = await dexContract?.removeLiquidity(tokenA, tokenB, liquidity, amountAMin, amountBMin, to, deadline, factoryAddress);
 
-        await receiept?.wait();
+        await reciept?.wait();
 
-        return receiept;
+        if(reciept){
+
+            const wjnftc: ethers.Contract = await getContractInstance(WJNFTC_CONTRACT, WjnftcABI as []) as ethers.Contract;
+
+            const userWjnftcBalance = await wjnftc!.balanceOf(to);
+
+            console.log("The user jnftc balance we are getting from line 598 is", userWjnftcBalance);
+
+            if(userWjnftcBalance > 0){
+
+                const reciept = await wjnftc!.withdraw(userWjnftcBalance);
+                
+                await reciept?.wait();
+
+                return reciept;
+
+            }else{
+
+                return reciept;
+
+            }
+
+        }
+
 
     } catch (error) {
 

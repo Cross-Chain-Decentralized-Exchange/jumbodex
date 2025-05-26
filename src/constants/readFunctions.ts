@@ -15,11 +15,11 @@ export const STAKING_CONTRACT_ADDRESS: `0x${string}` = "0xAA3D220f91750E39E6DbCC
 
 
 export const USDT_CONTRACT: `0x${string}` = "0x7169D38820dfd117C3FA1f22a697dBA58d90BA06";
-export const WUSDT_CONTRACT: `0x${string}` = "0xb8D00c0d97611EC3A7F55182616207028e7e9C5e";
-export const WJNFTC_CONTRACT: `0x${string}` = "0xD0cCdaa842474F63cb592b8C448B2eA939AaeBfa";
-export const FACTORY_CONTRACT: `0x${string}` = "0x15F0ec131039C8a8f812D9C030fDEeE780206428";
-export const DEX_CONTRACT: `0x${string}` = "0x7896A8B8464D56b44269363382b8F72DC9b14b03";
-export const WFT_CONTRACT: `0x${string}` = "0xEE87F17fCB231ca1DaA07d8855d831AB55D69EAc"
+export const WUSDT_CONTRACT: `0x${string}` = "0xF121f1eC2A12726FbF1b4f72aF398520d52Ab194";
+export const WJNFTC_CONTRACT: `0x${string}` = "0xFFC8a880430c7d91f0733eBE697D554d07795895";
+export const FACTORY_CONTRACT: `0x${string}` = "0x7cd322bE0a8abF8534d64d923bb3E660A087c30e";
+export const DEX_CONTRACT: `0x${string}` = "0xD19625600695bE335E598DB6eD82fC7A2677d804";
+export const WFT_CONTRACT: `0x${string}` = "0xf4a69c51fA4842D4A5B98C2dD505D8AF2BcdbB2A";
 
 export const base_url: string = process.env.NEXT_PUBLIC_BASE_URL ?? "";
 

@@ -6,26 +6,26 @@ export const swapConfig: SwapConfigProps[] = [
     {
         label: "JNFTC",
         // value: "0x0000000000000000000000000000000000000000"
-        value: "0xD0cCdaa842474F63cb592b8C448B2eA939AaeBfa",
+        value: "0xFFC8a880430c7d91f0733eBE697D554d07795895",
         isNative: true,
         chainId: 234
     },
     {
         label: "USDT",
-        value: "0x76bF37D00eA2792C6AD8C6354bAA08B7c2dF7186",
+        value: "0xF121f1eC2A12726FbF1b4f72aF398520d52Ab194",
         isNative: false,
         chainId: 11155111
     },
     {
         label: "WFT",
-        value: "0x56F664a299Ec98c87A02426eD063A5dFCdBED44c",
+        value: "0xf4a69c51fA4842D4A5B98C2dD505D8AF2BcdbB2A",
         isNative: false,
         chainId: 545
 
     },
     {
         label: "BTC",
-        value: "0xc2B5909F89943fcF44F07DA573ff7F32EAdB10C3",
+        value: "0x112fd42a7163d022D2a378a5947423ad076154D2",
         isNative: true,
         chainId: 234
 

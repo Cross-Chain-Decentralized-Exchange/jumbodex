@@ -159,7 +159,7 @@ const PositionModal = (): React.JSX.Element => {
 
       const filteredConfig = pairConfig?.filter((pair) => userAllPairs?.includes(pair?.value?.toLowerCase()));
 
-      console.log(filteredConfig);
+      // console.log(filteredConfig);
 
       setUserPairConfig(filteredConfig);
 
@@ -174,11 +174,16 @@ const PositionModal = (): React.JSX.Element => {
 
   useEffect(() => {
 
-    getUserLPTokenBalance();
-    getUserInvestmentInPool();
-    getTokenNamesAndAddresses(selectedPair?.label!);
-    getAllUserInvestedInPairs();
 
+    getAllUserInvestedInPairs();
+    
+    if(selectedPair){
+
+      getUserLPTokenBalance();
+      getUserInvestmentInPool();
+      getTokenNamesAndAddresses(selectedPair?.label!);
+      
+    }
   }, [reciept, address, selectedPair?.value])
 
 
@@ -221,7 +226,7 @@ const PositionModal = (): React.JSX.Element => {
 
       <div className='flex items-center justify-center mt-4'>
 
-        <CustomGradientButton name='Remove Liquidity' className='h-[3.5rem] w-[12rem] hover:bg-transparent content-font' onClick={() => setIsModalOpen(true)} />
+        <CustomGradientButton name='Remove Liquidity' disabled={!selectedPair} className='h-[3.5rem] w-[12rem] hover:bg-transparent content-font' onClick={() => setIsModalOpen(true)} />
 
       </div>
 
@@ -277,7 +282,7 @@ const PositionModal = (): React.JSX.Element => {
 
                 <div className='flex items-center justify-center mx-5'>
 
-                  <CustomGradientButton name='Remove Liquidity' size='lg' onClick={removeLiquidity}/>
+                  <CustomGradientButton  name='Remove Liquidity' size='lg' onClick={removeLiquidity}/>
 
                 </div>
 

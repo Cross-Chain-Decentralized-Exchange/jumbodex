@@ -155,7 +155,7 @@ const SubHeadingSection: React.FC<SubHeadingProps> = ({ totalStakedAmount, locke
 
                                         (<div className='text-center'>
 
-                                            <span className='text-xl text-black content-font'>Bhai Phle Stake To Karle <br /><Link className='underline text-blue-600' href={"/trade"}>Ye Le Link</Link></span>
+                                            <span className='text-xl text-black content-font'>Bhai Phle Stake To Karle <br /><Link className='underline text-blue-600' href={"/stake"}>Ye Le Link</Link></span>
 
                                         </div>)
 
