@@ -62,7 +62,7 @@ const _addLiquidityToPair = async (tokenA: `0x${string}`, tokenB: `0x${string}`,
 
 }
 
-const _swap = async (address: `0x${string}`, amountIn: bigint, path: string[], dexContract: Contract, wjnftcOrUsdt: Contract): Promise<void> => {
+const _swap = async (address: `0x${string}`, amountIn: bigint, slippage: string,  path: string[], dexContract: Contract, wjnftcOrUsdt: Contract): Promise<void> => {
 
     try {
 
@@ -77,7 +77,16 @@ const _swap = async (address: `0x${string}`, amountIn: bigint, path: string[], d
 
         console.log(reserves)
 
-        const amountOut: bigint = await dexContract?.getAmountOut(amountIn, reserves[0], reserves[1]);
+        const amountOutMin: bigint = await dexContract?.getAmountOut(amountIn, reserves[0], reserves[1]);
+
+        const amountOut: bigint = BigInt((Number(amountOutMin) - (Number(amountOutMin) * Number(slippage?.replace("%",""))/100)));
+
+        console.log("The amountOut in number is", Number(amountOutMin));
+        console.log("The Normal Slippage we are getting is", slippage)
+        console.log("The slippage in number is", Number(slippage?.replace("%","")));
+
+
+        console.log("The amount we are getting with slippage is", amountOut);
 
         const tokenApproval = await customErc20?.approve(DEX_CONTRACT, amountIn);
 
@@ -486,7 +495,7 @@ export const addLiquidityToPair = async (tokenA: `0x${string}`, tokenB: `0x${str
 
 }
 
-export const swap = async (address: `0x${string}`, amountIn: bigint, path: string[]): Promise<void> => {
+export const swap = async (address: `0x${string}`, amountIn: bigint, slippage: string, path: string[]): Promise<void> => {
 
     try {
 
@@ -507,7 +516,7 @@ export const swap = async (address: `0x${string}`, amountIn: bigint, path: strin
 
             if (userBalance >= amountIn) {
 
-                const reciept = await _swap(address, amountIn, path, dexContract!, wjnftc!);
+                const reciept = await _swap(address, amountIn, slippage, path, dexContract!, wjnftc!);
 
                 return reciept
 
@@ -521,7 +530,7 @@ export const swap = async (address: `0x${string}`, amountIn: bigint, path: strin
 
                 const amountToAdd = wrappedAmountNeeded + userBalance;
 
-                const reciept = await _swap(address, amountToAdd, path, dexContract!, wjnftc!);
+                const reciept = await _swap(address, amountToAdd, slippage, path, dexContract!, wjnftc!);
 
                 return reciept;
 
@@ -541,7 +550,7 @@ export const swap = async (address: `0x${string}`, amountIn: bigint, path: strin
 
             } else {
 
-                const receiept = await _swap(address!, amountIn, path, dexContract!, usdt!);
+                const receiept = await _swap(address!, amountIn, slippage, path, dexContract!, usdt!);
 
                 console.log(receiept);
 
