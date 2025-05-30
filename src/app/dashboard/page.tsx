@@ -6,13 +6,15 @@ import TilesSection from '@/components/section/TilesSection'
 import RulesLayout from '@/components/layout/RulesLayout'
 import TransactionsModal from '@/components/modal/TransactionModal'
 import { EventLog, Log } from 'ethers'
+import { NotificationsProps } from '@/types/types'
 
 
 const Page = (): React.JSX.Element => {
 
     const [totalStakedAmount , setTotalStakedAmount] = useState<number>(0);
     const [lockedAmount, setLockedAmount] = useState<number>(0);
-    const [stakedNotifications, setStakedNotifications] = useState<(Log | EventLog)[]>([]);
+    // const [stakedNotifications, setStakedNotifications] = useState<(Log | EventLog)[]>([]);
+    const [stakedNotifications, setStakedNotifications] = useState<NotificationsProps[]>([]);
     
 
     return (

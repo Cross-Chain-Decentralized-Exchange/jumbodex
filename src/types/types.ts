@@ -56,8 +56,9 @@ export interface TransactionDetailsProps {
 export interface TransactionModalProps {
 
     // stakedNotifications: (Log | EventLog | NotificationsProps)[];
+    // setStakedNotifications: React.Dispatch<React.SetStateAction<(Log | EventLog)[]>>;
     stakedNotifications: (NotificationsProps)[];
-    setStakedNotifications: React.Dispatch<React.SetStateAction<(Log | EventLog)[]>>;
+    setStakedNotifications: React.Dispatch<React.SetStateAction<(NotificationsProps)[]>>;
 
 }
 
