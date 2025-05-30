@@ -8,7 +8,7 @@ import { ethers, type EventLog, type Log } from 'ethers'
 
 import { StakeABI } from '@/utils/config/ABIs/stake.abi';
 
-import { TransactionDetailsProps, TransactionModalProps } from '@/types/types'
+import { NotificationsProps, TransactionDetailsProps, TransactionModalProps } from '@/types/types'
 
 
 const TransactionDetails: React.FC<TransactionDetailsProps> = ({ amount, time }): React.JSX.Element => (
@@ -24,26 +24,35 @@ const TransactionDetails: React.FC<TransactionDetailsProps> = ({ amount, time })
 
 )
 
-const TransactionsModal: React.FC<TransactionModalProps> = ({stakedNotifications, setStakedNotifications}): React.JSX.Element => {
+const TransactionsModal: React.FC<TransactionModalProps> = ({ stakedNotifications, setStakedNotifications }): React.JSX.Element => {
 
   const { address } = useAccount();
 
   const [tab, setTab] = useState<number>(0);
 
+  // const [unstakedNotifications, setUnstakedNotifications] = useState<(Log | EventLog)[]>([]);
   // const [stakedNotifications, setStakedNotifications] = useState<(Log | EventLog)[]>([]);
-  const [unstakedNotifications, setUnstakedNotifications] = useState<(Log | EventLog)[]>([]);
-  const [claimRewardsNotifications, setClaimRewardsNotifications] = useState<(Log | EventLog)[]>([]);
-  const [allNotifications, setAllNotifications] = useState<(Log | EventLog | undefined)[]>([]);
-
+  // const [claimRewardsNotifications, setClaimRewardsNotifications] = useState<(Log | EventLog)[]>([]);
+  // const [allNotifications, setAllNotifications] = useState<(Log | EventLog | undefined | string)[]>([]);
+  const [allNotifications, setAllNotifications] = useState<NotificationsProps[]>([]);
+  const [claimRewardsNotifications, setClaimRewardsNotifications] = useState<NotificationsProps[]>([]);
+  const [unstakedNotifications, setUnstakedNotifications] = useState<NotificationsProps[]>([]);
+  
   const getStakeNotifications = async () => {
 
     try {
 
-      const stakedNotifications = await getStakedNotifications(address!, STAKING_CONTRACT_ADDRESS, StakeABI as []);
+      // const stakedNotifications = await getStakedNotifications(address!, STAKING_CONTRACT_ADDRESS, StakeABI as []);
 
       // console.log(stakedNotifications![0].args);
 
-      setStakedNotifications(stakedNotifications?.reverse() ?? []);
+      const allNotifications = await getAllNotification();
+
+      const stakedNotifications = (allNotifications as [])?.filter((item: NotificationsProps) => item?.notification_type === "staked");
+
+
+
+      setStakedNotifications(stakedNotifications ?? []);
 
     } catch (error) {
 
@@ -57,11 +66,21 @@ const TransactionsModal: React.FC<TransactionModalProps> = ({stakedNotifications
 
     try {
 
-      const unstakedNotifications = await getUnstakedNotifications(address!, STAKING_CONTRACT_ADDRESS , StakeABI as []);
+      // const unstakedNotifications = await getUnstakedNotifications(address!, STAKING_CONTRACT_ADDRESS, StakeABI as []);
+
+      const allNotifications = await getAllNotification();
+
+
+      console.log("The unstaked allNotifications are from line 68 are", allNotifications);
+
+      const unstakedNotifications = (allNotifications! as [])?.filter((item: NotificationsProps) => item?.notification_type === "Unstaked");
+
+      console.log("The unstaked Notifications are ", unstakedNotifications);
 
       // console.log(unstakedNotifications![0].args);
 
-      setUnstakedNotifications(unstakedNotifications?.reverse() ?? []);
+      // setUnstakedNotifications(unstakedNotifications?.reverse() ?? []);
+      setUnstakedNotifications(unstakedNotifications ?? []);
 
     } catch (error) {
 
@@ -75,11 +94,17 @@ const TransactionsModal: React.FC<TransactionModalProps> = ({stakedNotifications
 
     try {
 
-      const claimRewardsNotifications = await getRewardsClaimedNotifications(address!, STAKING_CONTRACT_ADDRESS , StakeABI as []);
+      // const claimRewardsNotifications = await getRewardsClaimedNotifications(address!, STAKING_CONTRACT_ADDRESS, StakeABI as []);
+
+      const allNotifications  = await getAllNotifications(address!, STAKING_CONTRACT_ADDRESS, StakeABI as []);
+
+      const claimRewardNotifications = (allNotifications! as [])?.filter((item: NotificationsProps) => item?.notification_type === "ClaimedRewards");
+
 
       // console.log(claimRewardsNotifications![0].args);
 
-      setClaimRewardsNotifications(claimRewardsNotifications?.reverse() ?? []);
+      // setClaimRewardsNotifications(claimRewardsNotifications.reverse() ?? []);
+      setClaimRewardsNotifications(claimRewardNotifications.reverse() ?? []);
 
     } catch (error) {
 
@@ -93,13 +118,33 @@ const TransactionsModal: React.FC<TransactionModalProps> = ({stakedNotifications
 
     try {
 
-      const allNotifications = await getAllNotifications(address! , STAKING_CONTRACT_ADDRESS , StakeABI as []);
+      // const allNotifications = await getAllNotifications(address! , STAKING_CONTRACT_ADDRESS , StakeABI as []);
 
       // console.log(allNotifications!.map((item: []) => console.log(item.map((item) => item.timestamp))));
 
-      const notifications = [...allNotifications].reverse();
+      // console.log([...allNotifications!]?.reverse(), "All Notifications")
 
-      setAllNotifications(notifications!);
+      // const notifications = [...allNotifications!]?.reverse()
+
+      // setAllNotifications(notifications!);
+
+      const allNotifications = await getAllNotifications(address!, STAKING_CONTRACT_ADDRESS, StakeABI as []);
+
+      // const formatted:  = (allNotifications! as [])?.map((item: {notification_type: string, amount: string, timestamp: string}) => {
+      //   return [item.notification_type, item.amount, item.timestamp] as string[];
+      // });
+
+      // setAllNotifications((formatted).reverse());
+
+      const formatted: NotificationsProps[] = (allNotifications! as []).map((item: NotificationsProps) => ({
+        notification_type: item.notification_type,
+        amount: item.amount,
+        timestamp: item.timestamp,
+      }));
+
+      setAllNotifications(formatted.reverse());
+
+      return formatted;
 
     } catch (error) {
 
@@ -125,39 +170,39 @@ const TransactionsModal: React.FC<TransactionModalProps> = ({stakedNotifications
 
   // }
 
-  const fetchData = async() => {
+  const fetchData = async () => {
 
     try {
 
-        getStakeNotifications();
-        getUnstakeNotifications();
-        getClaimRewardsNotifications();
-        getAllNotification();
-      
+      getStakeNotifications();
+      getUnstakeNotifications();
+      getClaimRewardsNotifications();
+      getAllNotification();
+
     } catch (error) {
 
       console.log(error);
-      
+
     }
 
   }
 
   useEffect(() => {
 
-      const intervalId = setInterval(() => {
+    const intervalId = setInterval(() => {
 
-        if(address){
+      if (address) {
 
-          fetchData();
+        fetchData();
 
-        }
+      }
 
 
-      }, 5000);
+    }, 5000);
 
-      fetchData();
+    fetchData();
 
-    return() => {
+    return () => {
 
       clearInterval(intervalId);
 
@@ -194,14 +239,14 @@ const TransactionsModal: React.FC<TransactionModalProps> = ({stakedNotifications
 
             stakedNotifications?.slice(0, 4).map((item, index) => {
 
-              const event = item as ethers.EventLog;
+              // const event = item as ethers.EventLog;
 
-              const [address, amount, timestamp] = event.args;
-              console.log(address)
+              // const [address, amount, timestamp] = event.args;
+              // console.log(address)
 
-              const formattedAmount = ethers.formatEther(amount.toString());
+              const formattedAmount = ethers.formatEther(item?.amount.toString());
 
-              const formattedTime = new Date(Number(timestamp) * 1000).toLocaleDateString("en-GB");
+              const formattedTime = new Date(Number(item?.timestamp) * 1000).toLocaleDateString("en-GB");
 
               return (
 
@@ -225,15 +270,15 @@ const TransactionsModal: React.FC<TransactionModalProps> = ({stakedNotifications
 
             unstakedNotifications?.slice(0, 4).map((item, index) => {
 
-              const event = item as ethers.EventLog;
+              // const event = item as ethers.EventLog;
 
-              const [address, amount, timestamp] = event.args;
-              console.log(address)
+              // const [address, amount, timestamp] = event.args;
+              // console.log(address)
 
 
-              const formattedAmount = ethers.formatEther(amount.toString());
+              const formattedAmount = ethers.formatEther(item?.amount.toString());
 
-              const formattedTime = new Date(Number(timestamp) * 1000).toLocaleDateString("en-GB");
+              const formattedTime = new Date(Number(item?.timestamp) * 1000).toLocaleDateString("en-GB");
 
 
 
@@ -262,15 +307,15 @@ const TransactionsModal: React.FC<TransactionModalProps> = ({stakedNotifications
 
             claimRewardsNotifications?.slice(0, 4).map((item, index) => {
 
-              const event = item as ethers.EventLog;
+              // const event = item as ethers.EventLog;
 
-              const [address, amount, timestamp] = event.args;
-              console.log(address)
+              // const [address, amount, timestamp] = event.args;
+              // console.log(address)
 
 
-              const formattedAmount = ethers.formatEther(amount.toString());
+              const formattedAmount = ethers.formatEther(item?.amount.toString());
 
-              const formattedTime = new Date(Number(timestamp) * 1000).toLocaleDateString("en-GB");
+              const formattedTime = new Date(Number(item?.timestamp) * 1000).toLocaleDateString("en-GB");
 
 
               return (
@@ -294,23 +339,39 @@ const TransactionsModal: React.FC<TransactionModalProps> = ({stakedNotifications
 
           {
 
-            allNotifications.map((item, index) => {
+            allNotifications?.map((item, index) => {
 
-              if (Array.isArray(item) && item.length === 3) {
-                const [actionType, amount, timestamp] = item;
-              console.log(actionType)
+              // if (Array.isArray(item) && item.length === 3) {
+                // const [actionType, amount, timestamp] = item;
+              // console.log(actionType)
                 
             
-                const formattedAmount = ethers.formatEther(amount.toString());
-                const formattedTimestamp = new Date(Number(timestamp.toString()) * 1000).toLocaleDateString("en-GB");
+                const formattedAmount = ethers.formatEther(item?.amount.toString());
+                const formattedTimestamp = new Date(Number(item?.timestamp.toString()) * 1000).toLocaleDateString("en-GB");
             
                 return (
                   <TransactionDetails key={index} amount={formattedAmount} time={formattedTimestamp} />
                 );
-              }
-            })
+              // }
+            }
+          )
 
         }
+
+          {
+            allNotifications?.map((item, index) => {
+              const formattedAmount = ethers.formatEther(item.amount.toString());
+              const formattedTimestamp = new Date(Number(item.timestamp.toString()) * 1000).toLocaleDateString("en-GB");
+
+              return (
+                <TransactionDetails
+                  key={index}
+                  amount={formattedAmount}
+                  time={formattedTimestamp}
+                />
+              );
+            })
+          }
 
         </div>)
 

@@ -64,12 +64,13 @@ const Header = (): React.JSX.Element => {
                 {
 
                     address &&
-                    (<div className='max-w-[47rem] w-full h-[5rem] bg-gradient-to-r from-[#7C35C5] to-[#00FEBDB2] bg-opacity-70 rounded-lg hidden md:flex items-center justify-center'>
+                    (<div className='max-w-[52rem] w-full h-[4.5rem] bg-gradient-to-r from-[#7C35C5] to-[#00FEBDB2] bg-opacity-70 rounded-lg hidden lg:flex items-center justify-center'>
 
                         <ul className='flex items-center justify-center flex-row gap-[68px]'>
 
                             <Link href={"/swap"}><li className={`${pathName === "/swap" ? "font-bold underline underline-offset-8" : "font-semibold no-underline"} text-xl text-[#e7e1e1] cursor-pointer content-font`}>Swap</li></Link>
                             <Link href={"/liquidity"}><li className={`${pathName === "/liquidity" ? "font-bold underline underline-offset-8" : "font-semibold no-underline"} text-xl text-[#e7e1e1] cursor-pointer content-font`}>Liquidity</li></Link>
+                            <Link href={"/locktokens"}><li className={`${pathName === "/locktokens" ? "font-bold underline underline-offset-8" : "font-semibold no-underline"} text-xl text-[#e7e1e1]  cursor-pointer content-font`}>Lock</li></Link>
                             <Link href={"/stake"}><li className={`${pathName === "/stake" ? "font-bold underline underline-offset-8" : "font-semibold no-underline"} text-xl text-[#e7e1e1] cursor-pointer content-font`}>Stake</li></Link>
                             <Link href={"/dashboard"}><li className={`${pathName === "/dashboard" ? "font-bold underline underline-offset-8" : "font-semibold no-underline"} text-xl text-[#e7e1e1]  cursor-pointer content-font`}>Dashboard</li></Link>
 
@@ -101,7 +102,7 @@ const Header = (): React.JSX.Element => {
 
                         address &&
 
-                        <div className='flex items-center justify-center md:hidden'>
+                        <div className='flex items-center justify-center lg:hidden'>
 
                             <span className='text-[#e7e1e1] text-6xl mb-3 ml-2' onClick={() => setIsOpen(!isOpen)}>&#9776;</span>
 

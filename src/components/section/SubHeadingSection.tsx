@@ -36,11 +36,18 @@ const SubHeadingSection: React.FC<SubHeadingProps> = ({ totalStakedAmount, locke
 
             if (!tokenAmount || tokenAmount! <= 0 || tokenAmount! > availableTokenAmount!) return errorMsg("Please Enter A Valid Amount");
 
-            const reciept = await unStake(ethers.parseUnits(tokenAmount!.toString()), address!, STAKING_CONTRACT_ADDRESS, StakeABI);
+            const reciept = await unStake(ethers.parseUnits(tokenAmount!.toString()), address!, STAKING_CONTRACT_ADDRESS, StakeABI as []);
 
-            if (reciept!) return errorMsg("Failed to unstake the tokens");
+            if(reciept){
 
-            successMsg(`${tokenAmount} JNFTC Unstaked Successfully`);
+                successMsg(`${tokenAmount} JNFTC Unstaked Successfully`);
+
+
+            }else{
+
+                errorMsg("Failed to unstake the tokens");
+
+            }
 
             console.log(reciept);
 

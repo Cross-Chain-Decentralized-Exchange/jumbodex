@@ -5,9 +5,15 @@ import {StakeABI} from "@/utils/config/ABIs/stake.abi";
 import { UniswapErc20ABI } from "@/utils/config/ABIs/uniswaperc20.abi";
 import { UsdtABI } from "@/utils/config/ABIs/usdt.abi";
 import { WftAbi } from "@/utils/config/ABIs/wft.abi";
+import wagmiConfig from "@/utils/config/wagmiConfig";
+import { getReadContractInstance } from "@/utils/utilities/getReadContractInstance";
 import { errorMsg } from "@/utils/utilities/utilities";
 
 import {ethers} from "ethers";
+
+import {watchContractEvent} from "wagmi/actions";
+
+import { getPublicClient } from "wagmi/actions";
 
 
 export const STAKING_CONTRACT_ADDRESS: `0x${string}` = "0xAA3D220f91750E39E6DbCCCd0DD48c4d1d31ed7a"; 
@@ -21,6 +27,8 @@ export const FACTORY_CONTRACT: `0x${string}` = "0x7cd322bE0a8abF8534d64d923bb3E6
 export const DEX_CONTRACT: `0x${string}` = "0xD19625600695bE335E598DB6eD82fC7A2677d804";
 export const WFT_CONTRACT: `0x${string}` = "0xf4a69c51fA4842D4A5B98C2dD505D8AF2BcdbB2A";
 
+export const OWNER_ADDRESS: `0x${string}`= "0xF95dBc34324327F189Bfb567d6FC7aC923bCeaf8";
+
 export const base_url: string = process.env.NEXT_PUBLIC_BASE_URL ?? "";
 
 
@@ -32,6 +40,8 @@ export const getContractInstance = async(contractAddress: `0x${string}`, abi:[])
         // const provider = new ethers.JsonRpcProvider("https://testnode.jumbochain.org");
          
         const signer = await provider.getSigner();
+
+        // console.log("The sigtenr is ", signer);
 
 
         return new ethers.Contract(contractAddress , abi , signer);
@@ -48,13 +58,14 @@ export const getTotalStakedAmount = async(userAddress: `0x${string}`, contractAd
 
     try {
         
-        const contract = await getContractInstance(contractAddress , abi);
+        // const contract = await getContractInstance(contractAddress , abi);
 
         // console.log(contract)
 
-        const userTotalStakedAmount = await contract!.gettotaluserstake(userAddress);
+        // const userTotalStakedAmount = await contract!.gettotaluserstake(userAddress);
+        const userTotalStakedAmount = await getReadContractInstance(contractAddress, "gettotaluserstake", abi, [userAddress]);
 
-        console.log("Total Staked Amount By the User is" , userTotalStakedAmount);
+        // console.log("Total Staked Amount By the User is" , userTotalStakedAmount);
 
         return userTotalStakedAmount;
 
@@ -72,9 +83,11 @@ export const getTotalLockedAmount = async(userAddress: `0x${string}`, contractAd
 
     try {
         
-        const contract  = await getContractInstance(contractAddress , abi);
+        // const contract  = await getContractInstance(contractAddress , abi);
 
-        const userTotalLockedAmount = await contract!.totalLockedamount(userAddress);
+        // const userTotalLockedAmount = await contract!.totalLockedamount(userAddress);
+
+        const userTotalLockedAmount = await getReadContractInstance(contractAddress, "totalLockedamount", abi, [userAddress]);
 
         console.log("Total Locked Amount Of The User is" , userTotalLockedAmount);
 
@@ -92,11 +105,13 @@ export const getLastClaimedAt = async(userAddress: `0x${string}` , contractAddre
 
     try {
         
-        const contract = await getContractInstance(contractAddress , abi);
+        // const contract = await getContractInstance(contractAddress , abi);
 
-        const userLastClaimDate = await contract!.getLastClaimDate(userAddress);
+        // const userLastClaimDate = await contract!.getLastClaimDate(userAddress);
 
-        console.log(userLastClaimDate);
+        const userLastClaimDate = await getReadContractInstance(contractAddress, "getLastClaimDate", abi, [userAddress]);
+
+        // console.log(userLastClaimDate);
 
         return userLastClaimDate;
 
@@ -113,11 +128,13 @@ export const getNextRewardAt = async(userAddress: `0x${string}`, contractAddress
 
     try {
         
-        const contract = await getContractInstance(contractAddress , abi);
+        // const contract = await getContractInstance(contractAddress , abi);
 
-        const userNextRewardDate = await contract!.getNextRewardDate(userAddress);
+        // const userNextRewardDate = await contract!.getNextRewardDate(userAddress);
 
-        console.log(userNextRewardDate);
+        const userNextRewardDate = await getReadContractInstance(contractAddress, "getNextRewardDate", abi, [userAddress]);
+
+        // console.log(userNextRewardDate);
 
         return userNextRewardDate;
 
@@ -134,11 +151,13 @@ export const getTotalRewards = async(userAddress: `0x${string}`, contractAddress
 
     try {
 
-        const contract = await getContractInstance(contractAddress , abi);
+        // const contract = await getContractInstance(contractAddress , abi);
 
-        const userTotalRewards = await contract!.getTotaluserReward(userAddress);
+        // const userTotalRewards = await contract!.getTotaluserReward(userAddress);
 
-        console.log("Total Rewards Of The User Are" , userTotalRewards);
+        const userTotalRewards = await getReadContractInstance(contractAddress, "getTotaluserReward", abi, [userAddress]);
+
+        // console.log("Total Rewards Of The User Are" , userTotalRewards);
 
         return userTotalRewards;
         
@@ -149,6 +168,8 @@ export const getTotalRewards = async(userAddress: `0x${string}`, contractAddress
     }
 
 }
+
+
 
 export const getStakedNotifications = async(userAddress: `0x${string}`, contractAddress: `0x${string}`, abi:[]) => {
 
@@ -200,15 +221,49 @@ export const getRewardsClaimedNotifications = async(useraddress: `0x${string}`, 
 
     try {
         
-        const contract = await getContractInstance(contractAddress , abi);
+        // const contract = await getContractInstance(contractAddress , abi);
 
-        const rewardsClaimed = contract?.filters.RewardsClaimed(`${useraddress}`);
+        // const rewardsClaimed = contract?.filters.RewardsClaimed(`${useraddress}`);
 
-        const notifications = await contract?.queryFilter(rewardsClaimed!);
+        // // console.log("The rewards claimed are", rewardsClaimed);
 
-        // console.log(`Rewards Claimed For ${useraddress} are ${notifications}`);
+        // const notifications = await contract?.queryFilter(rewardsClaimed!);
 
-        return notifications;
+        // // console.log(`Rewards Claimed For ${useraddress} are ${notifications}`);
+
+        // return notifications;
+
+        const notifications = watchContractEvent(wagmiConfig, {
+
+            address: contractAddress,
+            abi: abi,
+            eventName: "RewardsClaimed",
+            fromBlock: BigInt(0),
+            onLogs: (logs) => {
+
+                console.log("The logs are", logs);
+
+            }
+
+
+        })
+
+        const publicClient = getPublicClient(wagmiConfig);
+
+        const eventAbi = abi.find((item: {type: string, name: string}) => item.type === 'event' && item.name === 'RewardsClaimed');
+
+        const claimNotifications = await publicClient?.getLogs({
+
+            address: useraddress,
+            event: eventAbi,
+            fromBlock: "earliest",
+            toBlock: "latest",
+
+
+        })
+
+        console.log("The notifications are", claimNotifications);
+
 
     } catch (error) {
 
@@ -222,9 +277,11 @@ export const getAllNotifications = async(userAddress: `0x${string}`, contractAdd
 
     try {
 
-        const contract = await getContractInstance(contractAddress , abi);
+        // const contract = await getContractInstance(contractAddress , abi);
 
-        const allNotifications = await contract!.getAllNotifications(userAddress);
+        // const allNotifications = await contract!.getAllNotifications(userAddress);
+
+        const allNotifications = await getReadContractInstance(contractAddress, "getAllNotifications", abi , [userAddress]);
 
         // console.log(allNotifications);
 
@@ -238,13 +295,17 @@ export const getAllNotifications = async(userAddress: `0x${string}`, contractAdd
 
 }
 
+
+
+
 export const getRewardRatePerYear = async() => {
 
     try {
         
-        const contract = await getContractInstance(STAKING_CONTRACT_ADDRESS, StakeABI as []);
+        // const contract = await getContractInstance(STAKING_CONTRACT_ADDRESS, StakeABI as []);
 
-        const rewardRate = await contract?.rewardRatePerYear();
+        // const rewardRate = await contract?.rewardRatePerYear();
+        const rewardRate = await getReadContractInstance(STAKING_CONTRACT_ADDRESS, "rewardRatePerYear", StakeABI as []);
 
         return rewardRate;
 
@@ -297,9 +358,10 @@ export const getTokenAmountOut = async(amountIn: bigint, reserveIn: bigint, rese
 
     try {
 
-        const contract = await getContractInstance(DEX_CONTRACT, DexABI as []);
+        // const contract = await getContractInstance(DEX_CONTRACT, DexABI as []);
 
-        const amounOut = await contract!.getAmountOut(amountIn, reserveIn, reserveOut);
+        // const amounOut = await contract!.getAmountOut(amountIn, reserveIn, reserveOut);
+        const amounOut = await getReadContractInstance(DEX_CONTRACT, "getAmountOut", DexABI as [], [amountIn, reserveIn, reserveOut]);
 
         return amounOut;
 
@@ -315,11 +377,12 @@ export const getTokenReserves = async(tokenAddress1: `0x${string}`, tokenAddress
 
     try {
 
-        const contract = await getContractInstance(DEX_CONTRACT, DexABI as []);
+        // const contract = await getContractInstance(DEX_CONTRACT, DexABI as []);
         
-        const reserves = await contract!.getMyReserve(FACTORY_CONTRACT, tokenAddress1, tokenAddress2);
+        // const reserves = await contract!.getMyReserve(FACTORY_CONTRACT, tokenAddress1, tokenAddress2);
+        const reserves = await getReadContractInstance(DEX_CONTRACT, "getMyReserve", DexABI as [], [FACTORY_CONTRACT, tokenAddress1, tokenAddress2]);
 
-        return reserves;
+        return reserves!;
 
     } catch (error) {
 
@@ -343,7 +406,7 @@ export const getUserLPTokens = async(userAddress: `0x${string}`, pairAddress: st
         // console.log("The Pair Address is", pairAddress);
 
         
-        if(pairAddress.toString().startsWith("0x000")){
+        if(pairAddress.toString().startsWith("0x000") || pairAddress === undefined){
             
             errorMsg("Pair Doesnt Exist");
             
@@ -351,9 +414,10 @@ export const getUserLPTokens = async(userAddress: `0x${string}`, pairAddress: st
             
         }
         
-        const dexContract = await getContractInstance(DEX_CONTRACT, DexABI as []);
+        // const dexContract = await getContractInstance(DEX_CONTRACT, DexABI as []);
 
-        const userLPTokenBalance = await dexContract?.getLPTokens(userAddress, pairAddress);
+        // const userLPTokenBalance = await dexContract?.getLPTokens(userAddress, pairAddress);
+        const userLPTokenBalance = await getReadContractInstance(DEX_CONTRACT, "getLPTokens", DexABI as [], [userAddress, pairAddress])
 
         return userLPTokenBalance;
 
@@ -422,9 +486,11 @@ export const getUserInvestments = async(userAddress: `0x${string}`, pairAddress:
             
         }
 
-        const dexContract = await getContractInstance(DEX_CONTRACT, DexABI as []);
+        // const dexContract = await getContractInstance(DEX_CONTRACT, DexABI as []);
 
-        const userInvestment = await dexContract?.getUserPosition(userAddress, pairAddress);
+        // const userInvestment = await dexContract?.getUserPosition(userAddress, pairAddress);
+
+        const userInvestment = await getReadContractInstance(DEX_CONTRACT, "getUserPosition", DexABI as [], [userAddress, pairAddress])
 
         console.log("The user investments are", userInvestment);
 
@@ -439,7 +505,7 @@ export const getUserInvestments = async(userAddress: `0x${string}`, pairAddress:
 
 }
 
-export const getUserTokenBalance = async(userAddress: `0x${string}` , contractAddress: string): Promise<bigint | void> => {
+export const getUserTokenBalance = async(userAddress: string , contractAddress: string): Promise<bigint | void> => {
 
     try {
         
@@ -451,15 +517,16 @@ export const getUserTokenBalance = async(userAddress: `0x${string}` , contractAd
 
         }
 
-        console.log(userAddress, contractAddress);
+        // console.log(userAddress, contractAddress);
 
-        console.log(`0x${contractAddress?.slice(2)}`);
+        // console.log(`0x${contractAddress?.slice(2)}`);
 
-        const erc20Contract = await getContractInstance(`0x${contractAddress.slice(2)}`, Erc20Abi as []);
+        // const erc20Contract = await getContractInstance(`0x${contractAddress.slice(2)}`, Erc20Abi as []);
 
-        console.log(erc20Contract);
+        // // console.log(erc20Contract);
 
-        const userBalance = await erc20Contract!.balanceOf(userAddress);
+        // const userBalance = await erc20Contract!.balanceOf(userAddress);
+        const userBalance = await getReadContractInstance(`0x${contractAddress?.slice(2)}`, "balanceOf", Erc20Abi as [], [userAddress])
 
         console.log("The user balance is", userBalance);
 
@@ -479,9 +546,11 @@ export const getUserAllPairs = async(userAddress: `0x${string}`): Promise<string
 
     try {
         
-        const dexContract = await getContractInstance(DEX_CONTRACT, DexABI as []);
+        // const dexContract = await getContractInstance(DEX_CONTRACT, DexABI as []);
 
-        const allPairs = await dexContract?.getAllUserPositions(userAddress);
+        // const allPairs = await dexContract?.getAllUserPositions(userAddress);
+
+        const allPairs = await getReadContractInstance(DEX_CONTRACT, "getAllUserPositions", DexABI as [], [userAddress]);
 
         console.log("The pairs we are getting are", allPairs);
 

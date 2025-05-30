@@ -49,7 +49,7 @@ const TilesSection: React.FC<TilesSectionProps> = ({ lockedAmount, setLockedAmou
         try {
             
             const stakedAmount = await getTotalStakedAmount(address!, STAKING_CONTRACT_ADDRESS, StakeABI as []);
-            setTotalStakedAmount(Number(ethers.formatEther(stakedAmount)));
+            setTotalStakedAmount(Number(ethers.formatEther(stakedAmount!)));
 
         } catch (error) {
             console.log("Error fetching staked amount:", error);
@@ -61,7 +61,7 @@ const TilesSection: React.FC<TilesSectionProps> = ({ lockedAmount, setLockedAmou
             
             const lockedAmount = await getTotalLockedAmount(address!, STAKING_CONTRACT_ADDRESS, StakeABI as []);
 
-            setLockedAmount(Number(ethers.formatEther(lockedAmount)));
+            setLockedAmount(Number(ethers.formatEther(lockedAmount!)));
 
         } catch (error) {
             console.log("Error fetching locked amount:", error);
@@ -93,7 +93,7 @@ const TilesSection: React.FC<TilesSectionProps> = ({ lockedAmount, setLockedAmou
         try {
             
             const amount = await getTotalRewards(address!, STAKING_CONTRACT_ADDRESS , StakeABI as []);
-            const totalAmount = Number(ethers.formatEther(amount));
+            const totalAmount = Number(ethers.formatEther(amount!));
 
             setRewardAmount(Number(totalAmount.toString().slice(0,6)));
 
@@ -104,11 +104,11 @@ const TilesSection: React.FC<TilesSectionProps> = ({ lockedAmount, setLockedAmou
 
     const claimUserRewards = async () => {
         try {
-            const receipt1 = await claimRewards(address!, STAKING_CONTRACT_ADDRESS, StakeABI as []);
+            const receipt = await claimRewards(address!, STAKING_CONTRACT_ADDRESS, StakeABI as []);
 
-            if (receipt1!) {
+            if (receipt!) {
                 successMsg("Rewards has been claimed successfully");
-                console.log(receipt1);
+                console.log(receipt);
 
             } else {
                 errorMsg("Failed to claim the rewards");

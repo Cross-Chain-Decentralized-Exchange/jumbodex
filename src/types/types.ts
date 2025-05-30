@@ -41,7 +41,7 @@ export interface TilesSectionProps {
     setLockedAmount: React.Dispatch<React.SetStateAction<number>>;
     totalStakedAmount: number;
     setTotalStakedAmount: React.Dispatch<React.SetStateAction<number>>;
-    stakedNotifications: (Log|EventLog)[];
+    stakedNotifications: (Log|EventLog | NotificationsProps)[];
 
 
 }
@@ -55,7 +55,8 @@ export interface TransactionDetailsProps {
 
 export interface TransactionModalProps {
 
-    stakedNotifications: (Log | EventLog)[];
+    // stakedNotifications: (Log | EventLog | NotificationsProps)[];
+    stakedNotifications: (NotificationsProps)[];
     setStakedNotifications: React.Dispatch<React.SetStateAction<(Log | EventLog)[]>>;
 
 }
@@ -77,6 +78,14 @@ export interface StakeModalProps {
 
 }
 
+export interface NotificationsProps{
+
+    notification_type: string,
+    amount: bigint | string,
+    timestamp: bigint | string;
+
+}
+
 export interface GradientButtonProps {
   name: string;
   link?: string;
@@ -91,7 +100,7 @@ export interface GradientButtonProps {
 
 export interface ComboboxProps{
 
-    tokenData: SwapConfigProps[] | LiquidityConfigProps[] | PairConfigProps[];
+    tokenData: SwapConfigProps[] | LiquidityConfigProps[] | PairConfigProps[] | CrossChainConfigProps[] | [{label: string, value: string}];
     selectedToken: {label: string, value: string} | null;
     setSelectedToken: React.Dispatch<React.SetStateAction<{label: string, value: string} | null>>;
 
@@ -120,7 +129,20 @@ export interface PairConfigProps{
 
     label: string;
     value: string;
-    // tokenA: string;
-    // tokenB: string;
+}
+
+export interface CrossChainConfigProps{
+
+    label: string;
+    value: string;
+    contractAddress: string;
+    chainId: string;
+    tokens: {
+
+        label: string;
+        value: string;
+        decimals: number;
+
+    }[]
 
 }

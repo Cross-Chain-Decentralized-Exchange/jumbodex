@@ -54,6 +54,13 @@ const LiquidityModal = (): React.JSX.Element => {
 
             }
 
+            if(tokenA?.value?.toLowerCase() === tokenB?.value?.toLocaleLowerCase()){
+
+                errorMsg("Both Tokens Should Not Be Same");
+                return;
+
+            }
+
             const amountADesired = ethers.parseUnits(tokenAAmount!.toString(), 18);
             const amountBDesired = ethers.parseUnits(tokenBAmount!.toString(), 18);
             // const amountADesired = ethers.parseUnits(wjnftcAmount!.toString(), 18);

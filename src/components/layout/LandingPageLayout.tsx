@@ -27,7 +27,7 @@ const LandingPageLayout = (): React.JSX.Element => {
 
                     </div>
 
-                    <span className='text-white text-3xl md:text-4xl text-center px-4 content-font'>Swap Smarter, Trade Faster  <br />
+                    <span className='text-[#e7e1e1] text-3xl md:text-4xl text-center px-4 content-font'>Swap Smarter, Trade Faster  <br />
                         Your Gateway to Effortless Currency Exchange</span>
 
                 </div>

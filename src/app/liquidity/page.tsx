@@ -38,8 +38,8 @@ const Page = (): React.JSX.Element => {
 
       <div className='flex items-center justify-center gap-20'>
 
-        <span className={`text-3xl ${changePage === 0 ? "text-[#7C35C5] border-[#7C35C5] font-semibold" : "text-white border-white font-normal"} border-b-2 pb-2 cursor-pointer content-font`} onClick={() => setChangePage(0)}>Liquidity</span>
-        <span className={`text-3xl ${changePage === 1 ? "text-[#7C35C5] border-[#7C35C5] font-semibold" : "text-white border-white font-normal"}  border-b-2 pb-2 cursor-pointer content-font`} onClick={() => setChangePage(1)}>Your Position</span>
+        <span className={`text-3xl ${changePage === 0 ? "text-[#7C35C5] border-[#7C35C5] font-semibold" : "text-[#e7e1e1] border-white font-normal"} border-b-2 pb-2 cursor-pointer content-font`} onClick={() => setChangePage(0)}>Liquidity</span>
+        <span className={`text-3xl ${changePage === 1 ? "text-[#7C35C5] border-[#7C35C5] font-semibold" : "text-[#e7e1e1] border-white font-normal"}  border-b-2 pb-2 cursor-pointer content-font`} onClick={() => setChangePage(1)}>Your Position</span>
 
       </div>
 

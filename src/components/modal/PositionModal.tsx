@@ -50,6 +50,9 @@ const PositionModal = (): React.JSX.Element => {
 
       const liquidity: bigint = ethers.parseUnits(tokenAmount, 18);
 
+      console.log("The tokenA is", tokenA?.value);
+      console.log("The tokenB is", tokenB?.value);
+
       // const reciept = await removeLiquidityFromPair(WJNFTC_CONTRACT, USDT_CONTRACT, liquidity, BigInt(0), BigInt(0), FACTORY_CONTRACT, address!, Math.floor(Date.now() / 1000) + 1200);
       const reciept = await removeLiquidityFromPair(`0x${tokenA?.value?.slice(2)}`, `0x${tokenB?.value?.slice(2)}`, liquidity, BigInt(0), BigInt(0), FACTORY_CONTRACT, address!, Math.floor(Date.now() / 1000) + 1200);
 
@@ -133,10 +136,17 @@ const PositionModal = (): React.JSX.Element => {
 
     try { 
       
+      console.log("The pair name we are getting is", pairName);
+
       const [tokenA, tokenB] = pairName?.split("/");
 
       const tokenAconfig = swapConfig?.find((token) => token?.label === tokenA);
       const tokenBConfig = swapConfig?.find((token) => token?.label === tokenB);
+
+      console.log("The tokenA config is", tokenAconfig);
+      console.log("The tokenB config is", tokenBConfig);
+      
+
 
       setTokenA({label: tokenA, value: tokenAconfig?.value!});
       setTokenB({label: tokenB, value: tokenBConfig?.value!});

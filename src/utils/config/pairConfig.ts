@@ -28,6 +28,13 @@ export const pairConfig: PairConfigProps[] = [
             label: "JNFTC/BTC",
             value: "0x7A16f903731A0f81dD5B8461f313491BD9Cc75F7",
 
+        },
+
+        {
+
+            label: "JNFTCT/USDTT",
+            value: "0x3321960EA6e8381Bd12b62cAb53F57A072F19569"
+
         }
 
 

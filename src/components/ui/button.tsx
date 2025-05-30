@@ -20,7 +20,7 @@ const buttonVariants = cva(
           "bg-secondary text-secondary-foreground shadow-sm hover:bg-secondary/80",
         ghost: "hover:bg-accent hover:text-accent-foreground",
         link: "text-primary underline-offset-4 hover:underline",
-        custom: "border-[1px] border-white bg-black text-xl text-white font-semibold bg-transparent cursor-pointer hover:bg-[#7c35c5] transition-all ease-in-out duration-300 hover:border-none",
+        custom: "border-[1px] border-white bg-black text-xl text-[#e7e1e1] font-semibold bg-transparent cursor-pointer hover:bg-[#7c35c5] transition-all ease-in-out duration-300 hover:border-none",
         custom2: "bg-[#B56DFF] text-black text-lg"
       },
       size: {

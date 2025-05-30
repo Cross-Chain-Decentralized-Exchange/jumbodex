@@ -25,13 +25,23 @@ const UnstakeModal: React.FC<UnstakeModalProps> = ({availableTokenAmount, setAva
 
             if (!tokenAmount || tokenAmount! <= 0 || tokenAmount! > availableTokenAmount!) return errorMsg("Please Enter A Valid Amount");
 
-            const reciept = await unStake(ethers.parseUnits(tokenAmount!.toString()), address!, STAKING_CONTRACT_ADDRESS, StakeABI);
+            const reciept = await unStake(ethers.parseUnits(tokenAmount!.toString()), address!, STAKING_CONTRACT_ADDRESS, StakeABI as []);
 
-            if (!reciept!) return errorMsg("Failed to unstake the tokens");
+            console.log("The receipt we are getting is from line 30", reciept);
+
+            if(reciept){
+
+                successMsg(`${tokenAmount} JNFTC Unstaked Successfully`);
+
+            }else{
+
+                errorMsg("Failed to unstake the tokens");
+
+            }
 
             setTokenAmount(Number(""));
 
-            successMsg(`${tokenAmount} JNFTC Unstaked Successfully`);
+
 
             console.log(reciept);
 
@@ -82,7 +92,7 @@ const UnstakeModal: React.FC<UnstakeModalProps> = ({availableTokenAmount, setAva
                 <div className='flex items-end justify-end w-full flex-col bg-[#0F0F0F] p-5 rounded-xl gap-3'>
 
                     <Input 
-                    className='w-[5rem] h-[2rem] bg-transparent text-[#e7e1e1] border-none' 
+                    className='w-[5rem] h-[2rem] bg-transparent text-[#e7e1e1] border-[#3e7e1e1]' 
                     type='number' 
                     required={true} 
                     value={tokenAmount}

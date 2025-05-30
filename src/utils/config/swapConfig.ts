@@ -29,6 +29,22 @@ export const swapConfig: SwapConfigProps[] = [
         isNative: true,
         chainId: 234
 
+    },
+    {
+
+        label: "JNFTCT",
+        value: "0x97F1d2E4c83D0a1a10735484FE4Df17B4657dB34",
+        isNative: true,
+        chainId: 234
+
+    },
+    {
+
+        label: "USDTT",
+        value: "0xd321a1eeC836381e174186Ed50Ab07d23F3745f9",
+        isNative: true,
+        chainId: 234
+
     }
 
 

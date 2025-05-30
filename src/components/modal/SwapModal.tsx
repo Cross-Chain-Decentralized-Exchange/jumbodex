@@ -43,6 +43,8 @@ const SwapModal = (): React.JSX.Element => {
     const [showSlippage, setShowSlippage] = useState<boolean>(false);
     const [slippageValue, setSlippageValue] = useState<string>("0.10%");
 
+    const [isSwapping , setIsSwapping] = useState<boolean>(false);
+
     const swapTokens = async (): Promise<void> => {
 
         try {
@@ -54,6 +56,15 @@ const SwapModal = (): React.JSX.Element => {
                 return;
 
             }
+
+            if(tokenA?.value?.toLowerCase() === tokenB?.value?.toLocaleLowerCase()){
+
+                errorMsg("Both Tokens Should Not Be Same");
+                return;
+
+            }
+
+            setIsSwapping(true);
 
             const amountIn = ethers.parseUnits(amount!.toString(), 18);
 
@@ -117,6 +128,10 @@ const SwapModal = (): React.JSX.Element => {
         } catch (error) {
 
             console.log(error);
+
+        } finally{
+
+            setIsSwapping(false);
 
         }
 
@@ -441,7 +456,7 @@ const SwapModal = (): React.JSX.Element => {
 
                 {/* <Button variant={"custom"} size={"custom"} className='bg-[#7C35C5] border-none' onClick={swapTokens}>Swap</Button> */}
 
-                <CustomGradientButton name='Cross Chain Swap' size='lg' className='h-[3rem] w-[12rem] hover:bg-transparent content-font' onClick={swapTokens} />
+                <CustomGradientButton name='Cross Chain Swap' size='lg' className='h-[3rem] w-[12rem] hover:bg-transparent content-font' onClick={swapTokens} disabled={isSwapping}/>
 
             </div>
 

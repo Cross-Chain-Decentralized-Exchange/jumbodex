@@ -8,10 +8,13 @@ import {
   coinbaseWallet,
   okxWallet,
   metaMaskWallet,
-  injectedWallet
-} from "@rainbow-me/rainbowkit/wallets";
 
-let projectId: string = `${process.env.NEXT_PUBLIC_WALLET_PROJECT_ID}`;
+} from "@rainbow-me/rainbowkit/wallets";
+import { flowTestnet, sepolia } from "viem/chains";
+
+// let projectId: string = `${process.env.NEXT_PUBLIC_WALLET_PROJECT_ID}`;
+
+// console.log("The project id we are getting is", projectId);
 
 const connectors = connectorsForWallets(
   [
@@ -24,7 +27,7 @@ const connectors = connectorsForWallets(
 
   {
     appName: "Jumbodex",
-    projectId,
+    projectId: `${process.env.NEXT_PUBLIC_WALLET_PROJECT_ID}`
   }
 );
 
@@ -33,11 +36,16 @@ const connectors = connectorsForWallets(
 
 const wagmiConfig = createConfig({
   connectors,
-  chains: [JumboChain, ProtoJumbo],
+  chains: [JumboChain, ProtoJumbo, sepolia, flowTestnet],
   transports: {
     [ProtoJumbo.id]: http(),
     [JumboChain.id]: http(),
+    [sepolia.id]: http(),
+    [flowTestnet.id]: http(),  
+  
   },
 });
+
+
 
 export default wagmiConfig;

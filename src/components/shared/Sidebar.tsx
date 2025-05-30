@@ -30,6 +30,13 @@ const Navlinks: NavlinksProps[] = [
 
     {
 
+        title: "Lock Tokens",
+        href: "/locktokens"
+
+    },
+
+    {
+
         title: "Stake",
         href: "/stake"
 
