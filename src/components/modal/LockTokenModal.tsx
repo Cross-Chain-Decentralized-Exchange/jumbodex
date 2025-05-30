@@ -13,6 +13,9 @@ import { lockTokensIntoContract } from '@/constants/writeFunctions';
 import { useSwitchChain, useAccount } from "wagmi";
 import { ethers } from 'ethers';
 import { getUserTokenBalance } from '@/constants/readFunctions';
+import { useRouter } from 'next/navigation';
+import { ProtoJumbo } from '@/utils/config/chain';
+
 
 
 
@@ -22,6 +25,7 @@ const LockTokenModal = (): React.JSX.Element => {
 
     const { address } = useAccount();
     const { chains, switchChain } = useSwitchChain();
+    const router = useRouter();
 
     // const [selectedContractAddress, setSelectedContractAddress] = useState<string>("");
     // const [selectedProvider, setSelectedProvider] = useState<string>("");
@@ -68,6 +72,8 @@ const LockTokenModal = (): React.JSX.Element => {
             if (reciept!) {
 
                 successMsg("Tokens Locked Successfully");
+
+                successMsg("You can now proceed with swap and adding liquidity");
                 // setSelectedChainConfig(null);
                 // setSelectedToken(null);
                 // switchChain({chainId: 234});
@@ -91,7 +97,9 @@ const LockTokenModal = (): React.JSX.Element => {
             setSelectedChainConfig(null);
             setSelectedToken(null);
             setTokenAmount("");
-            switchChain({ chainId: 234 });
+            switchChain({ chainId: ProtoJumbo.id });
+            setSelectedChain(null);
+            setChainSpecificUserTokenBalance("")
 
         }
 
@@ -161,7 +169,11 @@ const LockTokenModal = (): React.JSX.Element => {
 
         }
 
+        if(!address){
 
+            router?.push("/")
+
+        }
 
     }, [selectedChain, selectedToken, address])
 
@@ -171,7 +183,7 @@ const LockTokenModal = (): React.JSX.Element => {
 
             <div className='flex justify-between items-center w-full px-1'>
 
-                <span className='text-[#e7e1e1] text-2xl'>{chainSpecificUserTokenBalance ? selectedToken?.label : "Token Balance"}: {chainSpecificUserTokenBalance ? chainSpecificUserTokenBalance : "No Token"}</span>
+                <span className='text-[#e7e1e1] text-2xl'>{chainSpecificUserTokenBalance !== "" ? selectedToken?.label : "Token Balance"}: {chainSpecificUserTokenBalance ? chainSpecificUserTokenBalance : "No Token"}</span>
 
                 <Combobox selectedToken={selectedChain} setSelectedToken={setSelectedChain} tokenData={crossChainConfig} />
 

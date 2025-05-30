@@ -35,6 +35,8 @@ const LiquidityModal = (): React.JSX.Element => {
     const [tokenAAmount, setTokenAAmount] = useState<string>("");
     const [tokenBAmount, setTokenBAmount] = useState<string>("");
 
+    const [isAddingLiquidity , setIsAddingLiquidity] = useState<boolean>(false);
+
     const addLiquidity = async(): Promise<void> => {
 
         try {
@@ -61,6 +63,8 @@ const LiquidityModal = (): React.JSX.Element => {
 
             }
 
+            setIsAddingLiquidity(true);
+
             const amountADesired = ethers.parseUnits(tokenAAmount!.toString(), 18);
             const amountBDesired = ethers.parseUnits(tokenBAmount!.toString(), 18);
             // const amountADesired = ethers.parseUnits(wjnftcAmount!.toString(), 18);
@@ -81,11 +85,11 @@ const LiquidityModal = (): React.JSX.Element => {
                 // setUsdtAmount("");
                 // setWftAmount("");
 
-                setTokenAAmount("");
-                setTokenBAmount("");
+                // setTokenAAmount("");
+                // setTokenBAmount("");
 
-                setTokenA(null);
-                setTokenB(null);
+                // setTokenA(null);
+                // setTokenB(null);
 
             }else{
 
@@ -95,11 +99,11 @@ const LiquidityModal = (): React.JSX.Element => {
                 // setUsdtAmount("");
                 // setWftAmount("");
 
-                setTokenAAmount("");
-                setTokenBAmount("");
+                // setTokenAAmount("");
+                // setTokenBAmount("");
 
-                setTokenA(null);
-                setTokenB(null);
+                // setTokenA(null);
+                // setTokenB(null);
 
             }
             
@@ -107,7 +111,18 @@ const LiquidityModal = (): React.JSX.Element => {
 
             console.log(error);
             
+        }finally{
+
+            setTokenAAmount("");
+            setTokenBAmount("");
+
+            setTokenA(null);
+            setTokenB(null);
+
+            setIsAddingLiquidity(false);
+
         }
+
 
     }
 
@@ -308,7 +323,7 @@ const LiquidityModal = (): React.JSX.Element => {
 
                 {/* <Button variant={"custom"} size={"custom"} className='bg-[#7C35C5] border-none w-[13rem] text-2xl' onClick={addLiquidity}>Add Liquidity</Button> */}
 
-                <CustomGradientButton name='Add Liquidity' size='lg' className='h-[3rem] w-[10rem] hover:bg-transparent content-font' onClick={addLiquidity}/>
+                <CustomGradientButton name='Add Liquidity' size='lg' disabled={isAddingLiquidity} className='h-[3rem] w-[10rem] hover:bg-transparent content-font' onClick={addLiquidity}/>
 
             </div>
 

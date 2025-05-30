@@ -1,21 +1,52 @@
 "use client"
 
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import SubHeadingSection from '@/components/section/SubHeadingSection'
 import TilesSection from '@/components/section/TilesSection'
 import RulesLayout from '@/components/layout/RulesLayout'
 import TransactionsModal from '@/components/modal/TransactionModal'
 import { EventLog, Log } from 'ethers'
 import { NotificationsProps } from '@/types/types'
+import { useAccount, useChainId, useSwitchChain } from 'wagmi'
+import { useRouter } from 'next/navigation'
+import { ProtoJumbo } from '@/utils/config/chain'
 
 
 const Page = (): React.JSX.Element => {
+
+      const { address } = useAccount();
+            // const chainId = getChainId(wagmiConfig);
+            const chainId = useChainId();
+            const router = useRouter();
+            const {switchChainAsync} = useSwitchChain();
 
     const [totalStakedAmount , setTotalStakedAmount] = useState<number>(0);
     const [lockedAmount, setLockedAmount] = useState<number>(0);
     // const [stakedNotifications, setStakedNotifications] = useState<(Log | EventLog)[]>([]);
     const [stakedNotifications, setStakedNotifications] = useState<NotificationsProps[]>([]);
     
+       useEffect(() => {
+  
+      if(!address){
+  
+        router?.push("/");
+  
+      }
+  
+      if(chainId !== ProtoJumbo.id){
+  
+        console.log("current chain id is", chainId);
+  
+        // switchChain()
+  
+        switchChainAsync({chainId: ProtoJumbo.id})
+        
+      }
+  
+      console.log("current chain id is", chainId);
+  
+      
+    }, [address, chainId])
 
     return (
 

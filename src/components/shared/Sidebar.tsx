@@ -13,6 +13,13 @@ import Link from 'next/link'
 
 
 const Navlinks: NavlinksProps[] = [
+    
+    {
+
+        title: "Lock",
+        href: "/locktokens"
+
+    },
 
     {
 
@@ -28,12 +35,6 @@ const Navlinks: NavlinksProps[] = [
 
     },
 
-    {
-
-        title: "Lock Tokens",
-        href: "/locktokens"
-
-    },
 
     {
 

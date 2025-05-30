@@ -159,7 +159,8 @@ const _swap = async (address: `0x${string}`, amountIn: bigint, slippage: string,
         // if (tokenApproval) {
 
             // const reciept = await dexContract?.swapExactTokensForTokens(amountIn, amountOut, path, address, Math.floor(Date.now() / 1000) + 120, FACTORY_CONTRACT);
-            const reciept = await getWriteContractInstance(DEX_CONTRACT, "swapExactTokensForTokens", DexABI as [], [amountIn, amountOut, path, address, Math.floor(Date.now() / 1000) + 120, FACTORY_CONTRACT]);
+            // const reciept = await getWriteContractInstance(DEX_CONTRACT, "swapExactTokensForTokens", DexABI as [], [amountIn, amountOut, path, address, Math.floor(Date.now() / 1000) + 120, FACTORY_CONTRACT]);
+            const reciept = await getWriteContractInstance(DEX_CONTRACT, "swapExactTokensForTokens", DexABI as [], [amountIn, 0, path, address, Math.floor(Date.now() / 1000) + 120, FACTORY_CONTRACT]);
 
             // await reciept?.wait();
 

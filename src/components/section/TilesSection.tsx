@@ -18,6 +18,7 @@ const TilesSection: React.FC<TilesSectionProps> = ({ lockedAmount, setLockedAmou
     const [lastClaimDate, setLastClaimDate] = useState<string>();
     const [nextRewardAt, setNextRewardAt] = useState<string>();
     const [rewardAmount, setRewardAmount] = useState<number>();
+    const [isClaimingRewards , setIsClaimingRewards] = useState<boolean>(false);
 
     useEffect(() => {
         const intervalId = setInterval(() => {
@@ -104,6 +105,9 @@ const TilesSection: React.FC<TilesSectionProps> = ({ lockedAmount, setLockedAmou
 
     const claimUserRewards = async () => {
         try {
+
+            setIsClaimingRewards(true);
+
             const receipt = await claimRewards(address!, STAKING_CONTRACT_ADDRESS, StakeABI as []);
 
             if (receipt!) {
@@ -115,6 +119,10 @@ const TilesSection: React.FC<TilesSectionProps> = ({ lockedAmount, setLockedAmou
             }
         } catch (error) {
             console.log("Error claiming rewards:", error);
+        }finally{
+
+            setIsClaimingRewards(false);
+
         }
     }
 
@@ -169,7 +177,7 @@ const TilesSection: React.FC<TilesSectionProps> = ({ lockedAmount, setLockedAmou
 
                     <div className='flex items-center justify-center w-full'>
                         {/* <Button variant={"custom"} size={"custom"} className='max-w-[12rem] w-full text-[#7C35C5] border border-[#7C35C5] disabled:opacity-50 hover:text-[#e7e1e1] content-font' onClick={claimUserRewards} disabled={!rewardAmount}>Claim Rewards</Button> */}
-                        <CustomGradientButton name='Claim Rewards' size='lg' className='h-[3rem] w-[10rem] hover:bg-transparent content-font disabled:opacity-50 hover:text-[#e7e1e1]' disabled={!rewardAmount} onClick={claimUserRewards}/>
+                        <CustomGradientButton name='Claim Rewards' size='lg' className='h-[3rem] w-[10rem] hover:bg-transparent content-font disabled:opacity-50 hover:text-[#e7e1e1]' disabled={!rewardAmount || isClaimingRewards} onClick={claimUserRewards}/>
                     </div>
                 </div>
             </div>

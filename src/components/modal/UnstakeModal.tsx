@@ -18,12 +18,16 @@ const UnstakeModal: React.FC<UnstakeModalProps> = ({availableTokenAmount, setAva
     const {data: balance, isFetched} = useBalance({address: address});
 
     const [tokenAmount, setTokenAmount] = useState<number>();
+    const [isUnstaking, setIsUnstaking] = useState<boolean>();
+
 
     const unstakeTokens = async () => {
 
         try {
 
             if (!tokenAmount || tokenAmount! <= 0 || tokenAmount! > availableTokenAmount!) return errorMsg("Please Enter A Valid Amount");
+
+            setIsUnstaking(true);
 
             const reciept = await unStake(ethers.parseUnits(tokenAmount!.toString()), address!, STAKING_CONTRACT_ADDRESS, StakeABI as []);
 
@@ -39,7 +43,7 @@ const UnstakeModal: React.FC<UnstakeModalProps> = ({availableTokenAmount, setAva
 
             }
 
-            setTokenAmount(Number(""));
+            // setTokenAmount(Number(""));
 
 
 
@@ -49,6 +53,12 @@ const UnstakeModal: React.FC<UnstakeModalProps> = ({availableTokenAmount, setAva
         } catch (error) {
 
             console.log(error)
+
+        } finally{
+
+            setIsUnstaking(false);
+            setTokenAmount(Number(""));
+
 
         }
 
@@ -150,7 +160,7 @@ const UnstakeModal: React.FC<UnstakeModalProps> = ({availableTokenAmount, setAva
 
                 {/* <Button variant={"custom"} size={"custom"} className='bg-[#7C35C5] border-none w-[13rem] text-2xl' onClick={() => unstakeTokens()}>Unstake</Button> */}
 
-                <CustomGradientButton name='Unstake' size='lg' className='h-[3rem] w-[10rem] hover:bg-transparent content-font' onClick={unstakeTokens}/>
+                <CustomGradientButton name='Unstake' size='lg' disabled={isUnstaking} className='h-[3rem] w-[10rem] hover:bg-transparent content-font' onClick={unstakeTokens}/>
 
             </div>
 

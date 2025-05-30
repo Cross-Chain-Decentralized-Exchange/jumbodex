@@ -29,12 +29,17 @@ const SubHeadingSection: React.FC<SubHeadingProps> = ({ totalStakedAmount, locke
 
     const [availableTokenAmount, setAvailableTokenAmount] = useState<number>();
 
+    const [isUnstaking, setIsUnstaking] = useState<boolean>();
+    
+
 
     const unstakeTokens = async () => {
 
         try {
 
             if (!tokenAmount || tokenAmount! <= 0 || tokenAmount! > availableTokenAmount!) return errorMsg("Please Enter A Valid Amount");
+
+            setIsUnstaking(true);
 
             const reciept = await unStake(ethers.parseUnits(tokenAmount!.toString()), address!, STAKING_CONTRACT_ADDRESS, StakeABI as []);
 
@@ -57,7 +62,16 @@ const SubHeadingSection: React.FC<SubHeadingProps> = ({ totalStakedAmount, locke
 
             console.log(error)
 
+        }finally{
+
+            setIsUnstaking(false);
+            setIsModalOpen(false);
+            setTokenAmount(Number(""));
+
+
+
         }
+
 
     }
 
@@ -137,6 +151,7 @@ const SubHeadingSection: React.FC<SubHeadingProps> = ({ totalStakedAmount, locke
                                                     className=" bg-gradient-to-r from-[#7E97FF] to-[#7C35C5] md:w-[169px] w-[130px] rounded-[5px] font-semibold content-font"
                                                     variant={"default"}
                                                     onClick={unstakeTokens}
+                                                    disabled={isUnstaking || !tokenAmount}
                                                 >
                                                     Unstake Tokens
                                                 </Button>

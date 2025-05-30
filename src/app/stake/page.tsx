@@ -4,13 +4,19 @@ import StakeModal from '@/components/modal/StakeModal';
 import UnstakeModal from '@/components/modal/UnstakeModal';
 import { STAKING_CONTRACT_ADDRESS, getRewardRatePerYear, getTotalLockedAmount, getTotalRewards, getTotalStakedAmount } from '@/constants/readFunctions';
 import { StakeABI } from '@/utils/config/ABIs/stake.abi';
+import { ProtoJumbo } from '@/utils/config/chain';
 import { ethers } from 'ethers';
+import { useRouter } from 'next/navigation';
 import React, { useEffect, useState } from 'react'
-import { useAccount } from 'wagmi';
+import { useAccount, useChainId, useSwitchChain } from 'wagmi';
 
 const Page = (): React.JSX.Element => {
 
     const { address } = useAccount();
+        // const chainId = getChainId(wagmiConfig);
+        const chainId = useChainId();
+        const router = useRouter();
+        const {switchChainAsync} = useSwitchChain();
 
     const [activeTab, setActiveTab] = useState<number>(0);
     const [availableTokenAmount, setAvailableTokenAmount] = useState<number>(0);
@@ -24,7 +30,7 @@ const Page = (): React.JSX.Element => {
         try {
 
             const stakedAmount = await getTotalStakedAmount(address!, STAKING_CONTRACT_ADDRESS, StakeABI as []);
-            setTotalStakedAmount(Number(ethers.formatEther(stakedAmount)));
+            setTotalStakedAmount(Number(ethers.formatEther(stakedAmount!)));
 
         } catch (error) {
             console.log("Error fetching staked amount:", error);
@@ -36,7 +42,7 @@ const Page = (): React.JSX.Element => {
 
             const lockedAmount = await getTotalLockedAmount(address!, STAKING_CONTRACT_ADDRESS, StakeABI as []);
 
-            setLockedAmount(Number(ethers.formatEther(lockedAmount)));
+            setLockedAmount(Number(ethers.formatEther(lockedAmount!)));
 
         } catch (error) {
             console.log("Error fetching locked amount:", error);
@@ -47,7 +53,7 @@ const Page = (): React.JSX.Element => {
         try {
 
             const amount = await getTotalRewards(address!, STAKING_CONTRACT_ADDRESS, StakeABI as []);
-            const totalAmount = Number(ethers.formatEther(amount));
+            const totalAmount = Number(ethers.formatEther(amount!));
 
             setRewardAmount(Number(totalAmount.toString().slice(0, totalAmount?.toString()?.indexOf(".") + 5)));
 
@@ -108,6 +114,29 @@ const Page = (): React.JSX.Element => {
 
 
     }, [address, totalStakedAmount, lockedAmount, rewardRate, rewardRate])
+
+      useEffect(() => {
+  
+      if(!address){
+  
+        router?.push("/");
+  
+      }
+  
+      if(chainId !== ProtoJumbo.id){
+  
+        console.log("current chain id is", chainId);
+  
+        // switchChain()
+  
+        switchChainAsync({chainId: ProtoJumbo.id})
+        
+      }
+  
+      console.log("current chain id is", chainId);
+  
+      
+    }, [address, chainId])
 
     return (
         <div className='flex items-center justify-center gap-10 flex-col mt-20 mb-40 mx-10 md:mx-0'>

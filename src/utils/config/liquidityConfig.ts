@@ -32,7 +32,7 @@ export const liquidityConfig: LiquidityConfigProps[] = [
     {
 
         label: "JNFTCT",
-        value: "0x97F1d2E4c83D0a1a10735484FE4Df17B4657dB34",
+        value: "0x15D54893E115C27C2Af8698B7FB152cf1fbda033",
         isNative: true,
         chainId: 234
 
@@ -40,7 +40,7 @@ export const liquidityConfig: LiquidityConfigProps[] = [
     {
 
         label: "USDTT",
-        value: "0xd321a1eeC836381e174186Ed50Ab07d23F3745f9",
+        value: "0x16805D64D241B569CCdB6735928A347635836f3a",
         isNative: true,
         chainId: 234
 

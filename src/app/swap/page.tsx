@@ -2,12 +2,24 @@
 
 import SwapModal from '@/components/modal/SwapModal';
 import { base_url } from '@/constants/readFunctions';
+import wagmiConfig from '@/utils/config/wagmiConfig';
 import React, { useEffect } from 'react';
+
+import { useAccount } from 'wagmi';
+import { getChainId } from 'wagmi/actions';
+import { useRouter } from 'next/navigation';
+import { ProtoJumbo } from '@/utils/config/chain';
+import { useSwitchChain } from 'wagmi';
+import { useChainId } from 'wagmi';
 
 
 const Page = (): React.JSX.Element => {
 
-
+  const {address} = useAccount();
+  // const chainId = getChainId(wagmiConfig);
+  const chainId = useChainId();
+  const router = useRouter();
+  const {switchChainAsync} = useSwitchChain();
 
   // useEffect(() => {
 
@@ -32,6 +44,44 @@ const Page = (): React.JSX.Element => {
   //   run();
 
   // }, [])
+
+  const switchChain = async() => {
+
+    try {
+      
+      await switchChainAsync({chainId: ProtoJumbo.id})
+
+
+    } catch (error) {
+
+      console.log(error);
+      
+    }
+
+  }
+
+  useEffect(() => {
+
+    if(!address){
+
+      router?.push("/");
+
+    }
+
+    if(chainId !== ProtoJumbo.id){
+
+      console.log("current chain id is", chainId);
+
+      // switchChain()
+
+      switchChainAsync({chainId: ProtoJumbo.id})
+      
+    }
+
+    console.log("current chain id is", chainId);
+
+    
+  }, [address, chainId])
 
 
 

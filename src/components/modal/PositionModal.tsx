@@ -30,6 +30,7 @@ const PositionModal = (): React.JSX.Element => {
   const [tokenA , setTokenA] = useState<{label: string , value: string} | null>(null);
   const [tokenB , setTokenB] = useState<{label: string, value: string} | null>(null);
   const [userPairConfig, setUserPairConfig] = useState<PairConfigProps[]>();
+  const [isRemovingLiquidity, setIsRemovingLiquidity] = useState<boolean>(false);
 
 
   const removeLiquidity = async (): Promise<void> => {
@@ -48,6 +49,8 @@ const PositionModal = (): React.JSX.Element => {
 
       }
 
+      setIsRemovingLiquidity(true);
+
       const liquidity: bigint = ethers.parseUnits(tokenAmount, 18);
 
       console.log("The tokenA is", tokenA?.value);
@@ -58,9 +61,9 @@ const PositionModal = (): React.JSX.Element => {
 
       if (reciept!) {
 
-        setTokenAmount("");
+        // setTokenAmount("");
 
-        setIsModalOpen(false);
+        // setIsModalOpen(false);
 
         setTimeout(() => {
 
@@ -77,15 +80,21 @@ const PositionModal = (): React.JSX.Element => {
 
         errorMsg("Failed To Remove The Liquidity");
 
-        setTokenAmount("");
+        //     setTokenAmount("");
 
-        setIsModalOpen(false);
+        // setIsModalOpen(false);
 
       }
 
     } catch (error) {
 
       console.log(error);
+
+    }finally{
+
+        setTokenAmount("");
+        setIsModalOpen(false);
+        setIsRemovingLiquidity(false);
 
     }
 
@@ -292,7 +301,7 @@ const PositionModal = (): React.JSX.Element => {
 
                 <div className='flex items-center justify-center mx-5'>
 
-                  <CustomGradientButton  name='Remove Liquidity' size='lg' onClick={removeLiquidity}/>
+                  <CustomGradientButton  name='Remove Liquidity' size='lg' disabled={isRemovingLiquidity} onClick={removeLiquidity}/>
 
                 </div>
 

@@ -184,7 +184,9 @@ const SwapModal = (): React.JSX.Element => {
                     const reserves = await getTokenReserves(`0x${tokenA?.value.slice(2)}`, `0x${tokenB?.value.slice(2)}`);
                     // const reserves = await getTokenReserves(`0x${tokenA?.label === "JNFTC" ? WJNFTC_CONTRACT.slice(2) : `${tokenA?.value.slice(2)}`}`, `0x${tokenB?.label === "JNFTC" ? WJNFTC_CONTRACT?.slice(2) : tokenB?.value.slice(2)}`);
 
-                    const amountOut = await getTokenAmountOut(amountIn, reserves[0], reserves[1]);
+                    const amountOutMin = await getTokenAmountOut(amountIn, reserves[0], reserves[1]);
+                    const amountOut: bigint = BigInt((Number(amountOutMin) - (Number(amountOutMin) * Number(slippageValue?.replace("%",""))/100)));
+
 
                     console.log(amountOut);
 
@@ -198,12 +200,14 @@ const SwapModal = (): React.JSX.Element => {
                     const reserves = await getTokenReserves(`0x${tokenB?.value.slice(2)}`, `0x${tokenA?.value.slice(2)}`);
                     // const reserves = await getTokenReserves(`0x${tokenB?.label === "JNFTC" ? WJNFTC_CONTRACT.slice(2) : `${tokenB?.value.slice(2)}`}`, `0x${tokenA?.label === "JNFTC" ? WJNFTC_CONTRACT?.slice(2) : tokenA?.value.slice(2)}`);
 
+                    const amountOutMin = await getTokenAmountOut(amountIn, reserves[0], reserves[1]);
 
-                    const amountOut = await getTokenAmountOut(amountIn, reserves[0], reserves[1]);
+                    const amountOut: bigint = BigInt((Number(amountOutMin) - (Number(amountOutMin) * Number(slippageValue?.replace("%",""))/100)));
+
+                    console.log(amountOut);
 
                     const fomattedAmountOut = ethers.formatUnits(amountOut?.toString() ?? "0", 18);
 
-                    console.log(amountOut);
 
                     setAmountOut(fomattedAmountOut!.toString());
 
@@ -223,7 +227,7 @@ const SwapModal = (): React.JSX.Element => {
         calculateAmountOut();
 
 
-    }, [amount, tokenChange, tokenA, tokenB])
+    }, [amount, tokenChange, tokenA, tokenB, slippageValue])
 
     return (
         <div className="relative min-h-[37rem] max-w-[35rem] w-full rounded-2xl flex items-center justify-center gap-5 flex-col px-6 py-4 shadow-custom">
@@ -398,7 +402,7 @@ const SwapModal = (): React.JSX.Element => {
 
                         <Button variant={"custom2"} size={"custom2"} className='text-[#e7e1e1] font-bold' onClick={() => setSlippageValue("0.10%")}>0.10%</Button>
                         <Button variant={"custom2"} size={"custom2"} className='text-[#e7e1e1] font-bold' onClick={() => setSlippageValue("0.50%")}>0.50%</Button>
-                        <Button variant={"custom2"} size={"custom2"} className='text-[#e7e1e1] font-bold' onClick={() => setSlippageValue("1%")}>1.00%</Button>
+                        <Button variant={"custom2"} size={"custom2"} className='text-[#e7e1e1] font-bold' onClick={() => setSlippageValue("1.00%")}>1.00%</Button>
 
                     </div>)
 

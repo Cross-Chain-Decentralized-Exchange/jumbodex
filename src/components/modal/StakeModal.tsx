@@ -19,6 +19,7 @@ const StakeModal: React.FC<StakeModalProps> = ({ totalStakedAmount, rewardRate }
     const { data: balance, isFetched } = useBalance({ address: address });
 
     const [tokenAmount, setTokenAmount] = useState<string>();
+    const [isStaking, setIsStaking] = useState<boolean>(false);
 
     const stakeTokens = async() => {
 
@@ -27,10 +28,12 @@ const StakeModal: React.FC<StakeModalProps> = ({ totalStakedAmount, rewardRate }
             console.log("The Token Amount i am getting is", tokenAmount);
 
             if(!tokenAmount || Number(tokenAmount!) < 0 || Number(tokenAmount!) < 240) return errorMsg("Please Enter A Valid Amount"); 
+
+            setIsStaking(true);
             
             const receipt = await stake(tokenAmount, STAKING_CONTRACT_ADDRESS, StakeABI);
 
-            setTokenAmount("");
+            // setTokenAmount("");
 
             if(receipt!){
 
@@ -46,6 +49,11 @@ const StakeModal: React.FC<StakeModalProps> = ({ totalStakedAmount, rewardRate }
 
             console.log(error);
             
+        }finally{
+
+            setIsStaking(false);
+            setTokenAmount("");
+
         }
 
     }
@@ -133,7 +141,7 @@ const StakeModal: React.FC<StakeModalProps> = ({ totalStakedAmount, rewardRate }
 
                 {/* <Button variant={"custom"} size={"custom"} className='bg-[#7C35C5] border-none w-[13rem] text-2xl' onClick={() => stakeTokens()}>Stake</Button> */}
 
-                <CustomGradientButton name='Stake' size='lg' className='h-[3rem] w-[10rem] hover:bg-transparent content-font' onClick={stakeTokens}/>
+                <CustomGradientButton name='Stake' size='lg' disabled={isStaking} className='h-[3rem] w-[10rem] hover:bg-transparent content-font' onClick={stakeTokens}/>
 
             </div>
 

@@ -2,10 +2,19 @@
 
 import LiquidityModal from '@/components/modal/LiquidityModal';
 import PositionModal from '@/components/modal/PositionModal';
-import React, { useState } from 'react';
+import { ProtoJumbo } from '@/utils/config/chain';
+import { useRouter } from 'next/navigation';
+import React, { useEffect, useState } from 'react';
+import { useAccount, useChainId, useSwitchChain } from 'wagmi';
 
 
 const Page = (): React.JSX.Element => {
+
+    const {address} = useAccount();
+    // const chainId = getChainId(wagmiConfig);
+    const chainId = useChainId();
+    const router = useRouter();
+    const {switchChainAsync} = useSwitchChain();
 
   const [changePage, setChangePage] = useState<number>(0);
 
@@ -32,6 +41,29 @@ const Page = (): React.JSX.Element => {
   //   run();
 
   // }, [])
+
+    useEffect(() => {
+  
+      if(!address){
+  
+        router?.push("/");
+  
+      }
+  
+      if(chainId !== ProtoJumbo.id){
+  
+        console.log("current chain id is", chainId);
+  
+        // switchChain()
+  
+        switchChainAsync({chainId: ProtoJumbo.id})
+        
+      }
+  
+      console.log("current chain id is", chainId);
+  
+      
+    }, [address, chainId])
 
   return (
     <div className='flex items-center justify-center mt-20 flex-col gap-7 mx-5 mb-40'>
