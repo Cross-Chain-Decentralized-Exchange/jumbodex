@@ -14,3 +14,17 @@ export const formatBalance = (balance: bigint): string => {
 export const successMsg = (msg:string) => toast.success(msg, {duration: 3000});
 
 export const errorMsg = (msg: string) => toast.error(msg, {duration: 3000});
+
+export const warnMsg = (msg: string) => toast(msg, {
+
+    style: {
+
+        background: "#ffe0b2",
+        color: "#7a4f01",
+        fontSize: 15
+
+    },
+    duration: 5000,
+    position: "bottom-right"
+
+})

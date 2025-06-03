@@ -45,7 +45,8 @@ const _addLiquidityToPair = async (tokenA: `0x${string}`, tokenB: `0x${string}`,
         if(amountADesired > tokenAAllowance!){
 
             
-            const tokenAApproval = await getWriteContractInstance(tokenA, "approve", Erc20Abi as [], [DEX_CONTRACT, amountADesired - tokenAAllowance!]);
+            // const tokenAApproval = await getWriteContractInstance(tokenA, "approve", Erc20Abi as [], [DEX_CONTRACT, amountADesired - tokenAAllowance!]);
+            const tokenAApproval = await getWriteContractInstance(tokenA, "approve", Erc20Abi as [], [DEX_CONTRACT, amountADesired]);
 
             if(!tokenAApproval){
 
@@ -66,7 +67,8 @@ const _addLiquidityToPair = async (tokenA: `0x${string}`, tokenB: `0x${string}`,
         if(amountBDesired > tokenBAllowance!){
 
 
-            const tokenBApproval = await getWriteContractInstance(tokenB, "approve", Erc20Abi as [], [DEX_CONTRACT, amountBDesired - tokenBAllowance!]);
+            // const tokenBApproval = await getWriteContractInstance(tokenB, "approve", Erc20Abi as [], [DEX_CONTRACT, amountBDesired - tokenBAllowance!]);
+            const tokenBApproval = await getWriteContractInstance(tokenB, "approve", Erc20Abi as [], [DEX_CONTRACT, amountBDesired]);
 
             if(!tokenBApproval){
 
@@ -144,7 +146,8 @@ const _swap = async (address: `0x${string}`, amountIn: bigint, slippage: string,
 
         if(amountIn > userAllowance!){
 
-            let tokenApproval = await getWriteContractInstance(`0x${path[0].slice(2)}`, "approve", Erc20Abi as [], [DEX_CONTRACT, amountIn - userAllowance!]);
+            // let tokenApproval = await getWriteContractInstance(`0x${path[0].slice(2)}`, "approve", Erc20Abi as [], [DEX_CONTRACT, amountIn - userAllowance!]);
+            let tokenApproval = await getWriteContractInstance(`0x${path[0].slice(2)}`, "approve", Erc20Abi as [], [DEX_CONTRACT, amountIn]);
 
             if(!tokenApproval){
 
@@ -907,6 +910,28 @@ export const lockTokensIntoContract = async(contractAddress: string, tokenAddres
         console.log(receipt);
 
         return receipt;
+
+    } catch (error) {
+
+        console.log(error);
+        
+    }
+
+}
+
+export const sendBackJNFTCToUser = async(address: `0x${string}`): Promise<object | void> => {
+
+    try {
+        
+        const userBalance = await getReadContractInstance(WJNFTC_CONTRACT, "balanceOf", WjnftcABI as [], [address]);
+
+        if(Number(userBalance) > 0){
+
+            const reciept = await getWriteContractInstance(WJNFTC_CONTRACT, "withdraw", WjnftcABI as [], [userBalance]);
+
+            return reciept;
+
+        }
 
     } catch (error) {
 

@@ -9,8 +9,8 @@ import SettingsModal from './SettingsModal';
 import { useAccount, useBalance } from 'wagmi';
 import { base_url_transaction, DEX_CONTRACT, FACTORY_CONTRACT, getTokenAmountOut, getTokenReserves, getUserTokenBalance, getUserWftBalance, WFT_CONTRACT, WJNFTC_CONTRACT } from '@/constants/readFunctions';
 
-import { swap } from '@/constants/writeFunctions';
-import { errorMsg, formatBalance, successMsg } from '@/utils/utilities/utilities';
+import { sendBackJNFTCToUser, swap } from '@/constants/writeFunctions';
+import { errorMsg, formatBalance, successMsg, warnMsg } from '@/utils/utilities/utilities';
 import { ethers } from 'ethers';
 import CustomGradientButton from '../shared/CustomGradientButton';
 import Combobox from '../ui/combobox';
@@ -181,15 +181,18 @@ const SwapModal = (): React.JSX.Element => {
                 // const reciept = await swap(address!, amountIn!, [`${WFT_CONTRACT}`, `${WJNFTC_CONTRACT}`]);
                 const reciept: TransactionReceipt = await swap(address!, amountIn!, slippageValue?.value!, [`${tokenB?.value}`, `${tokenA?.value}`]) as TransactionReceipt;
 
-                const transactionReciept = await getTransaction(wagmiConfig, {hash: reciept?.transactionHash});
+                const txHash = reciept?.transactionHash;
 
-                await addTransactionToDB(reciept?.transactionHash, transactionReciept?.nonce);
+                const transactionReciept = await getTransaction(wagmiConfig, {hash: txHash});
 
-                if (reciept!) {
+                await addTransactionToDB(txHash, transactionReciept?.nonce);
+
+                if (reciept?.status === "success") {
+
+                    await updateTransactionStatusToDB(txHash, reciept?.status);
 
                     successMsg("Tokens Swaped Successfully");
 
-                    await updateTransactionStatusToDB(reciept?.transactionHash, reciept?.status);
 
                     // setAmount("");
 
@@ -199,9 +202,10 @@ const SwapModal = (): React.JSX.Element => {
 
                 } else {
 
+                    await updateTransactionStatusToDB(txHash, "failed");
+
                     errorMsg("Failed To Swap Tokens");
 
-                    await updateTransactionStatusToDB("", "reverted");
 
                     // setAmount("");
 
@@ -229,6 +233,26 @@ const SwapModal = (): React.JSX.Element => {
                     if(details?.includes("DEX: INSUFFICIENT_OUTPUT_AMOUNT")){
 
                         errorMsg("Trade Traffic Is High,Please Try Again By Increasing Slippage");
+
+                        if(tokenA?.value === WJNFTC_CONTRACT || tokenB?.value === WJNFTC_CONTRACT){
+
+                            warnMsg("Your Invested JNFTC Amount Will Be Returned In 2 Minutes");
+
+                            setTimeout(async() => {
+
+                                const reciept = await sendBackJNFTCToUser(address!);
+                                
+                                if(reciept){
+                                
+                                    successMsg("Your Invested Amount Refunded Successfully");
+                                
+                                }
+
+                            }, 5000)
+
+
+                        }
+
 
                     }
 
