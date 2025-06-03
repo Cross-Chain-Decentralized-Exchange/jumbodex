@@ -109,7 +109,7 @@ const PositionModal = (): React.JSX.Element => {
 
       console.log(lpTokenBalance);
 
-      setLpTokenBalance(formatBalance(lpTokenBalance!));
+      setLpTokenBalance(ethers.formatUnits(lpTokenBalance!, 18));
 
     } catch (error) {
 
@@ -129,8 +129,8 @@ const PositionModal = (): React.JSX.Element => {
 
         const [tokenA, tokenB] = reserves as [bigint , bigint];
 
-       setTokenAInvestment(formatBalance(tokenA));
-       setTokenBInvestment(formatBalance(tokenB));
+       setTokenAInvestment(ethers.formatUnits(tokenA, 18));
+       setTokenBInvestment(ethers.formatUnits(tokenB, 18));
       
     } catch (error) {
 
@@ -214,7 +214,7 @@ const PositionModal = (): React.JSX.Element => {
       
       <div className='flex justify-start w-full mb-4'>
 
-         <Combobox selectedToken={selectedPair} setSelectedToken={setSelectedPair} tokenData={userPairConfig!}/>
+         <Combobox selectedItem={selectedPair} setSelectedItem={setSelectedPair} itemData={userPairConfig!} placeholder='Pair'/>
 
       </div>
 

@@ -22,7 +22,7 @@ import { ComboboxProps } from "@/types/types"
 
 
 
-const Combobox: React.FC<ComboboxProps> = ({tokenData, selectedToken, setSelectedToken}): React.JSX.Element => {
+const Combobox: React.FC<ComboboxProps> = ({itemData, selectedItem, setSelectedItem, placeholder}): React.JSX.Element => {
 
   const [open, setOpen] = React.useState(false)
 //   const [value, setValue] = React.useState("")
@@ -36,34 +36,34 @@ const Combobox: React.FC<ComboboxProps> = ({tokenData, selectedToken, setSelecte
           aria-expanded={open}
           className="w-[100px] justify-between bg-transparent text-[#e7e1e1]"
         >
-          {selectedToken
-            ? tokenData.find((token) => token?.value === selectedToken?.value)?.label
-            : "Select Token"}
+          {selectedItem
+            ? itemData.find((item) => item?.value === selectedItem?.value)?.label
+            : `Select ${placeholder}`}
           <ChevronsUpDown className="opacity-50" />
         </Button>
       </PopoverTrigger>
       <PopoverContent className="w-[100px] p-0">
         <Command>
-          <CommandInput placeholder="Search Token..." />
+          <CommandInput placeholder={`Search ${placeholder}...`} />
           <CommandList>
-            <CommandEmpty>No Token found.</CommandEmpty>
+            <CommandEmpty>{`No ${placeholder} found.`}</CommandEmpty>
             <CommandGroup>
-              {tokenData?.map((token) => (
+              {itemData?.map((item) => (
                 <CommandItem
-                    key={token?.value}
+                    key={item?.value}
                     onSelect={(label) => {
-                    const selected = tokenData?.find(t => t?.label?.toLowerCase() === label.toLowerCase())
+                    const selected = itemData?.find(t => t?.label?.toLowerCase() === label.toLowerCase())
                     if (selected) {
-                    setSelectedToken({label: token.label, value: selected.value})
+                    setSelectedItem({label: item.label, value: selected.value})
                     }
                     setOpen(false)
                 }}
                 >
-                  {token?.label}
+                  {item?.label}
                   <Check
                     className={cn(
                       "ml-auto",
-                      selectedToken?.value === token.value ? "opacity-100" : "opacity-0"
+                      selectedItem?.value === item.value ? "opacity-100" : "opacity-0"
                     )}
                   />
                 </CommandItem>

@@ -7,7 +7,7 @@ import Image from 'next/image';
 import { Input } from '../ui/input';
 import SettingsModal from './SettingsModal';
 import { useAccount, useBalance } from 'wagmi';
-import { getTokenAmountOut, getTokenReserves, getUserTokenBalance, getUserWftBalance, WFT_CONTRACT, WJNFTC_CONTRACT } from '@/constants/readFunctions';
+import { base_url_transaction, DEX_CONTRACT, FACTORY_CONTRACT, getTokenAmountOut, getTokenReserves, getUserTokenBalance, getUserWftBalance, WFT_CONTRACT, WJNFTC_CONTRACT } from '@/constants/readFunctions';
 
 import { swap } from '@/constants/writeFunctions';
 import { errorMsg, formatBalance, successMsg } from '@/utils/utilities/utilities';
@@ -17,6 +17,16 @@ import Combobox from '../ui/combobox';
 import { swapConfig } from '@/utils/config/swapConfig';
 import { GiSettingsKnobs } from "react-icons/gi";
 import { Button } from '../ui/button';
+import { estimateGas } from 'wagmi/actions';
+import wagmiConfig from '@/utils/config/wagmiConfig';
+import { CallExecutionError, encodeFunctionData, ExecutionRevertedError } from 'viem';
+import { DexABI } from '@/utils/config/ABIs/dex.abi';
+import { SlippageConfig } from '@/utils/config/slippageConfig';
+import { getWriteContractInstance } from '@/utils/utilities/getWriteContractInstance';
+import { Erc20Abi } from '@/utils/config/ABIs/erc20.abi';
+import axios from 'axios';
+import { type TransactionReceipt } from 'viem';
+import {getTransaction} from "wagmi/actions";
 
 
 
@@ -41,9 +51,63 @@ const SwapModal = (): React.JSX.Element => {
     const [tokenBBalance, setTokenBBalance] = useState<string>("");
     
     const [showSlippage, setShowSlippage] = useState<boolean>(false);
-    const [slippageValue, setSlippageValue] = useState<string>("0.10%");
+    const [slippageValue, setSlippageValue] = useState<{label: string, value: string} | null>({label: "0.1%", value: "0.1"});
 
     const [isSwapping , setIsSwapping] = useState<boolean>(false);
+    const [estimatedGas, setEstimatedGas] = useState<string>("");
+    const [isNativeToken , setIsNativeToken] = useState<boolean>(false);
+
+
+    const addTransactionToDB = async(transactionHash: string , nonce: number): Promise<void> => {
+
+        try {
+
+            let url: string = `${base_url_transaction}/transactions`
+
+            let body = {
+
+                    transactionHash: transactionHash,
+                    nonce: nonce,
+                    amount: amountOut,
+
+            }
+
+            const response = await axios.post(url, body);
+
+            console.log("The repsonse getting ƒrom add transaction is", response?.data);
+
+            
+        } catch (error) {
+
+            console.log(error);
+            
+        }
+
+    }
+
+    const updateTransactionStatusToDB = async(transactionHash: string , status: string): Promise<void> => {
+
+        try {
+            
+            let url: string =  `${base_url_transaction}/transactions/update`;
+
+            let body = {
+
+                transactionHash: transactionHash,
+                status: status 
+
+            }
+            const response = await axios.put(url, body);
+
+            console.log("The response getting from update transaction is", response?.data);
+
+        } catch (error) {
+
+            console.log(error);
+            
+        }
+
+    }
 
     const swapTokens = async (): Promise<void> => {
 
@@ -72,26 +136,42 @@ const SwapModal = (): React.JSX.Element => {
 
                 // const reciept = await swap(address!, amountIn!, [WJNFTC_CONTRACT, USDT_CONTRACT]);
                 // const reciept = await swap(address!, amountIn!, [WJNFTC_CONTRACT, WFT_CONTRACT]);
-                const reciept = await swap(address!, amountIn!, slippageValue, [tokenA?.value, tokenB?.value!]);
+                const reciept: TransactionReceipt = await swap(address!, amountIn!, slippageValue?.value!, [tokenA?.value, tokenB?.value!]) as TransactionReceipt;
 
-                if (reciept!) {
+                const txHash = reciept?.transactionHash;
+
+                const transactionReciept = await getTransaction(wagmiConfig, {hash: txHash});
+
+                await addTransactionToDB(txHash, transactionReciept?.nonce);
+
+
+                if (reciept?.status === "success") {
+
+                    await updateTransactionStatusToDB(txHash, reciept?.status);
 
                     successMsg("Tokens Swaped Successfully");
 
-                    setAmount("");
 
-                    setTokenA(null);
-                    setTokenB(null);
-                    setSlippageValue("0.1%")
+                    // setAmount("");
+
+                    // setTokenA(null);
+                    // setTokenB(null);
+                    // setSlippageValue("0.1%")
 
                 } else {
 
-                    errorMsg("Failed To Swap Tokens");
-                    setAmount("");
+                    await updateTransactionStatusToDB(txHash, "failed");
 
-                    setTokenA(null);
-                    setTokenB(null);
-                    setSlippageValue("0.1%");
+                    errorMsg("Failed To Swap Tokens");
+
+
+
+                    
+                    // setAmount("");
+
+                    // setTokenA(null);
+                    // setTokenB(null);
+                    // setSlippageValue("0.1%");
 
                 }
 
@@ -99,25 +179,35 @@ const SwapModal = (): React.JSX.Element => {
 
                 // const reciept = await swap(address!, amountIn!, [`${USDT_CONTRACT}`, `${WJNFTC_CONTRACT}`]);
                 // const reciept = await swap(address!, amountIn!, [`${WFT_CONTRACT}`, `${WJNFTC_CONTRACT}`]);
-                const reciept = await swap(address!, amountIn!, slippageValue, [`${tokenB?.value}`, `${tokenA?.value}`]);
+                const reciept: TransactionReceipt = await swap(address!, amountIn!, slippageValue?.value!, [`${tokenB?.value}`, `${tokenA?.value}`]) as TransactionReceipt;
+
+                const transactionReciept = await getTransaction(wagmiConfig, {hash: reciept?.transactionHash});
+
+                await addTransactionToDB(reciept?.transactionHash, transactionReciept?.nonce);
 
                 if (reciept!) {
 
                     successMsg("Tokens Swaped Successfully");
-                    setAmount("");
 
-                    setTokenA(null);
-                    setTokenB(null);
-                    setSlippageValue("0.1%");
+                    await updateTransactionStatusToDB(reciept?.transactionHash, reciept?.status);
+
+                    // setAmount("");
+
+                    // setTokenA(null);
+                    // setTokenB(null);
+                    // setSlippageValue("0.1%");
 
                 } else {
 
                     errorMsg("Failed To Swap Tokens");
-                    setAmount("");
 
-                    setTokenA(null);
-                    setTokenB(null);
-                    setSlippageValue("0.1%")
+                    await updateTransactionStatusToDB("", "reverted");
+
+                    // setAmount("");
+
+                    // setTokenA(null);
+                    // setTokenB(null);
+                    // setSlippageValue("0.1%")
 
                 }
 
@@ -129,9 +219,30 @@ const SwapModal = (): React.JSX.Element => {
 
             console.log(error);
 
+            if(error instanceof CallExecutionError){
+
+                const cause = error?.cause;
+                if(cause instanceof ExecutionRevertedError){
+
+                    const details = cause?.details;
+
+                    if(details?.includes("DEX: INSUFFICIENT_OUTPUT_AMOUNT")){
+
+                        errorMsg("Trade Traffic Is High,Please Try Again By Increasing Slippage");
+
+                    }
+
+                }
+
+            }
+
         } finally{
 
             setIsSwapping(false);
+            setAmount("");
+            setTokenA(null);
+            setTokenB(null);
+            setSlippageValue({label: "0.1%", value: "0.1"})
 
         }
 
@@ -185,7 +296,8 @@ const SwapModal = (): React.JSX.Element => {
                     // const reserves = await getTokenReserves(`0x${tokenA?.label === "JNFTC" ? WJNFTC_CONTRACT.slice(2) : `${tokenA?.value.slice(2)}`}`, `0x${tokenB?.label === "JNFTC" ? WJNFTC_CONTRACT?.slice(2) : tokenB?.value.slice(2)}`);
 
                     const amountOutMin = await getTokenAmountOut(amountIn, reserves[0], reserves[1]);
-                    const amountOut: bigint = BigInt((Number(amountOutMin) - (Number(amountOutMin) * Number(slippageValue?.replace("%",""))/100)));
+                    // const amountOut: bigint = BigInt((Number(amountOutMin) - (Number(amountOutMin) * Number(slippageValue?.replace("%",""))/100)));
+                    const amountOut: bigint = BigInt((Number(amountOutMin) - (Number(amountOutMin) * Number(slippageValue?.value)/100)));
 
 
                     console.log(amountOut);
@@ -202,7 +314,8 @@ const SwapModal = (): React.JSX.Element => {
 
                     const amountOutMin = await getTokenAmountOut(amountIn, reserves[0], reserves[1]);
 
-                    const amountOut: bigint = BigInt((Number(amountOutMin) - (Number(amountOutMin) * Number(slippageValue?.replace("%",""))/100)));
+                    // const amountOut: bigint = BigInt((Number(amountOutMin) - (Number(amountOutMin) * Number(slippageValue?.replace("%",""))/100)));
+                    const amountOut: bigint = BigInt((Number(amountOutMin) - (Number(amountOutMin) * Number(slippageValue?.value)/100)));
 
                     console.log(amountOut);
 
@@ -224,10 +337,71 @@ const SwapModal = (): React.JSX.Element => {
 
         }
 
+        // const calculateEstimateGas = async(): Promise<void> => {
+
+        //     try {
+
+        //         const amountIn = ethers.parseUnits(amount?.toString(), 18);
+
+        //         // const tokenApproval = await getWriteContractInstance(`0x${tokenA?.value.slice(2)}` , "approve", Erc20Abi as [], [DEX_CONTRACT, amountIn]);
+                
+        //         const estimatedGas =  await estimateGas(wagmiConfig, {
+
+        //             to: DEX_CONTRACT,
+        //             data: encodeFunctionData({abi: DexABI , functionName: "swapExactTokensForTokens", args:[amountIn, amountOut, [tokenA?.value, tokenB?.value], address, Math.floor(Date.now() / 1000) + 180 , FACTORY_CONTRACT]})
+
+        //         })
+
+        //         console.log("The estimated gas we are getting is", estimatedGas);
+
+        //         setEstimatedGas(estimatedGas?.toString());
+
+        //     } catch (error) {
+
+        //         console.log(error);
+                
+        //     }
+
+        // }
+
+        const checkIsNative = async(): Promise<void> => {
+
+            try {
+
+                if(tokenChange){
+
+                    const tokenObj = swapConfig?.find((token) => token?.value === tokenA?.value);
+                    
+                    setIsNativeToken(tokenObj?.isNative!);
+
+                }else{
+
+                    const tokenObj = swapConfig?.find((token) => token?.value === tokenB?.value);
+
+                    setIsNativeToken(tokenObj?.isNative!);
+
+                }
+                
+
+
+            } catch (error) {
+
+                console.log(error);
+                
+            }
+
+        }
+
         calculateAmountOut();
+
+        // calculateEstimateGas();
+
+        checkIsNative();
 
 
     }, [amount, tokenChange, tokenA, tokenB, slippageValue])
+
+    
 
     return (
         <div className="relative min-h-[37rem] max-w-[35rem] w-full rounded-2xl flex items-center justify-center gap-5 flex-col px-6 py-4 shadow-custom">
@@ -270,9 +444,9 @@ const SwapModal = (): React.JSX.Element => {
 
                         tokenChange ?
 
-                            <Combobox tokenData={swapConfig} selectedToken={tokenB} setSelectedToken={setTokenB} />
+                            <Combobox itemData={swapConfig} selectedItem={tokenB} setSelectedItem={setTokenB} placeholder='Token'/>
                             :
-                            <Combobox tokenData={swapConfig} selectedToken={tokenA} setSelectedToken={setTokenA} />
+                            <Combobox itemData={swapConfig} selectedItem={tokenA} setSelectedItem={setTokenA} placeholder='Token'/>
                     }
 
                     <Input
@@ -339,11 +513,11 @@ const SwapModal = (): React.JSX.Element => {
                     {
                         tokenChange ?
 
-                            <Combobox tokenData={swapConfig} selectedToken={tokenA} setSelectedToken={setTokenA} />
+                            <Combobox itemData={swapConfig} selectedItem={tokenA} setSelectedItem={setTokenA} placeholder='Token'/>
 
                             :
 
-                            <Combobox tokenData={swapConfig} selectedToken={tokenB} setSelectedToken={setTokenB} />
+                            <Combobox itemData={swapConfig} selectedItem={tokenB} setSelectedItem={setTokenB} placeholder='Token'/>
 
                     }
                     <Input
@@ -386,7 +560,7 @@ const SwapModal = (): React.JSX.Element => {
 
                     <div className='flex items-center justify-between gap-2'>
 
-                        <span className='text-[#e7e1e1] text-lg font-semibold'>{slippageValue ?? "0.1%"}</span>
+                        <span className='text-[#e7e1e1] text-lg font-semibold'>{slippageValue?.label ?? "0.1%"}</span>
                         <span><FaAngleDown className={`text-[#e7e1e1] cursor-pointer ${showSlippage ? "transition transform duration-150 ease-in rotate-180" : "transition transform ease-out duration-300 rotate-0"}`} size={20} onClick={() => setShowSlippage(!showSlippage)} /></span>
 
                     </div>
@@ -397,14 +571,21 @@ const SwapModal = (): React.JSX.Element => {
 
                     showSlippage &&
 
-                    (<div className='flex justify-start flex-row gap-2 w-full'>
+                    // (<div className='flex justify-start flex-row gap-2 w-full'>
 
 
-                        <Button variant={"custom2"} size={"custom2"} className='text-[#e7e1e1] font-bold' onClick={() => setSlippageValue("0.10%")}>0.10%</Button>
-                        <Button variant={"custom2"} size={"custom2"} className='text-[#e7e1e1] font-bold' onClick={() => setSlippageValue("0.50%")}>0.50%</Button>
-                        <Button variant={"custom2"} size={"custom2"} className='text-[#e7e1e1] font-bold' onClick={() => setSlippageValue("1.00%")}>1.00%</Button>
+                    //     <Button variant={"custom2"} size={"custom2"} className='text-[#e7e1e1] font-bold' onClick={() => setSlippageValue("0.10%")}>0.10%</Button>
+                    //     <Button variant={"custom2"} size={"custom2"} className='text-[#e7e1e1] font-bold' onClick={() => setSlippageValue("0.50%")}>0.50%</Button>
+                    //     <Button variant={"custom2"} size={"custom2"} className='text-[#e7e1e1] font-bold' onClick={() => setSlippageValue("1.00%")}>1.00%</Button>
 
-                    </div>)
+                    // </div>)
+
+                    <div className='flex justify-start w-full'>
+
+                        <Combobox selectedItem={slippageValue} setSelectedItem={setSlippageValue} placeholder='Slippage' itemData={SlippageConfig}/>
+
+                    </div>
+
 
                 }
 
@@ -440,6 +621,13 @@ const SwapModal = (): React.JSX.Element => {
                             <span className='text-[#e7e1e1] text-lg font-normal'>{amount && amountOut ? amountOut : "calculating..."} {amount && amountOut && (tokenChange ? tokenA?.label : tokenB?.label)}</span>
 
                         </div>
+
+                        <div className='flex items-center justify-between w-full content-font'>
+
+                            <span className='text-[#e7e1e1] text-lg font-normal'>Estimated Gas</span>
+                            <span className='text-[#e7e1e1] text-lg font-normal'>{amount && amountOut ? estimatedGas : "0"}</span>
+
+                        </div>
                         {/* <div className='flex items-center justify-between w-full content-font'>
 
                             <span className='text-[#e7e1e1] text-lg font-normal'>Network Fee</span>
@@ -460,7 +648,7 @@ const SwapModal = (): React.JSX.Element => {
 
                 {/* <Button variant={"custom"} size={"custom"} className='bg-[#7C35C5] border-none' onClick={swapTokens}>Swap</Button> */}
 
-                <CustomGradientButton name='Cross Chain Swap' size='lg' className='h-[3rem] w-[12rem] hover:bg-transparent content-font' onClick={swapTokens} disabled={isSwapping}/>
+                <CustomGradientButton name={isNativeToken ? 'Swap' : "Cross Chain Swap"} size='lg' className='h-[3rem] w-[12rem] hover:bg-transparent content-font' onClick={swapTokens} disabled={isSwapping}/>
 
             </div>
 

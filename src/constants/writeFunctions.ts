@@ -21,6 +21,7 @@ import {Abi, encodeFunctionData} from "viem";
 
 
 
+
 const _addLiquidityToPair = async (tokenA: `0x${string}`, tokenB: `0x${string}`, amountADesired: bigint, amountBDesired: bigint, amountAMin: bigint, amountBMin: bigint, factoryAddress: `0x${string}`, to: `0x${string}`, deadline: number, contractAddress: `0x${string}`, dexContract: Contract, wjnftc: Contract, usdt: Contract, wft: Contract): Promise<object | void> => {
 
     try {
@@ -104,6 +105,8 @@ const _addLiquidityToPair = async (tokenA: `0x${string}`, tokenB: `0x${string}`,
 
 }
 
+
+//mine
 const _swap = async (address: `0x${string}`, amountIn: bigint, slippage: string,  path: string[], dexContract: Contract, wjnftcOrUsdt: Contract): Promise<object | void> => {
 
     try {
@@ -123,7 +126,8 @@ const _swap = async (address: `0x${string}`, amountIn: bigint, slippage: string,
         // const amountOutMin: bigint = await dexContract?.getAmountOut(amountIn, reserves![0], reserves![1]);
         const amountOutMin = await getReadContractInstance(DEX_CONTRACT, "getAmountOut", DexABI as [], [amountIn, reserves![0], reserves![1]]);
 
-        const amountOut: bigint = BigInt((Number(amountOutMin) - (Number(amountOutMin) * Number(slippage?.replace("%",""))/100)));
+        // const amountOut: bigint = BigInt((Number(amountOutMin) - (Number(amountOutMin) * Number(slippage?.replace("%",""))/100)));
+        const amountOut: bigint = BigInt((Number(amountOutMin) - (Number(amountOutMin) * Number(slippage)/100)));
         // const amountOut: bigint = BigInt((Number(amountOutMin) - (Number(amountOutMin) * 20)/100));
 
         console.log("The amountOut in number is", Number(amountOutMin));
@@ -160,11 +164,14 @@ const _swap = async (address: `0x${string}`, amountIn: bigint, slippage: string,
 
             // const reciept = await dexContract?.swapExactTokensForTokens(amountIn, amountOut, path, address, Math.floor(Date.now() / 1000) + 120, FACTORY_CONTRACT);
             // const reciept = await getWriteContractInstance(DEX_CONTRACT, "swapExactTokensForTokens", DexABI as [], [amountIn, amountOut, path, address, Math.floor(Date.now() / 1000) + 120, FACTORY_CONTRACT]);
-            const reciept = await getWriteContractInstance(DEX_CONTRACT, "swapExactTokensForTokens", DexABI as [], [amountIn, 0, path, address, Math.floor(Date.now() / 1000) + 120, FACTORY_CONTRACT]);
+            const reciept = await getWriteContractInstance(DEX_CONTRACT, "swapExactTokensForTokens", DexABI as [], [amountIn, amountOut, path, address, Math.floor(Date.now() / 1000) + 120, FACTORY_CONTRACT]);
+
 
             // await reciept?.wait();
 
-            if (path[1] === WJNFTC_CONTRACT) {
+            if(reciept){
+
+                if (path[1] === WJNFTC_CONTRACT) {
 
                 // const receipt = await _convertWjnftcAndSend(wjnftc!, address);
                 const receipt = await _convertWjnftcAndSend(address);
@@ -203,6 +210,10 @@ const _swap = async (address: `0x${string}`, amountIn: bigint, slippage: string,
 
                     }
             }
+
+            }
+
+        
 
 
         // } else {
@@ -314,11 +325,120 @@ const _swap = async (address: `0x${string}`, amountIn: bigint, slippage: string,
 
     } catch (error) {
 
-        console.log(error);
+        throw error;
+
+        // throw new Error(error || JSON.stringify(error));
 
     }
 
 }
+
+
+// const _swap = async (
+//   address: `0x${string}`,
+//   amountIn: bigint,
+//   slippage: string,
+//   path: string[],
+//   dexContract: Contract,
+//   wjnftcOrUsdt: Contract
+// ): Promise<object | void> => {
+//   try {
+//     // 1. Get reserves
+//     const reserves = await getReadContractInstance(
+//       DEX_CONTRACT,
+//       "getMyReserve",
+//       DexABI as [],
+//       [FACTORY_CONTRACT, path[0], path[1]]
+//     );
+//     if (!reserves) throw new Error("Could not fetch reserves");
+
+//     // 2. Get amountOutMin using real-time reserves
+//     const amountOutMin = await getReadContractInstance(
+//       DEX_CONTRACT,
+//       "getAmountOut",
+//       DexABI as [],
+//       [amountIn, reserves[0], reserves[1]]
+//     );
+
+//     const slippagePct = Number(slippage.replace("%", "")) / 100;
+//     const amountOut = BigInt(
+//       Math.floor(Number(amountOutMin) * (1 - slippagePct))
+//     );
+
+//     console.log("Slippage-adjusted amountOut:", amountOut);
+
+//     // 3. Check allowance
+//     const tokenIn: `0x${string}` = `0x${path[0].slice(2)}`;
+//     const allowance = await getReadContractInstance(
+//       tokenIn,
+//       "allowance",
+//       Erc20Abi as [],
+//       [OWNER_ADDRESS, DEX_CONTRACT]
+//     );
+
+//     // 4. Approve if necessary
+//     if (amountIn > allowance!) {
+//       const approvalTx = await getWriteContractInstance(
+//         tokenIn,
+//         "approve",
+//         Erc20Abi as [],
+//         [DEX_CONTRACT, amountIn]
+//       );
+//       if (!approvalTx) {
+//         errorMsg("Approval transaction failed");
+//         return;
+//       }
+//     }
+
+//     // 5. Perform swap
+//     const receipt = await getWriteContractInstance(
+//       DEX_CONTRACT,
+//       "swapExactTokensForTokens",
+//       DexABI as [],
+//       [
+//         amountIn,
+//         amountOut,
+//         // 0,
+//         path,
+//         address,
+//         Math.floor(Date.now() / 1000) + 180, // 3 min deadline
+//         FACTORY_CONTRACT,
+//       ]
+//     );
+
+//     if (!receipt) throw new Error("Swap transaction failed");
+
+//     // 6. Post-swap logic (convert or burn)
+//     const outToken = path[1];
+//     const target = swapConfig?.find((t) => t.value === outToken);
+
+//     if (outToken === WJNFTC_CONTRACT) {
+//       await _convertWjnftcAndSend(address)!;
+//       return receipt;
+//     }
+
+//     if (target?.isNative) {
+//       return receipt;
+//     }
+
+//     // Otherwise, call bridge burn API
+//     const response = await axios.post(`${base_url}/api/v1/jumbobridge/burn`, {
+//       wrappedToken: outToken,
+//       amount: amountOut.toString(),
+//       destination: address,
+//       targetChainId: target?.chainId,
+//     });
+
+//     console.log("Bridge Burn Response:", response.data);
+//     return receipt;
+//   } catch (error: any) {
+//     console.error("Swap failed:", error.message || error);
+//     errorMsg(error.message || "Unexpected error during swap.");
+//   }
+// };
+
+
+
 
 
 // const _giveApproval = async(approvalGiver: Contract, approvalReciever: `0x${string}`, amountIn: bigint): Promise<any> => {
@@ -360,6 +480,9 @@ const _swap = async (address: `0x${string}`, amountIn: bigint, slippage: string,
 // }
 
 // const _convertWjnftcAndSend = async (wjnftc: Contract, address: `0x${string}`): Promise<void | null | object> => {
+
+
+
 const _convertWjnftcAndSend = async (address: `0x${string}`): Promise<void | null | object> => {
 
     try {
@@ -659,6 +782,8 @@ export const swap = async (address: `0x${string}`, amountIn: bigint, slippage: s
     } catch (error) {
 
         console.log(error);
+
+        throw error;
 
     }
 

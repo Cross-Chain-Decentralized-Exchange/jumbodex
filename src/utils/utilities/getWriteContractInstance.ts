@@ -2,6 +2,7 @@ import {writeContract, waitForTransactionReceipt} from "wagmi/actions";
 import wagmiConfig from "../config/wagmiConfig";
 
 
+
 export const getWriteContractInstance = async(contractAddress: `0x${string}`, functionName: string, abi: [], args?: any[], value?: bigint, gas?: bigint) => {
 
     try {
@@ -30,6 +31,7 @@ export const getWriteContractInstance = async(contractAddress: `0x${string}`, fu
     } catch (error) {
 
         console.log(error);
+        throw error;
         
     }
 

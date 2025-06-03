@@ -33,7 +33,7 @@ export const swapConfig: SwapConfigProps[] = [
     {
 
         label: "JNFTCT",
-        value: "0x15D54893E115C27C2Af8698B7FB152cf1fbda033",
+        value: "0xb21147D0430685AebdFCee43b4a984373d72aE3F",
         isNative: true,
         chainId: 234
 
@@ -41,7 +41,7 @@ export const swapConfig: SwapConfigProps[] = [
     {
 
         label: "USDTT",
-        value: "0x16805D64D241B569CCdB6735928A347635836f3a",
+        value: "0x9d48b5BCB036A938118d6b404962440d32d72384",
         isNative: true,
         chainId: 234
 

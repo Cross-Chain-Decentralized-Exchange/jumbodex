@@ -25,11 +25,14 @@ export const WUSDT_CONTRACT: `0x${string}` = "0xF121f1eC2A12726FbF1b4f72aF398520
 export const WJNFTC_CONTRACT: `0x${string}` = "0xFFC8a880430c7d91f0733eBE697D554d07795895";
 export const FACTORY_CONTRACT: `0x${string}` = "0x7cd322bE0a8abF8534d64d923bb3E660A087c30e";
 export const DEX_CONTRACT: `0x${string}` = "0xD19625600695bE335E598DB6eD82fC7A2677d804";
+// export const DEX_CONTRACT: `0x${string}` = "0xAE4abDff1828e364966F80A59CEFebFA509Dd418";
 export const WFT_CONTRACT: `0x${string}` = "0xf4a69c51fA4842D4A5B98C2dD505D8AF2BcdbB2A";
 
 export const OWNER_ADDRESS: `0x${string}`= "0xF95dBc34324327F189Bfb567d6FC7aC923bCeaf8";
 
 export const base_url: string = process.env.NEXT_PUBLIC_BASE_URL ?? "";
+
+export const base_url_transaction: string = process.env.NEXT_PUBLIC_BASE_TRANSACTION_URL ?? "";
 
 
 export const getContractInstance = async(contractAddress: `0x${string}`, abi:[]) => {

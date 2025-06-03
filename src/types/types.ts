@@ -101,9 +101,10 @@ export interface GradientButtonProps {
 
 export interface ComboboxProps{
 
-    tokenData: SwapConfigProps[] | LiquidityConfigProps[] | PairConfigProps[] | CrossChainConfigProps[] | [{label: string, value: string}];
-    selectedToken: {label: string, value: string} | null;
-    setSelectedToken: React.Dispatch<React.SetStateAction<{label: string, value: string} | null>>;
+    itemData: SwapConfigProps[] | LiquidityConfigProps[] | PairConfigProps[] | CrossChainConfigProps[] | [{label: string, value: string}];
+    selectedItem: {label: string, value: string} | null;
+    setSelectedItem: React.Dispatch<React.SetStateAction<{label: string, value: string} | null>>;
+    placeholder: string;
 
 }
 
@@ -130,6 +131,13 @@ export interface PairConfigProps{
 
     label: string;
     value: string;
+}
+
+export  interface SlippageConfigProps{
+
+    label: string,
+    value: string
+
 }
 
 export interface CrossChainConfigProps{

@@ -183,7 +183,7 @@ const LiquidityModal = (): React.JSX.Element => {
                 <div className='flex items-center justify-between w-full p-6 content-font'>
 
                     {/* <span className='text-2xl text-[#e7e1e1] font-semibold'>JNFTC</span> */}
-                    <Combobox tokenData={liquidityConfig} selectedToken={tokenA} setSelectedToken={setTokenA}/>
+                    <Combobox itemData={liquidityConfig} selectedItem={tokenA} setSelectedItem={setTokenA} placeholder='Token'/>
 
                     <div>
                         <span className='text-2xl text-[#e7e1e1] font-medium'>Balance: </span>
@@ -217,7 +217,7 @@ const LiquidityModal = (): React.JSX.Element => {
                     {/* <span className='text-2xl text-[#e7e1e1] font-semibold'>USDT</span> */}
                     {/* <span className='text-2xl text-[#e7e1e1] font-semibold'>WFT</span> */}
 
-                    <Combobox tokenData={liquidityConfig} selectedToken={tokenB} setSelectedToken={setTokenB}/>
+                    <Combobox itemData={liquidityConfig} selectedItem={tokenB} setSelectedItem={setTokenB} placeholder='Token'/>
 
                     <div>
 

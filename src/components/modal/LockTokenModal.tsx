@@ -185,7 +185,7 @@ const LockTokenModal = (): React.JSX.Element => {
 
                 <span className='text-[#e7e1e1] text-2xl'>{chainSpecificUserTokenBalance !== "" ? selectedToken?.label : "Token Balance"}: {chainSpecificUserTokenBalance ? chainSpecificUserTokenBalance : "No Token"}</span>
 
-                <Combobox selectedToken={selectedChain} setSelectedToken={setSelectedChain} tokenData={crossChainConfig} />
+                <Combobox selectedItem={selectedChain} setSelectedItem={setSelectedChain} itemData={crossChainConfig} placeholder='Chain'/>
 
             </div>
 
@@ -199,7 +199,7 @@ const LockTokenModal = (): React.JSX.Element => {
                 <div className='flex items-center justify-between w-full'>
 
 
-                    <Combobox selectedToken={selectedToken} setSelectedToken={setSelectedToken} tokenData={selectedChainConfig?.tokenList!} />
+                    <Combobox selectedItem={selectedToken} setSelectedItem={setSelectedToken} itemData={selectedChainConfig?.tokenList!} placeholder='Token'/>
 
                 </div>
 
