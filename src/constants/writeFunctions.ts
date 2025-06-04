@@ -147,7 +147,7 @@ const _swap = async (address: `0x${string}`, amountIn: bigint, slippage: string,
         if(amountIn > userAllowance!){
 
             // let tokenApproval = await getWriteContractInstance(`0x${path[0].slice(2)}`, "approve", Erc20Abi as [], [DEX_CONTRACT, amountIn - userAllowance!]);
-            let tokenApproval = await getWriteContractInstance(`0x${path[0].slice(2)}`, "approve", Erc20Abi as [], [DEX_CONTRACT, amountIn]);
+            const tokenApproval = await getWriteContractInstance(`0x${path[0].slice(2)}`, "approve", Erc20Abi as [], [DEX_CONTRACT, amountIn]);
 
             if(!tokenApproval){
 

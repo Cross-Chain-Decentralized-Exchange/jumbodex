@@ -67,7 +67,9 @@ const LockTokenModal = (): React.JSX.Element => {
 
             console.log("the amount we are getting is", amount);
 
-            const reciept = await lockTokensIntoContract(selectedChainConfig?.contractAddress, selectedToken?.value!, amount, address!);
+            if(selectedToken?.value && address){
+
+            const reciept = await lockTokensIntoContract(selectedChainConfig?.contractAddress, selectedToken?.value, amount, address);
 
             if (reciept!) {
 
@@ -86,6 +88,8 @@ const LockTokenModal = (): React.JSX.Element => {
                 // switchChain({chainId: 234});
 
             }
+
+        }
 
         } catch (error) {
 
@@ -109,7 +113,10 @@ const LockTokenModal = (): React.JSX.Element => {
 
         try {
 
-            const userTokenBalance = await getUserTokenBalance(address!, selectedToken?.value!);
+            if(address && selectedToken?.value){
+
+
+            const userTokenBalance = await getUserTokenBalance(address, selectedToken?.value);
 
             const selectedTokenObj = selectedChainConfig?.tokenList?.find((token) => token?.value?.toLocaleLowerCase() === selectedToken?.value?.toLocaleLowerCase());
 
@@ -124,6 +131,8 @@ const LockTokenModal = (): React.JSX.Element => {
             const balance = userBalance?.toString()?.slice(0, userBalance?.toString().indexOf(".") + 6)
 
             setChainSpecificUserTokenBalance(balance);
+
+            }
 
 
         } catch (error) {
@@ -154,7 +163,12 @@ const LockTokenModal = (): React.JSX.Element => {
 
             const chain = chains?.find((chain) => chain.id === Number(chainWeGot?.chainId));
 
-            switchChain({ chainId: chain?.id! });
+            if(chain){
+
+                switchChain({ chainId: chain?.id });
+
+            }
+
 
 
         }

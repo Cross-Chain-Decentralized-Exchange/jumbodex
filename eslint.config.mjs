@@ -10,6 +10,11 @@ const compat = new FlatCompat({
 });
 
 const eslintConfig = [
+
+    {
+    ignores: ["node_modules/", ".next/", "build/"], 
+  },
+
   ...compat.extends("next/core-web-vitals", "next/typescript"),
 
   {
@@ -18,7 +23,10 @@ const eslintConfig = [
       "@typescript-eslint/no-unused-vars": "off", 
       "@typescript-eslint/no-require-imports": "off",
       "@typescript-eslint/no-explicit-any": "off",
+      "@typescript-eslint/no-non-null-asserted-optional-chain": "off"
     },
+
+  
   },
 ];
 

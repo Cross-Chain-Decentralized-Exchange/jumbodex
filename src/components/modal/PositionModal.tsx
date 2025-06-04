@@ -105,11 +105,23 @@ const PositionModal = (): React.JSX.Element => {
     try {
 
       // const lpTokenBalance = await getUserLPTokens(address!, WJNFTC_CONTRACT, USDT_CONTRACT);
-      const lpTokenBalance = await getUserLPTokens(address!, selectedPair?.value!);
+
+      if(!address ||  !selectedPair?.value){
+
+        return;
+      }
+
+      const lpTokenBalance = await getUserLPTokens(address, selectedPair?.value);
 
       console.log(lpTokenBalance);
 
-      setLpTokenBalance(ethers.formatUnits(lpTokenBalance!, 18));
+      if(lpTokenBalance){
+
+        setLpTokenBalance(ethers.formatUnits(lpTokenBalance, 18));
+
+      }
+
+
 
     } catch (error) {
 
@@ -122,8 +134,14 @@ const PositionModal = (): React.JSX.Element => {
   const getUserInvestmentInPool = async(): Promise<void> => {
 
     try {
+
+      if(!address || !selectedPair?.value){
+
+        return;
+
+      }
       
-        const reserves = await getUserInvestments(address!, selectedPair?.value!);
+        const reserves = await getUserInvestments(address, selectedPair?.value);
 
         console.log("Reserves getting from getUserInvestmentPool are", reserves);
 
@@ -156,9 +174,18 @@ const PositionModal = (): React.JSX.Element => {
       console.log("The tokenB config is", tokenBConfig);
       
 
+      if(tokenAconfig){
 
-      setTokenA({label: tokenA, value: tokenAconfig?.value!});
-      setTokenB({label: tokenB, value: tokenBConfig?.value!});
+        setTokenA({label: tokenA, value: tokenAconfig?.value});
+
+      }
+
+      if(tokenBConfig){
+
+        setTokenB({label: tokenB, value: tokenBConfig?.value});
+
+      }
+
 
     } catch (error) {
 

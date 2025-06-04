@@ -140,18 +140,23 @@ const LiquidityModal = (): React.JSX.Element => {
                 // const formattedWftBalance = formatBalance(userWftBalance!);
                 // setWftBalance(formattedWftBalance);
 
-                if(tokenA){
+                if(tokenA && address){
                     
-                    const userTokenABalance = await getUserTokenBalance(address!, tokenA?.value!);
+                    const userTokenABalance = await getUserTokenBalance(address, tokenA?.value);
                     setTokenABalance(formatBalance(userTokenABalance!));
 
 
                 }
 
-                if(tokenB){
+                if(tokenB && address){
 
-                    const userTokenBBalance = await getUserTokenBalance(address! , tokenB?.value!);
-                    setTokenBBalance(formatBalance(userTokenBBalance!));
+                    const userTokenBBalance = await getUserTokenBalance(address , tokenB?.value);
+
+                    if(userTokenBBalance){
+
+                        setTokenBBalance(formatBalance(userTokenBBalance));
+
+                    }
 
                 }
 
@@ -188,7 +193,7 @@ const LiquidityModal = (): React.JSX.Element => {
                     <div>
                         <span className='text-2xl text-[#e7e1e1] font-medium'>Balance: </span>
                         {/* <span className='text-2xl text-[#e7e1e1] font-medium'>{isFetched && `${formatBalance(balance?.value ?? BigInt(0))}`}</span> */}
-                        <span className='text-2xl text-[#e7e1e1] font-medium'>{tokenA ? tokenA?.label === "JNFTC" ? formatBalance(balance?.value!) : tokenABalance : "No Token"}</span>
+                        <span className='text-2xl text-[#e7e1e1] font-medium'>{tokenA ? tokenA?.label === "JNFTC" ? formatBalance(balance ? balance?.value : BigInt("")) : tokenABalance : "No Token"}</span>
 
                     </div>
 
@@ -204,7 +209,7 @@ const LiquidityModal = (): React.JSX.Element => {
                     onChange={(e: React.ChangeEvent<HTMLInputElement>) => setTokenAAmount(e?.target?.value)}
                     />
                     {/* <span className='text-2xl text-[#e7e1e1] font-medium cursor-pointer content-font' onClick={() => setWjnftcAmount(formatBalance(balance?.value ?? BigInt(0)))}>Max</span> */}
-                    <span className='text-2xl text-[#e7e1e1] font-medium cursor-pointer content-font' onClick={() => setTokenAAmount(tokenA?.label === "JNFTC" ? formatBalance(balance?.value!): tokenABalance)}>Max</span>
+                    <span className='text-2xl text-[#e7e1e1] font-medium cursor-pointer content-font' onClick={() => setTokenAAmount(tokenA?.label === "JNFTC" ? formatBalance(balance ? balance?.value : BigInt("")): tokenABalance)}>Max</span>
 
                 </div>
 
@@ -224,7 +229,7 @@ const LiquidityModal = (): React.JSX.Element => {
                         <span className='text-2xl text-[#e7e1e1] font-medium'>Balance: </span>
                         {/* <span className='text-2xl text-[#e7e1e1] font-medium'>{isFetched && `${usdtBalance}`}</span> */}
                         {/* <span className='text-2xl text-[#e7e1e1] font-medium'>{isFetched && `${wftBalance}`}</span> */}
-                        <span className='text-2xl text-[#e7e1e1] font-medium'>{tokenB ? tokenB?.label === "JNFTC" ? formatBalance(balance?.value!) : tokenBBalance : "No Token"}</span>
+                        <span className='text-2xl text-[#e7e1e1] font-medium'>{tokenB ? tokenB?.label === "JNFTC" ? formatBalance(balance ? balance?.value : BigInt("")) : tokenBBalance : "No Token"}</span>
 
                     </div>
 
@@ -240,7 +245,7 @@ const LiquidityModal = (): React.JSX.Element => {
                     onChange={(e: React.ChangeEvent<HTMLInputElement>) => setTokenBAmount(e?.target?.value)}
                     />
                     {/* <span className='text-2xl text-[#e7e1e1] font-medium cursor-pointer' onClick={() => setWftAmount(wftBalance)}>Max</span> */}
-                    <span className='text-2xl text-[#e7e1e1] font-medium cursor-pointer' onClick={() => setTokenBAmount(tokenB?.label === "JNFTC" ? formatBalance(balance?.value!) : tokenBBalance)}>Max</span>
+                    <span className='text-2xl text-[#e7e1e1] font-medium cursor-pointer' onClick={() => setTokenBAmount(tokenB?.label === "JNFTC" ? formatBalance(balance ? balance?.value : BigInt("")) : tokenBBalance)}>Max</span>
 
                 </div>
 

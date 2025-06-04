@@ -6,7 +6,7 @@ import { ProtoJumbo } from '@/utils/config/chain';
 import React, { useEffect } from 'react'
 import { useChainId, useSwitchChain } from 'wagmi';
 
-const page = (): React.JSX.Element => {
+const Page = (): React.JSX.Element => {
 
   // const chainId = getChainId(wagmiConfig);
   const chainId = useChainId();
@@ -39,4 +39,4 @@ const page = (): React.JSX.Element => {
   )
 }
 
-export default page
+export default Page

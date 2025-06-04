@@ -63,9 +63,9 @@ const SwapModal = (): React.JSX.Element => {
         try {
 
             // let url: string = `${base_url_transaction}/transactions`
-            let url: string = `${base_url}/api/v1/jumbobridge/transactions`
+            const url: string = `${base_url}/api/v1/jumbobridge/transactions`
 
-            let body = {
+            const body = {
 
                     transactionHash: transactionHash,
                     nonce: nonce,
@@ -91,9 +91,9 @@ const SwapModal = (): React.JSX.Element => {
         try {
             
             // let url: string =  `${base_url_transaction}/transactions/update`;
-            let url: string =  `${base_url}/api/v1/jumbobridge/transactions/update`;
+            const url: string =  `${base_url}/api/v1/jumbobridge/transactions/update`;
 
-            let body = {
+            const body = {
 
                 transactionHash: transactionHash,
                 status: status 
@@ -138,7 +138,14 @@ const SwapModal = (): React.JSX.Element => {
 
                 // const reciept = await swap(address!, amountIn!, [WJNFTC_CONTRACT, USDT_CONTRACT]);
                 // const reciept = await swap(address!, amountIn!, [WJNFTC_CONTRACT, WFT_CONTRACT]);
-                const reciept: TransactionReceipt = await swap(address!, amountIn!, slippageValue?.value!, [tokenA?.value, tokenB?.value!]) as TransactionReceipt;
+
+                if(!address || !slippageValue?.value ){
+
+                    return;
+
+                }
+
+                const reciept: TransactionReceipt = await swap(address, amountIn, slippageValue?.value, [tokenA?.value, tokenB?.value]) as TransactionReceipt;
 
                 const txHash = reciept?.transactionHash;
 
@@ -181,7 +188,13 @@ const SwapModal = (): React.JSX.Element => {
 
                 // const reciept = await swap(address!, amountIn!, [`${USDT_CONTRACT}`, `${WJNFTC_CONTRACT}`]);
                 // const reciept = await swap(address!, amountIn!, [`${WFT_CONTRACT}`, `${WJNFTC_CONTRACT}`]);
-                const reciept: TransactionReceipt = await swap(address!, amountIn!, slippageValue?.value!, [`${tokenB?.value}`, `${tokenA?.value}`]) as TransactionReceipt;
+
+                if(!address || !slippageValue?.value){
+
+                    return;
+
+                }
+                const reciept: TransactionReceipt = await swap(address!, amountIn, slippageValue?.value, [`${tokenB?.value}`, `${tokenA?.value}`]) as TransactionReceipt;
 
                 const txHash = reciept?.transactionHash;
 
@@ -397,14 +410,24 @@ const SwapModal = (): React.JSX.Element => {
                 if(tokenChange){
 
                     const tokenObj = swapConfig?.find((token) => token?.value === tokenA?.value);
+
+                    if(tokenObj){
+
+                        setIsNativeToken(tokenObj?.isNative!);
+
+                    }
                     
-                    setIsNativeToken(tokenObj?.isNative!);
 
                 }else{
 
                     const tokenObj = swapConfig?.find((token) => token?.value === tokenB?.value);
 
-                    setIsNativeToken(tokenObj?.isNative!);
+                    if(tokenObj){
+                        
+                        setIsNativeToken(tokenObj?.isNative!);
+
+                    }
+
 
                 }
                 
@@ -496,10 +519,10 @@ const SwapModal = (): React.JSX.Element => {
 
                         tokenChange ?
 
-                            <span className='text-2xl text-[#e7e1e1] font-medium'>{tokenB ? tokenB?.label === "JNFTC" ? `${formatBalance(balance?.value!)} ${balance?.symbol}` : `${tokenBBalance} ${tokenB?.label}` : "No Token"}</span>
+                            <span className='text-2xl text-[#e7e1e1] font-medium'>{tokenB ? tokenB?.label === "JNFTC" ? `${formatBalance(balance ? balance?.value : BigInt(""))} ${balance?.symbol}` : `${tokenBBalance} ${tokenB?.label}` : "No Token"}</span>
 
                             :
-                            <span className='text-2xl text-[#e7e1e1] font-medium'>{tokenA ? tokenA?.label === "JNFTC" ? `${formatBalance(balance?.value!)} ${balance?.symbol}` : `${tokenABalance} ${tokenA?.label}` : "No Token"}</span>
+                            <span className='text-2xl text-[#e7e1e1] font-medium'>{tokenA ? tokenA?.label === "JNFTC" ? `${formatBalance(balance ? balance?.value : BigInt(""))} ${balance?.symbol}` : `${tokenABalance} ${tokenA?.label}` : "No Token"}</span>
 
                     }
 
@@ -564,10 +587,10 @@ const SwapModal = (): React.JSX.Element => {
 
                         tokenChange ?
 
-                            <span className='text-2xl text-[#e7e1e1] font-medium'>{tokenA ? tokenA?.label === "JNFTC" ? `${formatBalance(balance?.value!)} ${balance?.symbol}` : `${tokenABalance} ${tokenA?.label}` : "No Token"}</span>
+                            <span className='text-2xl text-[#e7e1e1] font-medium'>{tokenA ? tokenA?.label === "JNFTC" ? `${formatBalance(balance ? balance?.value : BigInt(""))} ${balance?.symbol}` : `${tokenABalance} ${tokenA?.label}` : "No Token"}</span>
 
                             :
-                            <span className='text-2xl text-[#e7e1e1] font-medium'>{tokenB ? tokenB?.label === "JNFTC" ? `${formatBalance(balance?.value!)} ${balance?.symbol}` : `${tokenBBalance} ${tokenB?.label}` : "No Token"}</span>
+                            <span className='text-2xl text-[#e7e1e1] font-medium'>{tokenB ? tokenB?.label === "JNFTC" ? `${formatBalance(balance ? balance?.value : BigInt(""))} ${balance?.symbol}` : `${tokenBBalance} ${tokenB?.label}` : "No Token"}</span>
 
                     }
 
