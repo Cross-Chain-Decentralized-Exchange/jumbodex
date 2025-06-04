@@ -5,21 +5,21 @@ export const pairConfig: PairConfigProps[] = [
         {
 
             label: "JNFTC/USDT",
-            value: "0x3A7f16c19E243c5Fe63E86F3f74a959801abd256",
+            value: "0xc897367Ee0dcA2EF16CB28B730eC00DeE84772d2",
 
         },
 
         {
 
             label: "JNFTC/WFT",
-            value: "0x7a1097eCf1245E22039Dc71B55ADdAF9cC73760D",
+            value: "0xFE28ae8514815a5558D417bb45F62437B9e77Fef",
 
         },
 
         {
 
             label: "USDT/WFT",
-            value: "0xe070e23b0e51B292a9EA03e085cF4E287A1FEe5b",
+            value: "0xFC80AEF42998112045296B4672a27E1EebAce16c",
 
         },
 
@@ -33,7 +33,7 @@ export const pairConfig: PairConfigProps[] = [
         {
 
             label: "JNFTCT/USDTT",
-            value: "0x76B0c79d23a26592AC880B47831d6Bd91E785CD6"
+            value: "0x5F10e96De5697c978fE119505387c2C9dc57515f"
 
         }
 
