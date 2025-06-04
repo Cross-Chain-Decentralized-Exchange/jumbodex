@@ -7,7 +7,7 @@ import Image from 'next/image';
 import { Input } from '../ui/input';
 import SettingsModal from './SettingsModal';
 import { useAccount, useBalance } from 'wagmi';
-import { base_url_transaction, DEX_CONTRACT, FACTORY_CONTRACT, getTokenAmountOut, getTokenReserves, getUserTokenBalance, getUserWftBalance, WFT_CONTRACT, WJNFTC_CONTRACT } from '@/constants/readFunctions';
+import { base_url, base_url_transaction, DEX_CONTRACT, FACTORY_CONTRACT, getTokenAmountOut, getTokenReserves, getUserTokenBalance, getUserWftBalance, WFT_CONTRACT, WJNFTC_CONTRACT } from '@/constants/readFunctions';
 
 import { sendBackJNFTCToUser, swap } from '@/constants/writeFunctions';
 import { errorMsg, formatBalance, successMsg, warnMsg } from '@/utils/utilities/utilities';
@@ -62,7 +62,8 @@ const SwapModal = (): React.JSX.Element => {
 
         try {
 
-            let url: string = `${base_url_transaction}/transactions`
+            // let url: string = `${base_url_transaction}/transactions`
+            let url: string = `${base_url}/api/v1/jumbobridge/transactions`
 
             let body = {
 
@@ -89,7 +90,8 @@ const SwapModal = (): React.JSX.Element => {
 
         try {
             
-            let url: string =  `${base_url_transaction}/transactions/update`;
+            // let url: string =  `${base_url_transaction}/transactions/update`;
+            let url: string =  `${base_url}/api/v1/jumbobridge/transactions/update`;
 
             let body = {
 

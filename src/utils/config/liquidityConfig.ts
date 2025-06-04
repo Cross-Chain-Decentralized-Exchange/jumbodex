@@ -5,34 +5,34 @@ export const liquidityConfig: LiquidityConfigProps[] = [
     {
         label: "JNFTC",
         // value: "0x0000000000000000000000000000000000000000"
-        value: "0xFFC8a880430c7d91f0733eBE697D554d07795895",
+        value: "0xA29bB3AEaD71ad78223cdCF6FFC674921A097852",
         isNative: true,
         chainId: 234
     },
     {
         label: "USDT",
-        value: "0xF121f1eC2A12726FbF1b4f72aF398520d52Ab194",
+        value: "0xEAb76A27D480fBF60D4740F7D912110A3e692f28",
         isNative: false,
         chainId: 11155111
     },
     {
         label: "WFT",
-        value: "0xf4a69c51fA4842D4A5B98C2dD505D8AF2BcdbB2A",
+        value: "0x4ACF2b28AE6437c61e5847375a7D44CCC4085CF1",
         isNative: false,
         chainId: 545
 
     },
-    {
-        label: "BTC",
-        value: "0x112fd42a7163d022D2a378a5947423ad076154D2",
-        isNative: true,
-        chainId: 234
+    // {
+    //     label: "BTC",
+    //     value: "0x112fd42a7163d022D2a378a5947423ad076154D2",
+    //     isNative: true,
+    //     chainId: 234
 
-    },
+    // },
     {
 
         label: "JNFTCT",
-        value: "0xb21147D0430685AebdFCee43b4a984373d72aE3F",
+        value: "0x67Cc3ef2E2A06E7504aff8e35879fEF271f3d8D1",
         isNative: true,
         chainId: 234
 
@@ -40,11 +40,12 @@ export const liquidityConfig: LiquidityConfigProps[] = [
     {
 
         label: "USDTT",
-        value: "0x9d48b5BCB036A938118d6b404962440d32d72384",
+        value: "0xf422F3b574a670BCdE1597913acF198405100fB6",
         isNative: true,
         chainId: 234
 
     }
+
 
 
 ]
