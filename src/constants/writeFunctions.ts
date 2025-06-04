@@ -827,11 +827,18 @@ export const removeLiquidityFromPair = async (tokenA: `0x${string}`, tokenB: `0x
 
         // const lpTokenApproval = await lpTokenContract?.approve(DEX_CONTRACT, liquidity);
 
-        const lpTokenAllowance = await getReadContractInstance(pairAddress!, "allowance", Erc20Abi as [], [OWNER_ADDRESS, DEX_CONTRACT]);
+        const lpTokenAllowance = await getReadContractInstance(pairAddress!, "allowance", Erc20Abi as [], [to, DEX_CONTRACT]);
 
-        if(liquidity > lpTokenAllowance!){
+        console.log("The liquidity is", liquidity)
 
-            const lpTokenApproval = await getWriteContractInstance(pairAddress!, "approve", Erc20Abi as [], [DEX_CONTRACT, liquidity - lpTokenAllowance!]);
+        console.log("The lp token allowance is", lpTokenAllowance);
+
+        console.log("The subtraction of liquidity - lptokenbalance is", (Number(liquidity) - Number(lpTokenAllowance)));
+
+        if(Number(liquidity) > Number(lpTokenAllowance)){
+
+            // const lpTokenApproval = await getWriteContractInstance(pairAddress!, "approve", Erc20Abi as [], [DEX_CONTRACT, liquidity - lpTokenAllowance!]);
+            const lpTokenApproval = await getWriteContractInstance(pairAddress!, "approve", Erc20Abi as [], [DEX_CONTRACT, Number(liquidity) - Number(lpTokenAllowance)]);
 
             if(!lpTokenApproval){
 
