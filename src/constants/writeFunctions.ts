@@ -905,6 +905,14 @@ export const lockTokensIntoContract = async(contractAddress: string, tokenAddres
 
         // const contract = await getContractInstance(`0x${chainConfig?.contractAddress.slice(2)}`, BridgevaultAbi as []);
 
+        const tokeApproval = await getWriteContractInstance(`0x${tokenAddress?.slice(2)}`, "approve", Erc20Abi as [], [contractAddress, amount]);
+
+        if(!tokeApproval){
+
+            errorMsg("Please Proide Token Approval");
+
+        }
+
         const receipt = await getWriteContractInstance(`0x${contractAddress?.slice(2)}`, "lockToken", BridgevaultAbi as [], [tokenAddress, amount, recipientAddress]);
 
         console.log(receipt);

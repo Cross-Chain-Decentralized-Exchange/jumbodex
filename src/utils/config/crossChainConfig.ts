@@ -6,7 +6,7 @@ export const crossChainConfig: CrossChainConfigProps[] = [
 
         label: "Sepolia",
         value: "https://ethereum-sepolia-rpc.publicnode.com",
-        contractAddress: "0x9994c86a3a97aC73DF6eD9f04EF4849193394723",
+        contractAddress: "0x97B1D072e7e170A469c2B86F3B1DdD801326C21c",
         chainId: "11155111",
         tokens: [{
 
@@ -22,13 +22,13 @@ export const crossChainConfig: CrossChainConfigProps[] = [
 
         label: "Flow",
         value: "https://testnet.evm.nodes.onflow.org",
-        contractAddress: "0xEaF7Cd43E2c47540be7CC26a6aD0bcaB820337AA",
+        contractAddress: "0x8EE326B1d9db8d9079C7E6B225245aDFa65d2cE1",
         chainId: "545",
         tokens: [
         {
 
             label: "FT",
-            value: "0x13B8E5d41f82510DC402f29D945308De964740eA",
+            value: "0x051573E9D1F79A1E692961b1A70DF9c97958654e",
             decimals: 18
 
         }
