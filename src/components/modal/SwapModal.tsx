@@ -670,13 +670,13 @@ const SwapModal = (): React.JSX.Element => {
                             <span className='text-[#e7e1e1] text-lg font-normal'>{amount && amountOut ? amountOut : "calculating..."} {amount && amountOut && (tokenChange ? tokenA?.label : tokenB?.label)}</span>
 
                         </div>
-
+{/* 
                         <div className='flex items-center justify-between w-full content-font'>
 
                             <span className='text-[#e7e1e1] text-lg font-normal'>Estimated Gas</span>
                             <span className='text-[#e7e1e1] text-lg font-normal'>{amount && amountOut ? estimatedGas : "0"}</span>
 
-                        </div>
+                        </div> */}
                         {/* <div className='flex items-center justify-between w-full content-font'>
 
                             <span className='text-[#e7e1e1] text-lg font-normal'>Network Fee</span>
