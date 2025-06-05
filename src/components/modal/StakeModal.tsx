@@ -27,7 +27,7 @@ const StakeModal: React.FC<StakeModalProps> = ({ totalStakedAmount, rewardRate }
 
             console.log("The Token Amount i am getting is", tokenAmount);
 
-            if(!tokenAmount || Number(tokenAmount!) < 0 || Number(tokenAmount!) < 240) return errorMsg("Please Enter A Valid Amount"); 
+            if(!tokenAmount || Number(tokenAmount!) < 0 || Number(tokenAmount!) < 240) return errorMsg("Amount Should Be Greater Than 240 And Less Than Your Account Balance"); 
 
             setIsStaking(true);
             
