@@ -15,9 +15,9 @@ import { SwapConfigProps } from "@/types/types";
 import { BridgevaultAbi } from "@/utils/config/ABIs/bridgevault.abi";
 import { getWriteContractInstance } from "@/utils/utilities/getWriteContractInstance";
 import { getReadContractInstance } from "@/utils/utilities/getReadContractInstance";
-import {estimateGas} from 'wagmi/actions';
+import { estimateGas } from 'wagmi/actions';
 import wagmiConfig from "@/utils/config/wagmiConfig";
-import {Abi, encodeFunctionData} from "viem";
+import { Abi, encodeFunctionData } from "viem";
 
 
 
@@ -40,15 +40,15 @@ const _addLiquidityToPair = async (tokenA: `0x${string}`, tokenB: `0x${string}`,
 
         // const tokenAApproval = await customErc20A?.approve(DEX_CONTRACT, amountADesired);
 
-        const tokenAAllowance = await getReadContractInstance(tokenA , 'allowance', Erc20Abi as [], [to, DEX_CONTRACT]);
+        const tokenAAllowance = await getReadContractInstance(tokenA, 'allowance', Erc20Abi as [], [to, DEX_CONTRACT]);
 
-        if(Number(amountADesired) > Number(tokenAAllowance)){
+        if (Number(amountADesired) > Number(tokenAAllowance)) {
 
-            
+
             const tokenAApproval = await getWriteContractInstance(tokenA, "approve", Erc20Abi as [], [DEX_CONTRACT, Number(amountADesired) - Number(tokenAAllowance)]);
             // const tokenAApproval = await getWriteContractInstance(tokenA, "approve", Erc20Abi as [], [DEX_CONTRACT, amountADesired]);
 
-            if(!tokenAApproval){
+            if (!tokenAApproval) {
 
                 errorMsg("Please Provide Allowance And Try Again");
                 return;
@@ -62,15 +62,15 @@ const _addLiquidityToPair = async (tokenA: `0x${string}`, tokenB: `0x${string}`,
 
         // const tokenBApproval = await customErc20B?.approve(DEX_CONTRACT, amountBDesired);
 
-        const tokenBAllowance = await getReadContractInstance(tokenB , 'allowance', Erc20Abi as [], [to, DEX_CONTRACT]);
+        const tokenBAllowance = await getReadContractInstance(tokenB, 'allowance', Erc20Abi as [], [to, DEX_CONTRACT]);
 
-        if(Number(amountBDesired) > Number(tokenBAllowance)){
+        if (Number(amountBDesired) > Number(tokenBAllowance)) {
 
 
             const tokenBApproval = await getWriteContractInstance(tokenB, "approve", Erc20Abi as [], [DEX_CONTRACT, Number(amountBDesired) - Number(tokenBAllowance)]);
             // const tokenBApproval = await getWriteContractInstance(tokenB, "approve", Erc20Abi as [], [DEX_CONTRACT, amountBDesired]);
 
-            if(!tokenBApproval){
+            if (!tokenBApproval) {
 
                 errorMsg("Please Provide Allowance And Try Again");
                 return;
@@ -86,12 +86,12 @@ const _addLiquidityToPair = async (tokenA: `0x${string}`, tokenB: `0x${string}`,
         // if (wjnftcApproval && wftApproval) {
         // if (tokenAAllowance && tokenBAllowance) {
 
-            // const reciept = await dexContract!.addLiquidity(tokenA, tokenB, amountADesired, amountBDesired, amountAMin, amountBMin, factoryAddress, to, deadline);
-            const reciept = await getWriteContractInstance(DEX_CONTRACT, "addLiquidity", DexABI as [], [tokenA, tokenB, amountADesired, amountBDesired, amountAMin, amountBMin, factoryAddress, to, deadline]);
+        // const reciept = await dexContract!.addLiquidity(tokenA, tokenB, amountADesired, amountBDesired, amountAMin, amountBMin, factoryAddress, to, deadline);
+        const reciept = await getWriteContractInstance(DEX_CONTRACT, "addLiquidity", DexABI as [], [tokenA, tokenB, amountADesired, amountBDesired, amountAMin, amountBMin, factoryAddress, to, deadline]);
 
-            console.log(reciept);
+        console.log(reciept);
 
-            return reciept;
+        return reciept;
 
         // } else {
 
@@ -109,7 +109,7 @@ const _addLiquidityToPair = async (tokenA: `0x${string}`, tokenB: `0x${string}`,
 
 
 //mine
-const _swap = async (address: `0x${string}`, amountIn: bigint, slippage: string,  path: string[], dexContract: Contract, wjnftcOrUsdt: Contract): Promise<object | void> => {
+const _swap = async (address: `0x${string}`, amountIn: bigint, slippage: string, path: string[], dexContract: Contract, wjnftcOrUsdt: Contract): Promise<object | void> => {
 
     try {
 
@@ -129,12 +129,21 @@ const _swap = async (address: `0x${string}`, amountIn: bigint, slippage: string,
         const amountOutMin = await getReadContractInstance(DEX_CONTRACT, "getAmountOut", DexABI as [], [amountIn, reserves![0], reserves![1]]);
 
         // const amountOut: bigint = BigInt((Number(amountOutMin) - (Number(amountOutMin) * Number(slippage?.replace("%",""))/100)));
-        const amountOut: bigint = BigInt((Number(amountOutMin) - (Number(amountOutMin) * Number(slippage)/100)));
+
+        const slippageScaled = Math.round(parseFloat(slippage) * 100); // e.g. "0.1" => 10
+        const slippageBigInt = BigInt(slippageScaled); // 10n
+
+        // Final amountOut with slippage applied safely
+
+        const amountOut: bigint = amountOutMin! * (BigInt(10000) - slippageBigInt) / BigInt(10000);
+
+
+        // const amountOut: bigint = BigInt((Number(amountOutMin) - (Number(amountOutMin) * Number(slippage)/100)));
         // const amountOut: bigint = BigInt((Number(amountOutMin) - (Number(amountOutMin) * 20)/100));
 
         console.log("The amountOut in number is", Number(amountOutMin));
         console.log("The Normal Slippage we are getting is", slippage)
-        console.log("The slippage in number is", Number(slippage?.replace("%","")));
+        console.log("The slippage in number is", Number(slippage?.replace("%", "")));
 
 
         console.log("The amount we are getting with slippage is", amountOut);
@@ -144,14 +153,14 @@ const _swap = async (address: `0x${string}`, amountIn: bigint, slippage: string,
         const userAllowance = await getReadContractInstance(`0x${path[0].slice(2)}`, 'allowance', Erc20Abi as [], [address, DEX_CONTRACT]);
 
 
-        if(Number(amountIn) > Number(userAllowance)){
+        if (Number(amountIn) > Number(userAllowance)) {
 
             const tokenApproval = await getWriteContractInstance(`0x${path[0].slice(2)}`, "approve", Erc20Abi as [], [DEX_CONTRACT, Number(amountIn) - Number(userAllowance)]);
             // const tokenApproval = await getWriteContractInstance(`0x${path[0].slice(2)}`, "approve", Erc20Abi as [], [DEX_CONTRACT, amountIn]);
 
-            if(!tokenApproval){
+            if (!tokenApproval) {
 
-               errorMsg("Please Provide Approval And Then Try Again");
+                errorMsg("Please Provide Approval And Then Try Again");
                 return;
 
             }
@@ -165,16 +174,16 @@ const _swap = async (address: `0x${string}`, amountIn: bigint, slippage: string,
 
         // if (tokenApproval) {
 
-            // const reciept = await dexContract?.swapExactTokensForTokens(amountIn, amountOut, path, address, Math.floor(Date.now() / 1000) + 120, FACTORY_CONTRACT);
-            // const reciept = await getWriteContractInstance(DEX_CONTRACT, "swapExactTokensForTokens", DexABI as [], [amountIn, amountOut, path, address, Math.floor(Date.now() / 1000) + 120, FACTORY_CONTRACT]);
-            const reciept = await getWriteContractInstance(DEX_CONTRACT, "swapExactTokensForTokens", DexABI as [], [amountIn, amountOut, path, address, Math.floor(Date.now() / 1000) + 120, FACTORY_CONTRACT]);
+        // const reciept = await dexContract?.swapExactTokensForTokens(amountIn, amountOut, path, address, Math.floor(Date.now() / 1000) + 120, FACTORY_CONTRACT);
+        // const reciept = await getWriteContractInstance(DEX_CONTRACT, "swapExactTokensForTokens", DexABI as [], [amountIn, amountOut, path, address, Math.floor(Date.now() / 1000) + 120, FACTORY_CONTRACT]);
+        const reciept = await getWriteContractInstance(DEX_CONTRACT, "swapExactTokensForTokens", DexABI as [], [amountIn, amountOut, path, address, Math.floor(Date.now() / 1000) + 120, FACTORY_CONTRACT]);
 
 
-            // await reciept?.wait();
+        // await reciept?.wait();
 
-            if(reciept){
+        if (reciept) {
 
-                if (path[1] === WJNFTC_CONTRACT) {
+            if (path[1] === WJNFTC_CONTRACT) {
 
                 // const receipt = await _convertWjnftcAndSend(wjnftc!, address);
                 const receipt = await _convertWjnftcAndSend(address);
@@ -186,37 +195,37 @@ const _swap = async (address: `0x${string}`, amountIn: bigint, slippage: string,
 
                 const targetObject: SwapConfigProps[] = swapConfig?.filter((object) => object.value === path[1]) as SwapConfigProps[];
 
-                    if(targetObject[0]?.isNative === true){
+                if (targetObject[0]?.isNative === true) {
 
-                        return reciept;
+                    return reciept;
 
+                }
+                else {
+
+                    const url: string = `${base_url}/api/v1/jumbobridge/burn`;
+
+                    const body = {
+                        wrappedToken: path[1],
+                        amount: amountOut?.toString(),
+                        destination: address,
+                        targetChainId: targetObject[0]?.chainId
                     }
-                    else{
 
-                        const url: string = `${base_url}/api/v1/jumbobridge/burn`;
+                    console.log(body);
 
-                        const body = {
-                            wrappedToken: path[1],
-                            amount: amountOut?.toString(),
-                            destination: address,
-                            targetChainId: targetObject[0]?.chainId
-                        }
+                    const response = await axios?.post(url, body);
 
-                        console.log(body);
+                    console.log(response);
+                    console.log(response?.data?.success);
 
-                        const response = await axios?.post(url, body);
+                    return reciept;
 
-                        console.log(response);
-                        console.log(response?.data?.success);
-
-                        return reciept;
-
-                    }
+                }
             }
 
-            }
+        }
 
-        
+
 
 
         // } else {
@@ -556,7 +565,7 @@ export const claimRewards = async (userAddress: `0x${string}`, contractAddress: 
 
         // })
 
-  
+
         // const receiept = await contract!.claimRewards({
 
         //     gasLimit: estimatedGas,
@@ -566,12 +575,12 @@ export const claimRewards = async (userAddress: `0x${string}`, contractAddress: 
         const estimatedGas = await estimateGas(wagmiConfig, {
 
             to: contractAddress,
-            data: encodeFunctionData({abi: abi as Abi , functionName: "claimRewards"})
+            data: encodeFunctionData({ abi: abi as Abi, functionName: "claimRewards" })
 
 
         })
 
-        const receiept = await getWriteContractInstance(contractAddress, "claimRewards", abi as [], [], BigInt(0) , estimatedGas);
+        const receiept = await getWriteContractInstance(contractAddress, "claimRewards", abi as [], [], BigInt(0), estimatedGas);
 
 
         return receiept;
@@ -605,7 +614,7 @@ export const unStake = async (amount: bigint, userAddress: `0x${string}`, contra
         const estimatedGas = await estimateGas(wagmiConfig, {
 
             to: contractAddress,
-            data: encodeFunctionData({abi: Abi as Abi , functionName: "unstake", args: [amount]})
+            data: encodeFunctionData({ abi: Abi as Abi, functionName: "unstake", args: [amount] })
 
         })
 
@@ -650,7 +659,7 @@ export const stake = async (amount: string, contractAddress: `0x${string}`, Abi:
 
 }
 
-export const addLiquidityToPair = async (tokenA: `0x${string}`, tokenB: `0x${string}`, amountADesired: bigint, amountBDesired: bigint, amountAMin: bigint, amountBMin: bigint, factoryAddress: `0x${string}`, to: `0x${string}`, deadline: number, contractAddress: `0x${string}`): Promise<object |void> => {
+export const addLiquidityToPair = async (tokenA: `0x${string}`, tokenB: `0x${string}`, amountADesired: bigint, amountBDesired: bigint, amountAMin: bigint, amountBMin: bigint, factoryAddress: `0x${string}`, to: `0x${string}`, deadline: number, contractAddress: `0x${string}`): Promise<object | void> => {
 
     try {
 
@@ -695,9 +704,9 @@ export const addLiquidityToPair = async (tokenA: `0x${string}`, tokenB: `0x${str
 
             }
 
-        }else{
+        } else {
 
-            const receiept = await _addLiquidityToPair(tokenA, tokenB, amountADesired, amountBDesired , amountAMin, amountBMin , factoryAddress, to, deadline , contractAddress , dexContract!, wjnftc!, usdt!, wft!);
+            const receiept = await _addLiquidityToPair(tokenA, tokenB, amountADesired, amountBDesired, amountAMin, amountBMin, factoryAddress, to, deadline, contractAddress, dexContract!, wjnftc!, usdt!, wft!);
 
             return receiept;
 
@@ -835,12 +844,12 @@ export const removeLiquidityFromPair = async (tokenA: `0x${string}`, tokenB: `0x
 
         console.log("The subtraction of liquidity - lptokenbalance is", (Number(liquidity) - Number(lpTokenAllowance)));
 
-        if(Number(liquidity) > Number(lpTokenAllowance)){
+        if (Number(liquidity) > Number(lpTokenAllowance)) {
 
             // const lpTokenApproval = await getWriteContractInstance(pairAddress!, "approve", Erc20Abi as [], [DEX_CONTRACT, liquidity - lpTokenAllowance!]);
             const lpTokenApproval = await getWriteContractInstance(pairAddress!, "approve", Erc20Abi as [], [DEX_CONTRACT, Number(liquidity) - Number(lpTokenAllowance)]);
 
-            if(!lpTokenApproval){
+            if (!lpTokenApproval) {
 
                 errorMsg("Please Provide Approval And Try Again");
                 return;
@@ -854,10 +863,10 @@ export const removeLiquidityFromPair = async (tokenA: `0x${string}`, tokenB: `0x
         // await lpTokenApproval?.wait();
 
         // const reciept = await dexContract?.removeLiquidity(tokenA, tokenB, liquidity, amountAMin, amountBMin, to, deadline, factoryAddress);
-        const reciept = await getWriteContractInstance(DEX_CONTRACT, "removeLiquidity", DexABI as [], [tokenA, tokenB, liquidity, amountAMin, amountBMin, to , deadline, factoryAddress]);
+        const reciept = await getWriteContractInstance(DEX_CONTRACT, "removeLiquidity", DexABI as [], [tokenA, tokenB, liquidity, amountAMin, amountBMin, to, deadline, factoryAddress]);
 
 
-        if(reciept){
+        if (reciept) {
 
             // const wjnftc: ethers.Contract = await getContractInstance(WJNFTC_CONTRACT, WjnftcABI as []) as ethers.Contract;
 
@@ -867,16 +876,16 @@ export const removeLiquidityFromPair = async (tokenA: `0x${string}`, tokenB: `0x
 
             console.log("The user jnftc balance we are getting from line 598 is", userWjnftcBalance);
 
-            if(userWjnftcBalance! > 0){
+            if (userWjnftcBalance! > 0) {
 
                 // const reciept = await wjnftc!.withdraw(userWjnftcBalance);
                 const reciept = await getWriteContractInstance(WJNFTC_CONTRACT, "withdraw", WjnftcABI as [], [userWjnftcBalance]);
-                
+
                 // await reciept?.wait();
 
                 return reciept;
 
-            }else{
+            } else {
 
                 return reciept;
 
@@ -895,10 +904,10 @@ export const removeLiquidityFromPair = async (tokenA: `0x${string}`, tokenB: `0x
 
 
 // export const lockTokensIntoContract = async(chainConfig: {contractAddress: string, provider: string, chainId: string, tokenList: [{label: string, value: string}]}): Promise<void> => {
-export const lockTokensIntoContract = async(contractAddress: string, tokenAddress: string, amount: bigint, recipientAddress: string): Promise<object | void> => {
+export const lockTokensIntoContract = async (contractAddress: string, tokenAddress: string, amount: bigint, recipientAddress: string): Promise<object | void> => {
 
     try {
-        
+
 
         // const provider = new ethers.JsonRpcProvider(chainConfig?.provider);
         // console.log("The Provider is", provider);
@@ -914,18 +923,18 @@ export const lockTokensIntoContract = async(contractAddress: string, tokenAddres
 
         const allowance = await getReadContractInstance(`0x${tokenAddress?.slice(2)}`, "allowance", Erc20Abi as [], [recipientAddress, DEX_CONTRACT]);
 
-        if(Number(amount) > Number(allowance)){
+        if (Number(amount) > Number(allowance)) {
 
 
-        const tokeApproval = await getWriteContractInstance(`0x${tokenAddress?.slice(2)}`, "approve", Erc20Abi as [], [contractAddress, Number(amount) - Number(allowance)]);
+            const tokeApproval = await getWriteContractInstance(`0x${tokenAddress?.slice(2)}`, "approve", Erc20Abi as [], [contractAddress, Number(amount) - Number(allowance)]);
 
-        if(!tokeApproval){
+            if (!tokeApproval) {
 
-            errorMsg("Please Proide Token Approval");
+                errorMsg("Please Proide Token Approval");
+
+            }
 
         }
-
-    }
 
         const receipt = await getWriteContractInstance(`0x${contractAddress?.slice(2)}`, "lockToken", BridgevaultAbi as [], [tokenAddress, amount, recipientAddress]);
 
@@ -936,18 +945,18 @@ export const lockTokensIntoContract = async(contractAddress: string, tokenAddres
     } catch (error) {
 
         console.log(error);
-        
+
     }
 
 }
 
-export const sendBackJNFTCToUser = async(address: `0x${string}`): Promise<object | void> => {
+export const sendBackJNFTCToUser = async (address: `0x${string}`): Promise<object | void> => {
 
     try {
-        
+
         const userBalance = await getReadContractInstance(WJNFTC_CONTRACT, "balanceOf", WjnftcABI as [], [address]);
 
-        if(Number(userBalance) > 0){
+        if (Number(userBalance) > 0) {
 
             const reciept = await getWriteContractInstance(WJNFTC_CONTRACT, "withdraw", WjnftcABI as [], [userBalance]);
 
@@ -958,7 +967,7 @@ export const sendBackJNFTCToUser = async(address: `0x${string}`): Promise<object
     } catch (error) {
 
         console.log(error);
-        
+
     }
 
 }
