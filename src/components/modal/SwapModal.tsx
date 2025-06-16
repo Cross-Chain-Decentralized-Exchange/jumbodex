@@ -9,7 +9,7 @@ import SettingsModal from './SettingsModal';
 import { useAccount, useBalance } from 'wagmi';
 import { base_url, base_url_transaction, DEX_CONTRACT, FACTORY_CONTRACT, getTokenAmountOut, getTokenReserves, getUserTokenBalance, getUserWftBalance, WFT_CONTRACT, WJNFTC_CONTRACT } from '@/constants/readFunctions';
 
-import { sendBackJNFTCToUser, swap } from '@/constants/writeFunctions';
+import { getUserWJNFTCBalance, sendBackJNFTCToUser, swap } from '@/constants/writeFunctions';
 import { errorMsg, formatBalance, successMsg, warnMsg } from '@/utils/utilities/utilities';
 import { ethers } from 'ethers';
 import CustomGradientButton from '../shared/CustomGradientButton';
@@ -251,19 +251,14 @@ const SwapModal = (): React.JSX.Element => {
 
                         if (tokenA?.value === WJNFTC_CONTRACT || tokenB?.value === WJNFTC_CONTRACT) {
 
-                            warnMsg("Your Invested JNFTC Amount Will Be Returned In 2 Minutes");
+                            const userBalance = await getUserWJNFTCBalance(address!);
 
-                            setTimeout(async () => {
+                            if(userBalance && Number(userBalance) > 0){
 
-                                const reciept = await sendBackJNFTCToUser(address!);
+                                await sendBackJNFTCToUser(userBalance);
+                                return;
 
-                                if (reciept) {
-
-                                    successMsg("Your Invested Amount Refunded Successfully");
-
-                                }
-
-                            }, 5000)
+                            }
 
 
                         }
@@ -337,9 +332,9 @@ const SwapModal = (): React.JSX.Element => {
                     const amountOutMin = await getTokenAmountOut(amountIn, reserves[0], reserves[1]);
                     // const amountOut: bigint = BigInt((Number(amountOutMin) - (Number(amountOutMin) * Number(slippageValue?.replace("%",""))/100)));
 
-                    const slippageString = slippageValue?.value ?? "0";  
-                    const slippageScaled = Math.round(parseFloat(slippageString) * 100); 
-                    const slippageBigInt = BigInt(slippageScaled);  
+                    const slippageString = slippageValue?.value ?? "0";
+                    const slippageScaled = Math.round(parseFloat(slippageString) * 100);
+                    const slippageBigInt = BigInt(slippageScaled);
 
                     if (!amountOutMin) {
 
@@ -368,11 +363,11 @@ const SwapModal = (): React.JSX.Element => {
 
                     // const amountOut: bigint = BigInt((Number(amountOutMin) - (Number(amountOutMin) * Number(slippageValue?.replace("%",""))/100)));
 
-                    const slippageString = slippageValue?.value ?? "0";  
+                    const slippageString = slippageValue?.value ?? "0";
                     const slippageScaled = Math.round(parseFloat(slippageString) * 100);
-                    const slippageBigInt = BigInt(slippageScaled); 
+                    const slippageBigInt = BigInt(slippageScaled);
 
-                    if(!amountOutMin){
+                    if (!amountOutMin) {
 
                         return;
 
@@ -730,6 +725,8 @@ const SwapModal = (): React.JSX.Element => {
 
         </div>
     )
+
+
 }
 
 export default SwapModal

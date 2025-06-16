@@ -95,6 +95,12 @@ const PositionModal = (): React.JSX.Element => {
         setTokenAmount("");
         setIsModalOpen(false);
         setIsRemovingLiquidity(false);
+        // setSelectedPair(null);
+        // setTokenA(null);
+        // setTokenB(null);
+        // setTokenAInvestment("");
+        // setTokenBInvestment("");
+        // setLpTokenBalance("");
 
     }
 

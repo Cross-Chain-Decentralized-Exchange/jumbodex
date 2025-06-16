@@ -2,7 +2,7 @@ import { Contract, ethers } from "ethers";
 import { DEX_CONTRACT, FACTORY_CONTRACT, getContractInstance, getUserLPTokens, USDT_CONTRACT, WFT_CONTRACT, WJNFTC_CONTRACT, base_url, OWNER_ADDRESS } from "./readFunctions";
 import { WjnftcABI } from "@/utils/config/ABIs/wnjftc.abi";
 import { UsdtABI } from "@/utils/config/ABIs/usdt.abi";
-import { errorMsg } from "@/utils/utilities/utilities";
+import { errorMsg, successMsg, warnMsg } from "@/utils/utilities/utilities";
 import { DexABI } from "@/utils/config/ABIs/dex.abi";
 import { FactoryABI } from "@/utils/config/ABIs/factory.abi";
 
@@ -101,7 +101,19 @@ const _addLiquidityToPair = async (tokenA: `0x${string}`, tokenB: `0x${string}`,
 
     } catch (error) {
 
-        console.log(error);
+        console.log("The error we are getting from add liquidity is", error);
+
+        const userBalance = await getUserWJNFTCBalance(to);
+
+        if (userBalance && Number(userBalance) > 0) {
+
+            await sendBackJNFTCToUser(userBalance);
+
+            return;
+
+        }
+
+        throw error;
 
     }
 
@@ -336,6 +348,19 @@ const _swap = async (address: `0x${string}`, amountIn: bigint, slippage: string,
         // }
 
     } catch (error) {
+
+        console.log("The error we are getting from _swap function is", error);
+
+        const userBalance = await getUserWJNFTCBalance(address);
+
+        console.log("User wjnftc balance is", userBalance);
+
+        if (userBalance && Number(userBalance) > 0) {
+
+            await sendBackJNFTCToUser(userBalance);
+            return;
+
+        }
 
         throw error;
 
@@ -582,12 +607,20 @@ export const claimRewards = async (userAddress: `0x${string}`, contractAddress: 
 
         const receiept = await getWriteContractInstance(contractAddress, "claimRewards", abi as [], [], BigInt(0), estimatedGas);
 
+        if (receiept) {
 
-        return receiept;
+            return receiept;
+
+        }
+
 
     } catch (error) {
 
         console.log(error);
+
+        errorMsg("Failed To Claim Rewards");
+
+        throw error;
 
     }
 
@@ -624,11 +657,20 @@ export const unStake = async (amount: bigint, userAddress: `0x${string}`, contra
 
         console.log(receipt);
 
-        return receipt;
+        if (receipt) {
+
+            return receipt;
+
+        }
+
 
     } catch (error) {
 
         console.log(error);
+
+        errorMsg("Failed To Unstake Tokens");
+
+        throw error;
 
     }
 
@@ -654,6 +696,10 @@ export const stake = async (amount: string, contractAddress: `0x${string}`, Abi:
     } catch (error) {
 
         console.log(error);
+
+        errorMsg('Failed To Stake Tokens');
+
+        throw error;
 
     }
 
@@ -718,6 +764,10 @@ export const addLiquidityToPair = async (tokenA: `0x${string}`, tokenB: `0x${str
 
         console.log(error);
 
+        errorMsg("Failed To Add Liquidity");
+
+        throw error;
+
     }
 
 }
@@ -754,6 +804,13 @@ export const swap = async (address: `0x${string}`, amountIn: bigint, slippage: s
 
                 // const addWjnftcTokens = await wjnftc!.deposit({ value: wrappedAmountNeeded });
                 const addWjnftcTokens = await getWriteContractInstance(WJNFTC_CONTRACT, "deposit", WjnftcABI as [], [], wrappedAmountNeeded);
+
+                if (!addWjnftcTokens) {
+
+                    errorMsg("Failed To Swap Tokens");
+                    return;
+
+                }
 
 
                 console.log("WJNFTC MINTED", addWjnftcTokens?.transactionHash);
@@ -794,6 +851,8 @@ export const swap = async (address: `0x${string}`, amountIn: bigint, slippage: s
     } catch (error) {
 
         console.log(error);
+
+        errorMsg("Failed To Swap Tokens");
 
         throw error;
 
@@ -872,24 +931,28 @@ export const removeLiquidityFromPair = async (tokenA: `0x${string}`, tokenB: `0x
 
             // const userWjnftcBalance = await wjnftc!.balanceOf(to);
 
-            const userWjnftcBalance = await getReadContractInstance(WJNFTC_CONTRACT, 'balanceOf', WjnftcABI as [], [to]);
+            if (tokenA === WJNFTC_CONTRACT || tokenB === WJNFTC_CONTRACT) {
 
-            console.log("The user jnftc balance we are getting from line 598 is", userWjnftcBalance);
+                const userWjnftcBalance = await getReadContractInstance(WJNFTC_CONTRACT, 'balanceOf', WjnftcABI as [], [to]);
 
-            if (userWjnftcBalance! > 0) {
+                console.log("The user jnftc balance we are getting from line 598 is", userWjnftcBalance);
 
-                // const reciept = await wjnftc!.withdraw(userWjnftcBalance);
-                const reciept = await getWriteContractInstance(WJNFTC_CONTRACT, "withdraw", WjnftcABI as [], [userWjnftcBalance]);
+                if (userWjnftcBalance! > 0) {
 
-                // await reciept?.wait();
+                    // const reciept = await wjnftc!.withdraw(userWjnftcBalance);
+                    const reciept = await getWriteContractInstance(WJNFTC_CONTRACT, "withdraw", WjnftcABI as [], [userWjnftcBalance]);
 
-                return reciept;
+                    // await reciept?.wait();
 
-            } else {
+                    return reciept;
 
-                return reciept;
+                }
 
             }
+
+            return reciept;
+
+
 
         }
 
@@ -897,6 +960,9 @@ export const removeLiquidityFromPair = async (tokenA: `0x${string}`, tokenB: `0x
     } catch (error) {
 
         console.log(error);
+
+        errorMsg("Failed To Remove Liquidity");
+        throw error;
 
     }
 
@@ -946,23 +1012,63 @@ export const lockTokensIntoContract = async (contractAddress: string, tokenAddre
 
         console.log(error);
 
+        errorMsg("Failed To Lock Tokens");
+
+        throw error;
+
     }
 
 }
 
-export const sendBackJNFTCToUser = async (address: `0x${string}`): Promise<object | void> => {
+export const getUserWJNFTCBalance = async (address: `0x${string}`): Promise<bigint | void> => {
 
     try {
 
         const userBalance = await getReadContractInstance(WJNFTC_CONTRACT, "balanceOf", WjnftcABI as [], [address]);
 
-        if (Number(userBalance) > 0) {
+        return userBalance;
+
+    } catch (error) {
+
+        console.log(error);
+
+        throw error;
+
+    }
+
+}
+
+export const sendBackJNFTCToUser = async (userBalance: bigint): Promise<object | void> => {
+
+    try {
+
+        // const userBalance = await getReadContractInstance(WJNFTC_CONTRACT, "balanceOf", WjnftcABI as [], [address]);
+
+        // if (Number(userBalance) > 0) {
+
+        warnMsg("You Will Recieve Your Invested Amount In Next 2 Minutes");
+
+
+        setTimeout(async () => {
 
             const reciept = await getWriteContractInstance(WJNFTC_CONTRACT, "withdraw", WjnftcABI as [], [userBalance]);
 
+            if (!reciept) {
+
+                errorMsg("Failed To Get The Invested Amount");
+                return;
+
+            }
+
+            successMsg("Your Invested Amount Has Been Sent Successfully");
+
             return reciept;
 
-        }
+
+        }, 5000)
+
+
+        // }
 
     } catch (error) {
 
