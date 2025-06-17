@@ -7,7 +7,7 @@ const LandingPageLayout = (): React.JSX.Element => {
     return (
         <div className='relative h-screen bg-cover bg-center mx-5 bg-[url("/assets/LandingPage/LandingPageBgNew.jpg")]'>
 
-            <div className='absolute flex items-center flex-col h-full w-full gap-96'>
+            <div className='absolute flex items-center flex-col h-full w-full gap-64 md:gap-96'>
 
                 <Header />
 

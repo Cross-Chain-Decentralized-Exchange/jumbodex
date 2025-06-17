@@ -35,7 +35,7 @@ export const ConnectWallet = () => {
             {(() => {
               if (!connected) {
                 return (
-                  <Button onClick={openConnectModal} variant={"custom"} size={"custom"} className='w-[12rem]'>
+                  <Button onClick={openConnectModal} variant={"custom3"} size={"custom3"}>
                     Connect Wallet
                   </Button>
 
@@ -82,7 +82,9 @@ export const ConnectWallet = () => {
                       </div>
                     )}
                     /> */}
-                  <Button
+
+                  {/* for icon and chain name */}
+                  {/* <Button
                     onClick={openChainModal}
                     variant={"custom"} size={"custom"}
                   >
@@ -107,7 +109,7 @@ export const ConnectWallet = () => {
                       </div>
                     )}
                     {chain.name}
-                  </Button>
+                  </Button> */}
 
 
 
@@ -119,7 +121,13 @@ export const ConnectWallet = () => {
                     
                     /> */}
 
-                  <Button onClick={openAccountModal} variant={"custom"} size={"custom"}>
+                  <Button onClick={openAccountModal} variant={"custom4"} size={"custom4"} className='max-w-[13rem] w-full h-[3rem] block text-xl md:hidden rounded-lg'>
+                    {/* {account.displayName} */}
+                    {account.displayBalance
+                      ? ` (${account.displayBalance})`
+                      : ''}
+                  </Button>
+                  <Button onClick={openAccountModal} variant={"custom4"} size={"custom4"} className='w-[22rem] hidden md:block'>
                     {account.displayName}
                     {account.displayBalance
                       ? ` (${account.displayBalance})`
