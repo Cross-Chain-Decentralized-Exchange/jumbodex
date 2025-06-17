@@ -13,6 +13,7 @@ import { usePathname } from 'next/navigation'
 
 import Link from 'next/link'
 import CustomGradientButton from './CustomGradientButton'
+import { Button } from '../ui/button'
 
 const Header = (): React.JSX.Element => {
 
@@ -91,10 +92,11 @@ const Header = (): React.JSX.Element => {
                         isConnected ?
 
                             // <Button variant={"custom"} size={"custom"} className='w-[10rem] h-[3rem]' onClick={() => disconnect()}>Disconnect</Button>
-
+                            
                             <CustomGradientButton name='Disconnect' size='lg' className='h-[4rem] w-[10rem] hover:bg-transparent content-font text-xl' onClick={disconnect} />
                             :
                             <ConnectWallet />
+                            // <Button variant={"custom"} size={"custom"} className='w-[10rem] h-[3rem]' onClick={() => disconnect()}>Connect Wallet</Button>
 
                     }
 

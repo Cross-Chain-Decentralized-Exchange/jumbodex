@@ -1,5 +1,6 @@
 import { ConnectButton } from '@rainbow-me/rainbowkit';
 import CustomGradientButton from './CustomGradientButton';
+import { Button } from '../ui/button';
 export const ConnectWallet = () => {
   return (
     <ConnectButton.Custom>
@@ -34,27 +35,27 @@ export const ConnectWallet = () => {
             {(() => {
               if (!connected) {
                 return (
-                  // <Button onClick={openConnectModal} variant={"custom"} size={"custom"} className='w-[12rem]'>
-                  //   Connect Wallet
-                  // </Button>
+                  <Button onClick={openConnectModal} variant={"custom"} size={"custom"} className='w-[12rem]'>
+                    Connect Wallet
+                  </Button>
 
-                  <CustomGradientButton name='Connect Wallet' size='lg' className='h-[4rem] w-[12rem] hover:bg-transparent text-xl content-font' onClick={openConnectModal}/>
+                  // <CustomGradientButton name='Connect Wallet' size='lg' className='h-[4rem] w-[12rem] hover:bg-transparent text-xl content-font' onClick={openConnectModal}/>
 
                 );
               }
               if (chain.unsupported) {
                 return (
-                  // <Button onClick={openChainModal} variant={"custom"} size={"custom"}>
-                  //   Wrong network
-                  // </Button>
+                  <Button onClick={openChainModal} variant={"custom"} size={"custom"}>
+                    Wrong network
+                  </Button>
 
-                <CustomGradientButton name='Wrong network' size='lg' className='h-[4rem] w-[12rem] hover:bg-transparent text-xl content-font' onClick={openChainModal}/>
+                // <CustomGradientButton name='Wrong network' size='lg' className='h-[4rem] w-[12rem] hover:bg-transparent text-xl content-font' onClick={openChainModal}/>
 
                 );
               }
               return (
                 <div style={{ display: 'flex', gap: 12 }}>
-                  <CustomGradientButton
+                  {/* <CustomGradientButton
                     onClick={openChainModal}
                     className='h-[4rem] w-[12rem] hover:bg-transparent text-xl content-font'
                     size={"lg"}
@@ -80,8 +81,8 @@ export const ConnectWallet = () => {
                         )}
                       </div>
                     )}
-                    />
-                  {/* <Button
+                    /> */}
+                  <Button
                     onClick={openChainModal}
                     variant={"custom"} size={"custom"}
                   >
@@ -106,24 +107,24 @@ export const ConnectWallet = () => {
                       </div>
                     )}
                     {chain.name}
-                  </Button> */}
+                  </Button>
 
 
 
-                  <CustomGradientButton 
+                  {/* <CustomGradientButton 
                     onClick={openAccountModal} 
                     size={"lg"}
                     name={`${account.displayName} ${account.displayBalance? `(${account.displayBalance})`: ''}`}
                     className='h-[4rem] w-[12rem] hover:bg-transparent text-xl content-font'
                     
-                    />
+                    /> */}
 
-                  {/* <Button onClick={openAccountModal} variant={"custom"} size={"custom"}>
+                  <Button onClick={openAccountModal} variant={"custom"} size={"custom"}>
                     {account.displayName}
                     {account.displayBalance
                       ? ` (${account.displayBalance})`
                       : ''}
-                  </Button> */}
+                  </Button>
                 </div>
               );
             })()}
