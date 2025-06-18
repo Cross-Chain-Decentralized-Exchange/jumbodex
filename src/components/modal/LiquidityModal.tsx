@@ -184,21 +184,21 @@ const LiquidityModal = (): React.JSX.Element => {
 
                 <div className='flex justify-start w-full'>
                     {/* <span className='text-2xl text-[#e7e1e1] font-normal p-6 content-font'> */}
-                    <span className='text-2xl md:text-3xl text-liquidityTextColor font-bold p-6 content-font'>
+                    <span className='text-2xl md:text-3xl text-newThemeColor font-bold p-6 content-font'>
                         Deposit Amount
                     </span>
                 </div>
                 <div className='flex items-center justify-between w-full p-6 content-font'>
 
                     {/* <span className='text-2xl text-[#e7e1e1] font-semibold'>JNFTC</span> */}
-                    <Combobox  className='text-liquidityTextColor border-liquidityTextColor border-2' itemData={liquidityConfig} selectedItem={tokenA} setSelectedItem={setTokenA} placeholder='Token'/>
+                    <Combobox  className='text-newThemeColor border-newThemeColor border-2' itemData={liquidityConfig} selectedItem={tokenA} setSelectedItem={setTokenA} placeholder='Token'/>
 
                     <div>
                         {/* <span className='text-2xl text-[#e7e1e1] font-medium'>Balance: </span> */}
-                        <span className='text-lg sm:text-xl md:text-2xl text-liquidityTextColor font-medium mx-1'>Balance: </span>
+                        <span className='text-lg sm:text-xl md:text-2xl text-newThemeColor font-medium mx-1'>Balance: </span>
                         {/* <span className='text-2xl text-[#e7e1e1] font-medium'>{isFetched && `${formatBalance(balance?.value ?? BigInt(0))}`}</span> */}
                         {/* <span className='text-2xl text-[#e7e1e1] font-medium'>{tokenA ? tokenA?.label === "JNFTC" ? formatBalance(balance ? balance?.value : BigInt("")) : tokenABalance : "No Token"}</span> */}
-                        <span className='text-lg sm:text-xl md:text-2xl text-liquidityTextColor font-medium mx-1'>{tokenA ? tokenA?.label === "JNFTC" ? formatBalance(balance ? balance?.value : BigInt("")) : tokenABalance : "No Token"}</span>
+                        <span className='text-lg sm:text-xl md:text-2xl text-newThemeColor font-medium mx-1'>{tokenA ? tokenA?.label === "JNFTC" ? formatBalance(balance ? balance?.value : BigInt("")) : tokenABalance : "No Token"}</span>
 
                     </div>
 
@@ -215,7 +215,7 @@ const LiquidityModal = (): React.JSX.Element => {
                     onChange={(e: React.ChangeEvent<HTMLInputElement>) => setTokenAAmount(e?.target?.value)}
                     />
                     {/* <span className='text-2xl text-[#e7e1e1] font-medium cursor-pointer content-font' onClick={() => setWjnftcAmount(formatBalance(balance?.value ?? BigInt(0)))}>Max</span> */}
-                    <span className='text-2xl md:text-3xl text-[#e7e1e1] font-medium cursor-pointer content-font' onClick={() => setTokenAAmount(tokenA?.label === "JNFTC" ? formatBalance(balance ? balance?.value : BigInt("")): tokenABalance)}>Max</span>
+                    <span className='text-2xl md:text-3xl text-[#FFFFFF] font-medium cursor-pointer content-font' onClick={() => setTokenAAmount(tokenA?.label === "JNFTC" ? formatBalance(balance ? balance?.value : BigInt("")): tokenABalance)}>Max</span>
 
                 </div>
 
@@ -228,16 +228,16 @@ const LiquidityModal = (): React.JSX.Element => {
                     {/* <span className='text-2xl text-[#e7e1e1] font-semibold'>USDT</span> */}
                     {/* <span className='text-2xl text-[#e7e1e1] font-semibold'>WFT</span> */}
 
-                    <Combobox className='text-liquidityTextColor border-liquidityTextColor border-2' itemData={liquidityConfig} selectedItem={tokenB} setSelectedItem={setTokenB} placeholder='Token'/>
+                    <Combobox className='text-newThemeColor border-newThemeColor border-2' itemData={liquidityConfig} selectedItem={tokenB} setSelectedItem={setTokenB} placeholder='Token'/>
 
                     <div>
 
                         {/* <span className='text-2xl text-[#e7e1e1] font-medium'>Balance: </span> */}
-                        <span className='text-lg sm:text-xl md:text-2xl text-liquidityTextColor font-medium'>Balance: </span>
+                        <span className='text-lg sm:text-xl md:text-2xl text-newThemeColor font-medium'>Balance: </span>
                         {/* <span className='text-2xl text-[#e7e1e1] font-medium'>{isFetched && `${usdtBalance}`}</span> */}
                         {/* <span className='text-2xl text-[#e7e1e1] font-medium'>{isFetched && `${wftBalance}`}</span> */}
                         {/* <span className='text-2xl text-[#e7e1e1] font-medium'>{tokenB ? tokenB?.label === "JNFTC" ? formatBalance(balance ? balance?.value : BigInt("")) : tokenBBalance : "No Token"}</span> */}
-                        <span className='text-lg sm:text-xl md:text-2xl text-liquidityTextColor font-medium'>{tokenB ? tokenB?.label === "JNFTC" ? formatBalance(balance ? balance?.value : BigInt("")) : tokenBBalance : "No Token"}</span>
+                        <span className='text-lg sm:text-xl md:text-2xl text-newThemeColor font-medium'>{tokenB ? tokenB?.label === "JNFTC" ? formatBalance(balance ? balance?.value : BigInt("")) : tokenBBalance : "No Token"}</span>
 
                     </div>
 
@@ -267,11 +267,11 @@ const LiquidityModal = (): React.JSX.Element => {
 
 
                     {/* <span className='text-xl text-[#e7e1e1] font-semibold'>Fees</span> */}
-                    <span className='text-xl md:text-2xl text-liquidityTextColor font-semibold'>Fees</span>
+                    <span className='text-xl md:text-2xl text-newThemeColor font-semibold'>Fees</span>
 
                     <div className='flex items-center justify-center gap-2'>
                         {/* <span className='text-[#e7e1e1] text-lg'>0.2%</span> */}
-                        <span className='text-liquidityTextColor text-xl md:text-2xl font-semibold'>0.2%</span>
+                        <span className='text-newThemeColor text-xl md:text-2xl font-semibold'>0.2%</span>
                         {/* <FaAngleDown className={`text-[#e7e1e1] cursor-pointer ${showDetails ? "transition transform duration-150 ease-in rotate-180" : "transition transform ease-out duration-300 rotate-0"}`} size={20} onClick={() => setShowDetails(!showDetails)} /> */}
 
                     </div>

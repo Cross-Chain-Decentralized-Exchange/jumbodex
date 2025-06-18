@@ -265,7 +265,7 @@ const PositionModal = (): React.JSX.Element => {
 
           <div className='flex justify-start w-full mb-4'>
 
-            <Combobox className='text-liquidityTextColor border-liquidityTextColor border-2' selectedItem={selectedPair} setSelectedItem={setSelectedPair} itemData={userPairConfig!} placeholder='Pair' />
+            <Combobox className='text-newThemeColor border-newThemeColor border-2' selectedItem={selectedPair} setSelectedItem={setSelectedPair} itemData={userPairConfig!} placeholder='Pair' />
 
           </div>
 
@@ -381,7 +381,7 @@ const PositionModal = (): React.JSX.Element => {
         </div>
         :
 
-        <div className='text-3xl text-[#000000]'>You Haven't Joined Any Pool Yet</div>
+        <div className='text-3xl text-newThemeColor'>You Haven't Joined Any Pool Yet</div>
 
       }
 

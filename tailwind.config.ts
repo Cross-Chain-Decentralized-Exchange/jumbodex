@@ -50,7 +50,7 @@ export default {
   				'4': 'hsl(var(--chart-4))',
   				'5': 'hsl(var(--chart-5))'
   			},
-			liquidityTextColor: "#171D53"
+			newThemeColor: "#171D53"
   		},
   		borderRadius: {
   			lg: 'var(--radius)',

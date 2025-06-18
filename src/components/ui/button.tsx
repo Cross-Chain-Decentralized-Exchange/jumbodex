@@ -26,6 +26,8 @@ const buttonVariants = cva(
         custom4: "border-[1px] border-white text-2xl text-[#7c35c5] bg-[#e7e1e1] font-semibold bg-transparent cursor-pointer transition-all ease-in-out duration-300 hover:border-none",
         swap: "border-none transition-all ease-in-out duration-300 text-xl md:text-2xl",
         liquidity: "border-none transition-all ease-in-out duration-300 text-xl md:text-2xl",
+        stake: "border-none transition-all ease-in-out duration-300 text-xl md:text-2xl",
+        unstake: "border-none transition-all ease-in-out duration-300 text-xl md:text-2xl",
 
       },
       size: {
@@ -39,6 +41,8 @@ const buttonVariants = cva(
         custom4: "w-[12rem] h-[3.5rem] bg-white rounded-xl",
         swap: "min-w-[8rem] h-[3.5rem] bg-[#171D53] rounded-xl text-white px-3",
         liquidity: "min-w-[8rem] h-[3.5rem] bg-[#171D53] rounded-xl text-white px-3",
+        stake: "min-w-[8rem] h-[3.5rem] bg-[#171D53] rounded-xl text-white px-3",
+        unstake: "min-w-[8rem] h-[3.5rem] bg-[#171D53] rounded-xl text-white px-3",
 
       },
     },

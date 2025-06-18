@@ -13,10 +13,10 @@ import { useAccount, useChainId, useSwitchChain } from 'wagmi';
 const Page = (): React.JSX.Element => {
 
     const { address } = useAccount();
-        // const chainId = getChainId(wagmiConfig);
-        const chainId = useChainId();
-        const router = useRouter();
-        const {switchChainAsync} = useSwitchChain();
+    // const chainId = getChainId(wagmiConfig);
+    const chainId = useChainId();
+    const router = useRouter();
+    const { switchChainAsync } = useSwitchChain();
 
     const [activeTab, setActiveTab] = useState<number>(0);
     const [availableTokenAmount, setAvailableTokenAmount] = useState<number>(0);
@@ -26,7 +26,7 @@ const Page = (): React.JSX.Element => {
     const [rewardRate, setRewardRate] = useState<number>(0);
 
 
-    const getStakedAmount = async() => {
+    const getStakedAmount = async () => {
         try {
 
             const stakedAmount = await getTotalStakedAmount(address!, STAKING_CONTRACT_ADDRESS, StakeABI as []);
@@ -37,7 +37,7 @@ const Page = (): React.JSX.Element => {
         }
     }
 
-    const getLockedAmount = async() => {
+    const getLockedAmount = async () => {
         try {
 
             const lockedAmount = await getTotalLockedAmount(address!, STAKING_CONTRACT_ADDRESS, StakeABI as []);
@@ -49,7 +49,7 @@ const Page = (): React.JSX.Element => {
         }
     }
 
-    const getTotalUserRewards = async() => {
+    const getTotalUserRewards = async () => {
         try {
 
             const amount = await getTotalRewards(address!, STAKING_CONTRACT_ADDRESS, StakeABI as []);
@@ -62,7 +62,7 @@ const Page = (): React.JSX.Element => {
         }
     }
 
-    const getRewardRate = async() => {
+    const getRewardRate = async () => {
 
         try {
 
@@ -78,13 +78,13 @@ const Page = (): React.JSX.Element => {
 
     }
 
-    const fetchData = async() => {
+    const fetchData = async () => {
 
         try {
 
-                await getStakedAmount();
-                await getLockedAmount();
-                await getTotalUserRewards();            
+            await getStakedAmount();
+            await getLockedAmount();
+            await getTotalUserRewards();
 
         } catch (error) {
 
@@ -96,7 +96,7 @@ const Page = (): React.JSX.Element => {
 
     useEffect(() => {
 
-        const intervalId = setInterval(async() => {
+        const intervalId = setInterval(async () => {
 
             if (address) {
                 await fetchData();
@@ -115,56 +115,69 @@ const Page = (): React.JSX.Element => {
 
     }, [address, totalStakedAmount, lockedAmount, rewardRate, rewardRate])
 
-      useEffect(() => {
-  
-      if(!address){
-  
-        router?.push("/");
-  
-      }
-  
-      if(chainId !== ProtoJumbo.id){
-  
+    useEffect(() => {
+
+        if (!address) {
+
+            router?.push("/");
+
+        }
+
+        if (chainId !== ProtoJumbo.id) {
+
+            console.log("current chain id is", chainId);
+
+            // switchChain()
+
+            switchChainAsync({ chainId: ProtoJumbo.id })
+
+        }
+
         console.log("current chain id is", chainId);
-  
-        // switchChain()
-  
-        switchChainAsync({chainId: ProtoJumbo.id})
-        
-      }
-  
-      console.log("current chain id is", chainId);
-  
-      
+
+
     }, [address, chainId])
 
     return (
         <div className='flex items-center justify-center gap-10 flex-col mt-20 mb-40 mx-10 md:mx-0'>
 
-            <div className='flex items-center justify-center flex-row gap-20'>
+            <div className='flex items-center justify-center flex-col gap-20 w-full'>
 
-                <div className={`${activeTab === 0 ? "text-[#7C35C5] border-[#7C35C5] font-semibold" : "text-[#e7e1e1] border-white font-normal"} text-3xl cursor-pointer border-b-2 pb-2 content-font`} onClick={() => setActiveTab(0)}>Stake</div>
-                <div className={`${activeTab === 1 ? "text-[#7C35C5] border-[#7C35C5] font-semibold" : "text-[#e7e1e1] border-white font-normal"} text-3xl cursor-pointer border-b-2 pb-2 content-font`} onClick={() => setActiveTab(1)}>Unstake</div>
+                <div className='flex items-center justify-center flex-row gap-10'>
+
+                    <span className={`text-2xl sm:text-3xl md:text-5xl ${activeTab === 0 ? "text-[#FFFFFF] border-[#FFFFFF] border-b-2 font-semibold" : "text-[#e7e1e1]  font-normal"} pb-2 cursor-pointer content-font`} onClick={() => setActiveTab(0)}>Stake</span>
+                    <span className={`text-2xl sm:text-3xl md:text-5xl ${activeTab === 1 ? "text-[#FFFFFF] border-[#FFFFFF] border-b-2 font-semibold" : "text-[#e7e1e1]  font-normal"}  pb-2 cursor-pointer content-font`} onClick={() => setActiveTab(1)}>Unstake</span>
+
+                    {/* <div className={`${activeTab === 0 ? "text-[#7C35C5] border-[#7C35C5] font-semibold" : "text-[#e7e1e1] border-white font-normal"} text-3xl cursor-pointer border-b-2 pb-2 content-font`} onClick={() => setActiveTab(0)}>Stake</div>
+                    <div className={`${activeTab === 1 ? "text-[#7C35C5] border-[#7C35C5] font-semibold" : "text-[#e7e1e1] border-white font-normal"} text-3xl cursor-pointer border-b-2 pb-2 content-font`} onClick={() => setActiveTab(1)}>Unstake</div> */}
+
+                </div>
+
+                <div className='flex items-center justify-center w-full'>
+
+                    {
+                        activeTab === 0 ?
+
+                            <StakeModal
+                                totalStakedAmount={totalStakedAmount}
+                                rewardRate={rewardRate}
+                            />
+                            :
+                            <UnstakeModal
+                                availableTokenAmount={availableTokenAmount}
+                                setAvailableTokenAmount={setAvailableTokenAmount}
+                                totalStakedAmount={totalStakedAmount}
+                                lockedAmount={lockedAmount}
+                                rewardAmount={rewardAmount}
+                            />
+
+                    }
+
+                </div>
 
             </div>
 
-            {
-                activeTab === 0 ?
 
-                    <StakeModal
-                        totalStakedAmount={totalStakedAmount}
-                        rewardRate={rewardRate}
-                    />
-                    :
-                    <UnstakeModal
-                        availableTokenAmount={availableTokenAmount}
-                        setAvailableTokenAmount={setAvailableTokenAmount}
-                        totalStakedAmount={totalStakedAmount}
-                        lockedAmount={lockedAmount}
-                        rewardAmount={rewardAmount}
-                    />
-
-            }
 
         </div>
     )
