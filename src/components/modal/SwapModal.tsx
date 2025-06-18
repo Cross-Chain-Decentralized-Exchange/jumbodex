@@ -31,6 +31,8 @@ import { getTransaction } from "wagmi/actions";
 
 
 
+
+
 const SwapModal = (): React.JSX.Element => {
 
     const { address } = useAccount();
@@ -474,7 +476,9 @@ const SwapModal = (): React.JSX.Element => {
 
 
     return (
-        <div className="relative min-h-[37rem] max-w-[35rem] w-full rounded-2xl flex items-center justify-center gap-5 flex-col px-6 py-4 shadow-custom">
+
+        // <div className="relative min-h-[42rem] max-w-[40rem] w-full rounded-[2rem] border-2 shadow-[0_0_0_4px_white] flex items-center justify-center gap-5 mx-5 flex-col p-10  bg-[#B7C3FF]">
+        <div className="relative min-h-[40rem] md:min-h-[42rem] max-w-[38rem] md:max-w-[40rem] w-full rounded-[2rem] outline outline-2 outline-white outline-offset-[10px] flex items-center justify-center gap-5 mx-5 flex-col p-10  bg-[#B7C3FF]">
 
             {
 
@@ -499,7 +503,8 @@ const SwapModal = (): React.JSX.Element => {
                 <GiSettingsKnobs className='rotate-90 cursor-pointer text-white' size={20} onClick={() => setShowSettings(true)} />
             </div> */}
 
-            <div className='flex items-center justify-center gap-7 flex-col w-full bg-[#0F0F0F] p-5 rounded-xl content-font'>
+            {/* <div className='flex items-center justify-center gap-7 flex-col w-full bg-[#0F0F0F] p-5 rounded-xl content-font'> */}
+            <div className='flex items-center justify-center gap-7 flex-col w-full bg-[#171D53] p-5 rounded-xl content-font'>
 
                 <div className='flex justify-start w-full'>
                     <span className='text-2xl text-[#e7e1e1] font-semibold'>
@@ -520,7 +525,7 @@ const SwapModal = (): React.JSX.Element => {
                     }
 
                     <Input
-                        className='w-[5rem] h-[2rem] bg-transparent text-[#e7e1e1] border border-white'
+                        className='max-w-[15rem] w-full h-[3rem] ml-5 mr-2 text-2xl bg-transparent text-[#e7e1e1] border border-white'
                         value={amount ? amount : ""}
                         onChange={(e: React.ChangeEvent<HTMLInputElement>) => setAmount(e.target.value)}
                         type='number'
@@ -531,7 +536,7 @@ const SwapModal = (): React.JSX.Element => {
                 </div>
                 <div className='flex items-center justify-between w-full'>
 
-                    <span className='text-2xl text-[#e7e1e1] font-medium'>Balance</span>
+                    <span className='text-lg sm:text-xl md:text-2xl text-[#e7e1e1] font-medium mx-1'>Balance</span>
                     {/* <span className='text-2xl text-[#e7e1e1] font-medium'>{tokenChange ? isFetched && (`${usdtBalance} USDT`) : isFetched && `${(formatBalance(balance?.value!))} ${balance?.symbol}`}</span> */}
                     {/* <span className='text-2xl text-[#e7e1e1] font-medium'>{tokenChange ? isFetched && (`${wftBalance} WFT`) : isFetched && `${(formatBalance(balance?.value ?? BigInt(0)))} ${balance?.symbol}`}</span> */}
                     {/* <span className='text-2xl text-[#e7e1e1] font-medium'>{tokenA ? tokenA?.label === "JNFTC" ? `${formatBalance(balance?.value!)} ${balance?.symbol}` : `${tokenABalance} ${tokenA?.label}` : "No Token"}</span> */}
@@ -540,26 +545,26 @@ const SwapModal = (): React.JSX.Element => {
 
                         tokenChange ?
 
-                            <span className='text-2xl text-[#e7e1e1] font-medium'>{tokenB ? tokenB?.label === "JNFTC" ? `${formatBalance(balance ? balance?.value : BigInt(""))} ${balance?.symbol}` : `${tokenBBalance} ${tokenB?.label}` : "No Token"}</span>
+                            <span className='text-lg sm:text-xl md:text-2xl text-[#e7e1e1] mx-1 font-medium'>{tokenB ? tokenB?.label === "JNFTC" ? `${formatBalance(balance ? balance?.value : BigInt(""))} ${balance?.symbol}` : `${tokenBBalance} ${tokenB?.label}` : "No Token"}</span>
 
                             :
-                            <span className='text-2xl text-[#e7e1e1] font-medium'>{tokenA ? tokenA?.label === "JNFTC" ? `${formatBalance(balance ? balance?.value : BigInt(""))} ${balance?.symbol}` : `${tokenABalance} ${tokenA?.label}` : "No Token"}</span>
+
+                            <span className='text-lg sm:text-xl md:text-2xl text-[#e7e1e1] mx-1 font-medium'>{tokenA ? tokenA?.label === "JNFTC" ? `${formatBalance(balance ? balance?.value : BigInt(""))} ${balance?.symbol}` : `${tokenABalance} ${tokenA?.label}` : "No Token"}</span>
 
                     }
-
 
                 </div>
 
             </div>
 
-            <div className='absolute flex items-center justify-center top-[123px]'>
+            <div className='absolute flex items-center justify-center top-[145px]'>
 
 
                 <Image
 
                     src={"/assets/SwapPage/SwapIcon.svg"}
-                    height={25}
-                    width={25}
+                    height={30}
+                    width={30}
                     alt='swap'
                     className='bg-white rounded-full p-1 cursor-pointer'
                     onClick={() => setTokenChange(!tokenChange)}
@@ -569,7 +574,8 @@ const SwapModal = (): React.JSX.Element => {
             </div>
 
 
-            <div className='flex items-center justify-center gap-7 flex-col w-full bg-[#0F0F0F] p-5 rounded-xl content-font'>
+            {/* <div className='flex items-center justify-center gap-7 flex-col w-full bg-[#0F0F0F] p-5 rounded-xl content-font'> */}
+            <div className='flex items-center justify-center gap-7 flex-col w-full bg-[#171D53] p-5 rounded-xl content-font'>
 
                 <div className='flex justify-start w-full'>
                     <span className='text-2xl text-[#e7e1e1] font-semibold'>
@@ -591,7 +597,7 @@ const SwapModal = (): React.JSX.Element => {
 
                     }
                     <Input
-                        className='w-[5rem] h-[2rem] bg-transparent text-[#e7e1e1] border-none'
+                        className='max-w-[15rem] w-full h-[3rem] ml-5 mr-2 text-2xl bg-transparent text-[#e7e1e1] border-none'
                         readOnly={true}
                         value={amount ? amountOut : ""}
                     // type='number'
@@ -602,16 +608,16 @@ const SwapModal = (): React.JSX.Element => {
                 </div>
                 <div className='flex items-center justify-between w-full'>
 
-                    <span className='text-2xl text-[#e7e1e1] font-medium'>Balance</span>
+                    <span className='text-lg sm:text-xl md:text-2xl text-[#e7e1e1] font-medium mx-1'>Balance</span>
                     {/* <span className='text-2xl text-[#e7e1e1] font-medium'>{tokenChange ? isFetched && `${formatBalance(balance?.value ?? BigInt(0))} ${balance?.symbol}` : isFetched && (`${wftBalance} WFT`)}</span> */}
                     {
 
                         tokenChange ?
 
-                            <span className='text-2xl text-[#e7e1e1] font-medium'>{tokenA ? tokenA?.label === "JNFTC" ? `${formatBalance(balance ? balance?.value : BigInt(""))} ${balance?.symbol}` : `${tokenABalance} ${tokenA?.label}` : "No Token"}</span>
+                            <span className='text-lg sm:text-xl md:text-2xl text-[#e7e1e1] font-medium mx-1'>{tokenA ? tokenA?.label === "JNFTC" ? `${formatBalance(balance ? balance?.value : BigInt(""))} ${balance?.symbol}` : `${tokenABalance} ${tokenA?.label}` : "No Token"}</span>
 
                             :
-                            <span className='text-2xl text-[#e7e1e1] font-medium'>{tokenB ? tokenB?.label === "JNFTC" ? `${formatBalance(balance ? balance?.value : BigInt(""))} ${balance?.symbol}` : `${tokenBBalance} ${tokenB?.label}` : "No Token"}</span>
+                            <span className='text-lg sm:text-xl md:text-2xl text-[#e7e1e1] font-medium mx-1'>{tokenB ? tokenB?.label === "JNFTC" ? `${formatBalance(balance ? balance?.value : BigInt(""))} ${balance?.symbol}` : `${tokenBBalance} ${tokenB?.label}` : "No Token"}</span>
 
                     }
 
@@ -620,13 +626,14 @@ const SwapModal = (): React.JSX.Element => {
 
             </div>
 
-            <div className='flex items-center justify-center w-full px-5 py-2 gap-3 bg-[#0F0F0F] flex-col rounded-xl'>
+            {/* <div className='flex items-center justify-center w-full px-5 py-2 gap-3 bg-[#0F0F0F] flex-col rounded-xl'> */}
+            <div className='flex items-center justify-center w-full px-5 py-2 gap-3 bg-[#171D53] flex-col rounded-xl'>
 
                 <div className='flex items-center justify-between w-full content-font'>
 
 
                     {/* <span className='text-xl text-[#e7e1e1] font-medium'>1JNFTC = $30 USDT</span> */}
-                    <span className='text-xl text-[#e7e1e1] font-medium'>Slippage Tolerance</span>
+                    <span className='text-lg md:text-xl text-[#e7e1e1] font-medium'>Slippage Tolerance</span>
 
                     <div className='flex items-center justify-between gap-2'>
 
@@ -663,13 +670,14 @@ const SwapModal = (): React.JSX.Element => {
             </div>
 
 
-            <div className='flex items-center justify-center w-full px-5 py-2 gap-3 bg-[#0F0F0F] flex-col rounded-xl'>
+            {/* <div className='flex items-center justify-center w-full px-5 py-2 gap-3 bg-[#0F0F0F] flex-col rounded-xl'> */}
+            <div className='flex items-center justify-center w-full px-5 py-2 gap-3 bg-[#171D53] flex-col rounded-xl'>
 
                 <div className='flex items-center justify-between w-full content-font'>
 
 
                     {/* <span className='text-xl text-[#e7e1e1] font-medium'>1JNFTC = $30 USDT</span> */}
-                    <span className='text-xl text-[#e7e1e1] font-medium'>Swap Details</span>
+                    <span className='text-lg md:text-xl text-[#e7e1e1] font-medium'>Swap Details</span>
                     <span><FaAngleDown className={`text-[#e7e1e1] cursor-pointer ${showDetails ? "transition transform duration-150 ease-in rotate-180" : "transition transform ease-out duration-300 rotate-0"}`} size={20} onClick={() => setShowDetails(!showDetails)} /></span>
 
                 </div>
@@ -687,8 +695,8 @@ const SwapModal = (): React.JSX.Element => {
                         </div> */}
                         <div className='flex items-center justify-between w-full content-font'>
 
-                            <span className='text-[#e7e1e1] text-lg font-normal'>Minimum Receive</span>
-                            <span className='text-[#e7e1e1] text-lg font-normal'>{amount && amountOut ? amountOut : "calculating..."} {amount && amountOut && (tokenChange ? tokenA?.label : tokenB?.label)}</span>
+                            <span className='text-[#e7e1e1] text-base md:text-lg font-normal'>Minimum Receive</span>
+                            <span className='text-[#e7e1e1] text-base md:text-lg font-normal'>{amount && amountOut ? amountOut?.slice(0, (amountOut?.indexOf(".") + 8)) : "calculating..."} {amount && amountOut && (tokenChange ? tokenA?.label : tokenB?.label)}</span>
 
                         </div>
                         {/* 
@@ -714,17 +722,275 @@ const SwapModal = (): React.JSX.Element => {
             </div>
 
 
-            <div className='flex items-center justify-center mb-2 mt-5'>
+            <div className='flex items-center justify-center my-2'>
 
-                {/* <Button variant={"custom"} size={"custom"} className='bg-[#7C35C5] border-none' onClick={swapTokens}>Swap</Button> */}
+                <Button variant={"swap"} size={"swap"} onClick={swapTokens}>{isNativeToken ? 'Swap' : "Cross Chain Swap"}</Button>
 
-                <CustomGradientButton name={isNativeToken ? 'Swap' : "Cross Chain Swap"} size='lg' className='h-[3rem] w-[12rem] hover:bg-transparent content-font' onClick={swapTokens} disabled={isSwapping} />
+                {/* <CustomGradientButton name={isNativeToken ? 'Swap' : "Cross Chain Swap"} size='lg' className='h-[3rem] w-[12rem] hover:bg-transparent content-font' onClick={swapTokens} disabled={isSwapping} /> */}
 
             </div>
 
 
         </div>
+
+
+
+       
     )
+
+
+    // return (
+    //     <div className="relative min-h-[37rem] max-w-[35rem] w-full rounded-2xl flex items-center justify-center gap-5 flex-col px-6 py-4 shadow-custom">
+
+    //         {
+
+    //             showSetings &&
+
+
+    //             <div className='absolute z-10'>
+
+    //                 <SettingsModal
+
+    //                     setShowSettings={setShowSettings}
+
+    //                 />
+
+    //             </div>
+
+
+    //         }
+
+
+    //         {/* <div className='flex justify-end w-full px-1'>
+    //             <GiSettingsKnobs className='rotate-90 cursor-pointer text-white' size={20} onClick={() => setShowSettings(true)} />
+    //         </div> */}
+
+    //         <div className='flex items-center justify-center gap-7 flex-col w-full bg-[#0F0F0F] p-5 rounded-xl content-font'>
+
+    //             <div className='flex justify-start w-full'>
+    //                 <span className='text-2xl text-[#e7e1e1] font-semibold'>
+    //                     From
+    //                 </span>
+    //             </div>
+    //             <div className='flex items-center justify-between w-full'>
+
+    //                 {/* <span className='text-2xl text-[#e7e1e1] font-semibold'>{tokenChange ? "WFT" : "JNFTC"}</span> */}
+
+    //                 {
+
+    //                     tokenChange ?
+
+    //                         <Combobox itemData={swapConfig} selectedItem={tokenB} setSelectedItem={setTokenB} placeholder='Token' />
+    //                         :
+    //                         <Combobox itemData={swapConfig} selectedItem={tokenA} setSelectedItem={setTokenA} placeholder='Token' />
+    //                 }
+
+    //                 <Input
+    //                     className='w-[5rem] h-[2rem] bg-transparent text-[#e7e1e1] border border-white'
+    //                     value={amount ? amount : ""}
+    //                     onChange={(e: React.ChangeEvent<HTMLInputElement>) => setAmount(e.target.value)}
+    //                     type='number'
+    //                     required={true}
+    //                 />
+
+
+    //             </div>
+    //             <div className='flex items-center justify-between w-full'>
+
+    //                 <span className='text-2xl text-[#e7e1e1] font-medium'>Balance</span>
+    //                 {/* <span className='text-2xl text-[#e7e1e1] font-medium'>{tokenChange ? isFetched && (`${usdtBalance} USDT`) : isFetched && `${(formatBalance(balance?.value!))} ${balance?.symbol}`}</span> */}
+    //                 {/* <span className='text-2xl text-[#e7e1e1] font-medium'>{tokenChange ? isFetched && (`${wftBalance} WFT`) : isFetched && `${(formatBalance(balance?.value ?? BigInt(0)))} ${balance?.symbol}`}</span> */}
+    //                 {/* <span className='text-2xl text-[#e7e1e1] font-medium'>{tokenA ? tokenA?.label === "JNFTC" ? `${formatBalance(balance?.value!)} ${balance?.symbol}` : `${tokenABalance} ${tokenA?.label}` : "No Token"}</span> */}
+
+    //                 {
+
+    //                     tokenChange ?
+
+    //                         <span className='text-2xl text-[#e7e1e1] font-medium'>{tokenB ? tokenB?.label === "JNFTC" ? `${formatBalance(balance ? balance?.value : BigInt(""))} ${balance?.symbol}` : `${tokenBBalance} ${tokenB?.label}` : "No Token"}</span>
+
+    //                         :
+    //                         <span className='text-2xl text-[#e7e1e1] font-medium'>{tokenA ? tokenA?.label === "JNFTC" ? `${formatBalance(balance ? balance?.value : BigInt(""))} ${balance?.symbol}` : `${tokenABalance} ${tokenA?.label}` : "No Token"}</span>
+
+    //                 }
+
+
+    //             </div>
+
+    //         </div>
+
+    //         <div className='absolute flex items-center justify-center top-[123px]'>
+
+
+    //             <Image
+
+    //                 src={"/assets/SwapPage/SwapIcon.svg"}
+    //                 height={25}
+    //                 width={25}
+    //                 alt='swap'
+    //                 className='bg-white rounded-full p-1 cursor-pointer'
+    //                 onClick={() => setTokenChange(!tokenChange)}
+
+    //             />
+
+    //         </div>
+
+
+    //         <div className='flex items-center justify-center gap-7 flex-col w-full bg-[#0F0F0F] p-5 rounded-xl content-font'>
+
+    //             <div className='flex justify-start w-full'>
+    //                 <span className='text-2xl text-[#e7e1e1] font-semibold'>
+    //                     To
+    //                 </span>
+    //             </div>
+    //             <div className='flex items-center justify-between w-full'>
+
+    //                 {/* <span className='text-2xl text-[#e7e1e1] font-semibold'>{tokenChange ? "JNFTC" : "USDT"}</span> */}
+    //                 {/* <span className='text-2xl text-[#e7e1e1] font-semibold'>{tokenChange ? "JNFTC" : "WFT"}</span> */}
+    //                 {
+    //                     tokenChange ?
+
+    //                         <Combobox itemData={swapConfig} selectedItem={tokenA} setSelectedItem={setTokenA} placeholder='Token' />
+
+    //                         :
+
+    //                         <Combobox itemData={swapConfig} selectedItem={tokenB} setSelectedItem={setTokenB} placeholder='Token' />
+
+    //                 }
+    //                 <Input
+    //                     className='w-[5rem] h-[2rem] bg-transparent text-[#e7e1e1] border-none'
+    //                     readOnly={true}
+    //                     value={amount ? amountOut : ""}
+    //                 // type='number'
+    //                 // required={true}
+
+    //                 />
+
+    //             </div>
+    //             <div className='flex items-center justify-between w-full'>
+
+    //                 <span className='text-2xl text-[#e7e1e1] font-medium'>Balance</span>
+    //                 {/* <span className='text-2xl text-[#e7e1e1] font-medium'>{tokenChange ? isFetched && `${formatBalance(balance?.value ?? BigInt(0))} ${balance?.symbol}` : isFetched && (`${wftBalance} WFT`)}</span> */}
+    //                 {
+
+    //                     tokenChange ?
+
+    //                         <span className='text-2xl text-[#e7e1e1] font-medium'>{tokenA ? tokenA?.label === "JNFTC" ? `${formatBalance(balance ? balance?.value : BigInt(""))} ${balance?.symbol}` : `${tokenABalance} ${tokenA?.label}` : "No Token"}</span>
+
+    //                         :
+    //                         <span className='text-2xl text-[#e7e1e1] font-medium'>{tokenB ? tokenB?.label === "JNFTC" ? `${formatBalance(balance ? balance?.value : BigInt(""))} ${balance?.symbol}` : `${tokenBBalance} ${tokenB?.label}` : "No Token"}</span>
+
+    //                 }
+
+
+    //             </div>
+
+    //         </div>
+
+    //         <div className='flex items-center justify-center w-full px-5 py-2 gap-3 bg-[#0F0F0F] flex-col rounded-xl'>
+
+    //             <div className='flex items-center justify-between w-full content-font'>
+
+
+    //                 {/* <span className='text-xl text-[#e7e1e1] font-medium'>1JNFTC = $30 USDT</span> */}
+    //                 <span className='text-xl text-[#e7e1e1] font-medium'>Slippage Tolerance</span>
+
+    //                 <div className='flex items-center justify-between gap-2'>
+
+    //                     <span className='text-[#e7e1e1] text-lg font-semibold'>{slippageValue?.label ?? "0.1%"}</span>
+    //                     <span><FaAngleDown className={`text-[#e7e1e1] cursor-pointer ${showSlippage ? "transition transform duration-150 ease-in rotate-180" : "transition transform ease-out duration-300 rotate-0"}`} size={20} onClick={() => setShowSlippage(!showSlippage)} /></span>
+
+    //                 </div>
+
+    //             </div>
+
+    //             {
+
+    //                 showSlippage &&
+
+    //                 // (<div className='flex justify-start flex-row gap-2 w-full'>
+
+
+    //                 //     <Button variant={"custom2"} size={"custom2"} className='text-[#e7e1e1] font-bold' onClick={() => setSlippageValue("0.10%")}>0.10%</Button>
+    //                 //     <Button variant={"custom2"} size={"custom2"} className='text-[#e7e1e1] font-bold' onClick={() => setSlippageValue("0.50%")}>0.50%</Button>
+    //                 //     <Button variant={"custom2"} size={"custom2"} className='text-[#e7e1e1] font-bold' onClick={() => setSlippageValue("1.00%")}>1.00%</Button>
+
+    //                 // </div>)
+
+    //                 <div className='flex justify-start w-full'>
+
+    //                     <Combobox selectedItem={slippageValue} setSelectedItem={setSlippageValue} placeholder='Slippage' itemData={SlippageConfig} />
+
+    //                 </div>
+
+
+    //             }
+
+
+    //         </div>
+
+
+    //         <div className='flex items-center justify-center w-full px-5 py-2 gap-3 bg-[#0F0F0F] flex-col rounded-xl'>
+
+    //             <div className='flex items-center justify-between w-full content-font'>
+
+
+    //                 {/* <span className='text-xl text-[#e7e1e1] font-medium'>1JNFTC = $30 USDT</span> */}
+    //                 <span className='text-xl text-[#e7e1e1] font-medium'>Swap Details</span>
+    //                 <span><FaAngleDown className={`text-[#e7e1e1] cursor-pointer ${showDetails ? "transition transform duration-150 ease-in rotate-180" : "transition transform ease-out duration-300 rotate-0"}`} size={20} onClick={() => setShowDetails(!showDetails)} /></span>
+
+    //             </div>
+
+    //             {
+
+    //                 showDetails &&
+    //                 (<div className='flex items-center justify-center w-full flex-col gap-2'>
+
+    //                     {/* <div className='flex items-center justify-between w-full'>
+
+    //                         <span className='text-[#e7e1e1] text-lg font-normal'>Slippage Tolerance</span>
+    //                         <span className='text-[#e7e1e1] text-lg font-normal'>0.5%</span>
+
+    //                     </div> */}
+    //                     <div className='flex items-center justify-between w-full content-font'>
+
+    //                         <span className='text-[#e7e1e1] text-lg font-normal'>Minimum Receive</span>
+    //                         <span className='text-[#e7e1e1] text-lg font-normal'>{amount && amountOut ? amountOut : "calculating..."} {amount && amountOut && (tokenChange ? tokenA?.label : tokenB?.label)}</span>
+
+    //                     </div>
+    //                     {/* 
+    //                     <div className='flex items-center justify-between w-full content-font'>
+
+    //                         <span className='text-[#e7e1e1] text-lg font-normal'>Estimated Gas</span>
+    //                         <span className='text-[#e7e1e1] text-lg font-normal'>{amount && amountOut ? estimatedGas : "0"}</span>
+
+    //                     </div> */}
+    //                     {/* <div className='flex items-center justify-between w-full content-font'>
+
+    //                         <span className='text-[#e7e1e1] text-lg font-normal'>Network Fee</span>
+    //                         <span className='text-[#e7e1e1] text-lg font-normal'>0.7545JNFTC</span>
+
+    //                     </div> */}
+
+
+    //                 </div>)
+
+    //             }
+
+
+    //         </div>
+
+
+    //         <div className='flex items-center justify-center mb-2 mt-5'>
+
+    //             {/* <Button variant={"custom"} size={"custom"} className='bg-[#7C35C5] border-none' onClick={swapTokens}>Swap</Button> */}
+
+    //             <CustomGradientButton name={isNativeToken ? 'Swap' : "Cross Chain Swap"} size='lg' className='h-[3rem] w-[12rem] hover:bg-transparent content-font' onClick={swapTokens} disabled={isSwapping} />
+
+    //         </div>
+
+
+    //     </div>
+    // )
 
 
 }

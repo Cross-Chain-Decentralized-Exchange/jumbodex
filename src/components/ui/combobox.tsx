@@ -22,7 +22,7 @@ import { ComboboxProps } from "@/types/types"
 
 
 
-const Combobox: React.FC<ComboboxProps> = ({itemData, selectedItem, setSelectedItem, placeholder}): React.JSX.Element => {
+const Combobox: React.FC<ComboboxProps> = ({itemData, selectedItem, setSelectedItem, placeholder, className}): React.JSX.Element => {
 
   const [open, setOpen] = React.useState(false)
 //   const [value, setValue] = React.useState("")
@@ -34,23 +34,25 @@ const Combobox: React.FC<ComboboxProps> = ({itemData, selectedItem, setSelectedI
           variant="outline"
           role="combobox"
           aria-expanded={open}
-          className="w-[100px] justify-between bg-transparent text-[#e7e1e1]"
+          // className="w-[100px] justify-between bg-transparent text-[#e7e1e1]"
+          className={cn("w-[90px] sm:w-[110px] h-[30px] text-lg sm:text-xl rounded-lg px-2 justify-between bg-transparent text-[#e7e1e1]", className)}
         >
           {selectedItem
             ? itemData.find((item) => item?.value === selectedItem?.value)?.label
             : `Select ${placeholder}`}
-          <ChevronsUpDown className="opacity-50" />
+          <ChevronsUpDown className="opacity-50 mr-1" />
         </Button>
       </PopoverTrigger>
-      <PopoverContent className="w-[100px] p-0">
+      <PopoverContent className="w-[90px] text-xl sm:w-[110px] sm:text-2xl p-0">
         <Command>
-          <CommandInput placeholder={`Search ${placeholder}...`} />
+          <CommandInput className="text-xl" placeholder={`Search ${placeholder}...`} />
           <CommandList>
-            <CommandEmpty>{`No ${placeholder} found.`}</CommandEmpty>
+            <CommandEmpty className="text-xl text-center">{`No ${placeholder} found.`}</CommandEmpty>
             <CommandGroup>
               {itemData?.map((item) => (
                 <CommandItem
                     key={item?.value}
+                    className="text-xl"
                     onSelect={(label) => {
                     const selected = itemData?.find(t => t?.label?.toLowerCase() === label.toLowerCase())
                     if (selected) {

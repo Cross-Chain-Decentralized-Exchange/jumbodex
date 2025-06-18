@@ -105,6 +105,7 @@ export interface ComboboxProps{
     selectedItem: {label: string, value: string} | null;
     setSelectedItem: React.Dispatch<React.SetStateAction<{label: string, value: string} | null>>;
     placeholder: string;
+    className?: string;
 
 }
 

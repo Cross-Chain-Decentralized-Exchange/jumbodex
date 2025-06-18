@@ -89,20 +89,20 @@ const Header = (): React.JSX.Element => {
 
                 <div className='flex items-center justify-center gap-3'>
 
-                    {/* {
+                    {
 
-                        isConnected ?
+                        // isConnected ?
 
-                            <Button variant={"custom3"} size={"custom3"} onClick={() => disconnect()}>Disconnect</Button>
+                            // <Button variant={"custom3"} size={"custom3"} onClick={() => disconnect()}>Disconnect</Button>
                             
                             // <CustomGradientButton name='Disconnect' size='lg' className='h-[4rem] w-[10rem] hover:bg-transparent content-font text-xl' onClick={disconnect} />
-                            :
-                            <ConnectWallet />
+                            // <ConnectWallet handler={}/>
+                            // :
+                            <ConnectWallet/>
                             // <Button variant={"custom"} size={"custom"} className='w-[10rem] h-[3rem]' onClick={() => disconnect()}>Connect Wallet</Button>
 
-                    } */}
+                    }
 
-                    <ConnectWallet/>
 
                     {
 

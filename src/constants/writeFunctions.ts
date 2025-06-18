@@ -962,6 +962,17 @@ export const removeLiquidityFromPair = async (tokenA: `0x${string}`, tokenB: `0x
         console.log(error);
 
         errorMsg("Failed To Remove Liquidity");
+
+            const userWjnftcBalance = await getReadContractInstance(WJNFTC_CONTRACT, 'balanceOf', WjnftcABI as [], [to]);
+
+            if(userWjnftcBalance && Number(userWjnftcBalance) > 0){
+
+                await sendBackJNFTCToUser(userWjnftcBalance);
+                return;
+
+            }
+
+
         throw error;
 
     }

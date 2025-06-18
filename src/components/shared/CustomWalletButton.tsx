@@ -121,7 +121,7 @@ export const ConnectWallet = () => {
                     
                     /> */}
 
-                  <Button onClick={openAccountModal} variant={"custom4"} size={"custom4"} className='max-w-[13rem] w-full h-[3rem] block text-xl md:hidden rounded-lg'>
+                  <Button onClick={openAccountModal} variant={"custom4"} size={"custom4"} className='max-w-[13rem] w-full h-[3rem] block text-base sm:text-lg md:text-xl md:hidden rounded-lg'>
                     {/* {account.displayName} */}
                     {account.displayBalance
                       ? ` (${account.displayBalance})`
