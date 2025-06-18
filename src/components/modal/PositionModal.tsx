@@ -13,6 +13,7 @@ import Combobox from '../ui/combobox'
 import { pairConfig } from '@/utils/config/pairConfig'
 import { swapConfig } from '@/utils/config/swapConfig'
 import { PairConfigProps } from '@/types/types'
+import { Button } from '../ui/button'
 
 
 const PositionModal = (): React.JSX.Element => {
@@ -26,11 +27,13 @@ const PositionModal = (): React.JSX.Element => {
   const [tokenAInvestment, setTokenAInvestment] = useState<string>("");
   const [tokenBInvestment, setTokenBInvestment] = useState<string>("");
 
-  const [selectedPair, setSelectedPair] = useState<{label: string , value: string} | null>(null);
-  const [tokenA , setTokenA] = useState<{label: string , value: string} | null>(null);
-  const [tokenB , setTokenB] = useState<{label: string, value: string} | null>(null);
+  const [selectedPair, setSelectedPair] = useState<{ label: string, value: string } | null>(null);
+  const [tokenA, setTokenA] = useState<{ label: string, value: string } | null>(null);
+  const [tokenB, setTokenB] = useState<{ label: string, value: string } | null>(null);
   const [userPairConfig, setUserPairConfig] = useState<PairConfigProps[]>();
   const [isRemovingLiquidity, setIsRemovingLiquidity] = useState<boolean>(false);
+
+  const [isUserLiquidityProvider, setIsUserLiquidityProvider] = useState<boolean>(false);
 
 
   const removeLiquidity = async (): Promise<void> => {
@@ -90,17 +93,17 @@ const PositionModal = (): React.JSX.Element => {
 
       console.log(error);
 
-    }finally{
+    } finally {
 
-        setTokenAmount("");
-        setIsModalOpen(false);
-        setIsRemovingLiquidity(false);
-        // setSelectedPair(null);
-        // setTokenA(null);
-        // setTokenB(null);
-        // setTokenAInvestment("");
-        // setTokenBInvestment("");
-        // setLpTokenBalance("");
+      setTokenAmount("");
+      setIsModalOpen(false);
+      setIsRemovingLiquidity(false);
+      // setSelectedPair(null);
+      // setTokenA(null);
+      // setTokenB(null);
+      // setTokenAInvestment("");
+      // setTokenBInvestment("");
+      // setLpTokenBalance("");
 
     }
 
@@ -112,7 +115,7 @@ const PositionModal = (): React.JSX.Element => {
 
       // const lpTokenBalance = await getUserLPTokens(address!, WJNFTC_CONTRACT, USDT_CONTRACT);
 
-      if(!address ||  !selectedPair?.value){
+      if (!address || !selectedPair?.value) {
 
         return;
       }
@@ -121,7 +124,7 @@ const PositionModal = (): React.JSX.Element => {
 
       console.log(lpTokenBalance);
 
-      if(lpTokenBalance){
+      if (lpTokenBalance) {
 
         setLpTokenBalance(ethers.formatUnits(lpTokenBalance, 18));
 
@@ -137,29 +140,29 @@ const PositionModal = (): React.JSX.Element => {
 
   }
 
-  const getUserInvestmentInPool = async(): Promise<void> => {
+  const getUserInvestmentInPool = async (): Promise<void> => {
 
     try {
 
-      if(!address || !selectedPair?.value){
+      if (!address || !selectedPair?.value) {
 
         return;
 
       }
-      
-        const reserves = await getUserInvestments(address, selectedPair?.value);
 
-        console.log("Reserves getting from getUserInvestmentPool are", reserves);
+      const reserves = await getUserInvestments(address, selectedPair?.value);
 
-        const [tokenA, tokenB] = reserves as [bigint , bigint];
+      console.log("Reserves getting from getUserInvestmentPool are", reserves);
 
-       setTokenAInvestment(ethers.formatUnits(tokenA, 18));
-       setTokenBInvestment(ethers.formatUnits(tokenB, 18));
-      
+      const [tokenA, tokenB] = reserves as [bigint, bigint];
+
+      setTokenAInvestment(ethers.formatUnits(tokenA, 18));
+      setTokenBInvestment(ethers.formatUnits(tokenB, 18));
+
     } catch (error) {
 
       console.log(error);
-      
+
     }
 
   }
@@ -167,8 +170,8 @@ const PositionModal = (): React.JSX.Element => {
 
   const getTokenNamesAndAddresses = (pairName: string) => {
 
-    try { 
-      
+    try {
+
       console.log("The pair name we are getting is", pairName);
 
       const [tokenA, tokenB] = pairName?.split("/");
@@ -178,17 +181,17 @@ const PositionModal = (): React.JSX.Element => {
 
       console.log("The tokenA config is", tokenAconfig);
       console.log("The tokenB config is", tokenBConfig);
-      
 
-      if(tokenAconfig){
 
-        setTokenA({label: tokenA, value: tokenAconfig?.value});
+      if (tokenAconfig) {
+
+        setTokenA({ label: tokenA, value: tokenAconfig?.value });
 
       }
 
-      if(tokenBConfig){
+      if (tokenBConfig) {
 
-        setTokenB({label: tokenB, value: tokenBConfig?.value});
+        setTokenB({ label: tokenB, value: tokenBConfig?.value });
 
       }
 
@@ -196,29 +199,37 @@ const PositionModal = (): React.JSX.Element => {
     } catch (error) {
 
       console.log(error);
-      
+
     }
 
   }
 
-  const getAllUserInvestedInPairs = async(): Promise<void> => {
+  const getAllUserInvestedInPairs = async (): Promise<void> => {
 
     try {
-      
+
       const [userPairs] = await getUserAllPairs(address!) as string[];
 
       const userAllPairs = Array?.from((userPairs))?.map(pair => pair?.toLowerCase());
 
       const filteredConfig = pairConfig?.filter((pair) => userAllPairs?.includes(pair?.value?.toLowerCase()));
 
-      // console.log(filteredConfig);
+      if (filteredConfig?.length > 0) {
+
+        setIsUserLiquidityProvider(true);
+
+      } else {
+
+        setIsUserLiquidityProvider(false);
+
+      }
 
       setUserPairConfig(filteredConfig);
 
     } catch (error) {
 
       console.log(error);
-      
+
     }
 
   }
@@ -228,13 +239,13 @@ const PositionModal = (): React.JSX.Element => {
 
 
     getAllUserInvestedInPairs();
-    
-    if(selectedPair){
+
+    if (selectedPair) {
 
       getUserLPTokenBalance();
       getUserInvestmentInPool();
       getTokenNamesAndAddresses(selectedPair?.label!);
-      
+
     }
   }, [reciept, address, selectedPair?.value])
 
@@ -243,111 +254,137 @@ const PositionModal = (): React.JSX.Element => {
   return (
 
 
-    <div className='min-h-[18rem] max-w-[35rem] w-full rounded-2xl flex items-center justify-center gap-3 flex-col px-10 py-4 shadow-custom'>
-      
-      <div className='flex justify-start w-full mb-4'>
-
-         <Combobox selectedItem={selectedPair} setSelectedItem={setSelectedPair} itemData={userPairConfig!} placeholder='Pair'/>
-
-      </div>
-
-
-      <div className='flex justify-between flex-row text-[#e7e1e1] w-full content-font'>
-
-        <span>{tokenA ? tokenA?.label :  "TokenA"}</span>
-        <span>{tokenAInvestment ? tokenAInvestment : 0}</span>
-
-      </div>
-
-      <span className='h-[1px] w-full bg-gray-500'></span>
-      <div className='flex items-center justify-between flex-row text-[#e7e1e1] w-full content-font'>
-
-        <span>{tokenB ? tokenB?.label : "TokenB"}</span>
-        <span>{tokenBInvestment ? tokenBInvestment : 0}</span>
-
-      </div>
-
-      <span className='h-[1px] w-full bg-gray-500'></span>
-
-      <div className='flex items-center justify-between flex-row text-[#e7e1e1] w-full content-font'>
-
-        <span>LP Tokens</span>
-        <span>{lpTokenBalance ? lpTokenBalance : 0}</span>
-
-      </div>
-
-      <div className='flex items-center justify-center mt-4'>
-
-        <CustomGradientButton name='Remove Liquidity' disabled={!selectedPair} className='h-[3.5rem] w-[12rem] hover:bg-transparent content-font' onClick={() => setIsModalOpen(true)} />
-
-      </div>
+    // <div className='min-h-[18rem] max-w-[35rem] w-full rounded-2xl flex items-center justify-center gap-3 flex-col px-10 py-4 shadow-custom'>
+    <div className="relative min-h-[8rem] max-w-[35rem] h-full w-full rounded-[2rem] outline outline-2 outline-white outline-offset-[10px] flex items-center justify-center gap-5 mx-5 flex-col p-7  bg-[#B7C3FF]">
 
       {
 
-        isModalOpen &&
+        isUserLiquidityProvider ?
 
-        (
+        <div className='w-full'>
 
-          <>
+          <div className='flex justify-start w-full mb-4'>
 
-            <div className='fixed inset-0 bg-black bg-opacity-60 flex items-center justify-center z-20'></div>
-            <div className='fixed inset-0 flex items-center justify-center flex-col z-40'>
+            <Combobox className='text-liquidityTextColor border-liquidityTextColor border-2' selectedItem={selectedPair} setSelectedItem={setSelectedPair} itemData={userPairConfig!} placeholder='Pair' />
 
-              <span className='text-[#e7e1e1] max-w-[29rem] w-full flex items-center justify-end'>
-
-                <X size={30} onClick={() => setIsModalOpen(false)} className='cursor-pointer' />
-
-              </span>
-
-              <div className='flex items-center justify-center flex-col bg-white max-w-[28rem] w-full rounded-xl p-5 gap-1'>
-
-                <div className='flex items-center justify-center'>
-
-                  <span className='text-black text-xl'>Enter LP Token Amount</span>
-
-                </div>
-
-                <div className='flex items-center justify-center'>
+          </div>
 
 
-                  <input
-                    placeholder='Enter Token Amount'
-                    type='number'
-                    onChange={(e) => setTokenAmount(e.target.value)}
-                    style={{
-                      border: 'none',
-                      borderBottom: '2px solid',
-                      borderImage: 'linear-gradient(to right, #7E97FF, #7C35C5) 1',
-                      boxSizing: 'border-box',
-                      padding: '0.75rem',
-                      marginBottom: '1rem',
-                      width: '100%',
-                      color: 'black',
-                      fontSize: "13px",
-                      backgroundColor: 'transparent',
-
-                    }}
-                    className='border-none focus:outline-none focus:ring-0 '
-                  />
-
-                </div>
-
-                <div className='flex items-center justify-center mx-5'>
-
-                  <CustomGradientButton  name='Remove Liquidity' size='lg' disabled={isRemovingLiquidity} onClick={removeLiquidity}/>
-
-                </div>
+          <div className='flex items-center justify-center flex-col gap-5 bg-[#171D53] w-full p-5 rounded-xl'>
 
 
-              </div>
+            <div className='flex justify-between flex-row text-[#e7e1e1] w-full content-font'>
+
+              <span className='text-xl md:text-2xl text-[#FFFFFF]'>{tokenA ? tokenA?.label : "TokenA"}</span>
+              <span className='text-xl md:text-2xl text-[#FFFFFF]'>{tokenAInvestment ? tokenAInvestment?.slice(0, tokenAInvestment?.indexOf(".") + 8) : 0}</span>
 
             </div>
 
-    </>
+            <span className='h-[1px] w-full bg-gray-500'></span>
+            <div className='flex items-center justify-between flex-row text-[#e7e1e1] w-full content-font'>
 
-  )
+              <span className='text-xl md:text-2xl text-[#FFFFFF]'>{tokenB ? tokenB?.label : "TokenB"}</span>
+              <span className='text-xl md:text-2xl text-[#FFFFFF]'>{tokenBInvestment ? tokenBInvestment?.slice(0, tokenBInvestment?.indexOf(".") + 8) : 0}</span>
 
-}
+            </div>
+
+            <span className='h-[1px] w-full bg-gray-500'></span>
+
+            <div className='flex items-center justify-between flex-row text-[#e7e1e1] w-full content-font'>
+
+              <span className='text-xl md:text-2xl text-[#FFFFFF]'>LP Tokens</span>
+              <span className='text-xl md:text-2xl text-[#FFFFFF]'>{lpTokenBalance ? lpTokenBalance?.slice(0, lpTokenBalance?.indexOf(".") + 8) : 0}</span>
+
+            </div>
+
+          </div>
+
+
+
+          <div className='flex items-center justify-center mt-4'>
+
+            <Button variant={"liquidity"} size={"liquidity"} onClick={() => setIsModalOpen(true)} disabled={!selectedPair}>Remove Liquidity</Button>
+
+            {/* <CustomGradientButton name='Remove Liquidity' disabled={!selectedPair} className='h-[3.5rem] w-[12rem] hover:bg-transparent content-font' onClick={() => setIsModalOpen(true)} /> */}
+
+          </div>
+
+          {
+
+            isModalOpen &&
+
+            (
+
+              <>
+
+                <div className='fixed inset-0 bg-black bg-opacity-60 flex items-center justify-center z-20'></div>
+                <div className='fixed inset-0 flex items-center justify-center flex-col z-40'>
+
+                  <span className='text-[#e7e1e1] max-w-[29rem] w-full flex items-center justify-end'>
+
+                    <X size={30} onClick={() => setIsModalOpen(false)} className='cursor-pointer' />
+
+                  </span>
+
+                  <div className='flex items-center justify-center flex-col bg-white max-w-[28rem] w-full rounded-xl p-5 gap-1'>
+
+                    <div className='flex items-center justify-center'>
+
+                      <span className='text-black text-xl'>Enter LP Token Amount</span>
+
+                    </div>
+
+                    <div className='flex items-center justify-center'>
+
+
+                      <input
+                        placeholder='Enter Token Amount'
+                        type='number'
+                        onChange={(e) => setTokenAmount(e.target.value)}
+                        style={{
+                          border: 'none',
+                          borderBottom: '2px solid',
+                          borderImage: 'linear-gradient(to right, #7E97FF, #7C35C5) 1',
+                          boxSizing: 'border-box',
+                          padding: '0.75rem',
+                          marginBottom: '1rem',
+                          width: '100%',
+                          color: 'black',
+                          fontSize: "13px",
+                          backgroundColor: 'transparent',
+
+                        }}
+                        className='border-none focus:outline-none focus:ring-0 '
+                      />
+
+                    </div>
+
+                    <div className='flex items-center justify-center mx-5'>
+
+                      {/* <CustomGradientButton  name='Remove Liquidity' size='lg' disabled={isRemovingLiquidity} onClick={removeLiquidity}/> */}
+                      <Button variant={"liquidity"} size={"liquidity"} onClick={removeLiquidity} disabled={isRemovingLiquidity}>Remove Liquidity</Button>
+
+
+                    </div>
+
+
+                  </div>
+
+                </div>
+
+              </>
+
+            )
+
+          }
+
+        </div>
+        :
+
+        <div className='text-3xl text-[#000000]'>You Haven't Joined Any Pool Yet</div>
+
+      }
+
 
 
     </div >

@@ -175,33 +175,39 @@ const LiquidityModal = (): React.JSX.Element => {
     }, [address, tokenA, tokenB])
 
     return (
-        <div className="min-h-[37rem] max-w-[35rem] w-full rounded-2xl flex items-center justify-center gap-3 flex-col px-6 py-4 shadow-custom">
+        // <div className="min-h-[37rem] max-w-[35rem] w-full rounded-2xl flex items-center justify-center gap-3 flex-col px-6 py-4 shadow-custom">
+        <div className="relative min-h-[40rem] md:min-h-[42rem] max-w-[38rem] md:max-w-[40rem] w-full rounded-[2rem] outline outline-2 outline-white outline-offset-[10px] flex items-center justify-center gap-5 mx-5 flex-col p-7  bg-[#B7C3FF]">
+
 
 
             <div className='flex items-center justify-center gap-3 flex-col w-full'>
 
                 <div className='flex justify-start w-full'>
-                    <span className='text-2xl text-[#e7e1e1] font-normal p-6 content-font'>
+                    {/* <span className='text-2xl text-[#e7e1e1] font-normal p-6 content-font'> */}
+                    <span className='text-2xl md:text-3xl text-liquidityTextColor font-bold p-6 content-font'>
                         Deposit Amount
                     </span>
                 </div>
                 <div className='flex items-center justify-between w-full p-6 content-font'>
 
                     {/* <span className='text-2xl text-[#e7e1e1] font-semibold'>JNFTC</span> */}
-                    <Combobox itemData={liquidityConfig} selectedItem={tokenA} setSelectedItem={setTokenA} placeholder='Token'/>
+                    <Combobox  className='text-liquidityTextColor border-liquidityTextColor border-2' itemData={liquidityConfig} selectedItem={tokenA} setSelectedItem={setTokenA} placeholder='Token'/>
 
                     <div>
-                        <span className='text-2xl text-[#e7e1e1] font-medium'>Balance: </span>
+                        {/* <span className='text-2xl text-[#e7e1e1] font-medium'>Balance: </span> */}
+                        <span className='text-lg sm:text-xl md:text-2xl text-liquidityTextColor font-medium mx-1'>Balance: </span>
                         {/* <span className='text-2xl text-[#e7e1e1] font-medium'>{isFetched && `${formatBalance(balance?.value ?? BigInt(0))}`}</span> */}
-                        <span className='text-2xl text-[#e7e1e1] font-medium'>{tokenA ? tokenA?.label === "JNFTC" ? formatBalance(balance ? balance?.value : BigInt("")) : tokenABalance : "No Token"}</span>
+                        {/* <span className='text-2xl text-[#e7e1e1] font-medium'>{tokenA ? tokenA?.label === "JNFTC" ? formatBalance(balance ? balance?.value : BigInt("")) : tokenABalance : "No Token"}</span> */}
+                        <span className='text-lg sm:text-xl md:text-2xl text-liquidityTextColor font-medium mx-1'>{tokenA ? tokenA?.label === "JNFTC" ? formatBalance(balance ? balance?.value : BigInt("")) : tokenABalance : "No Token"}</span>
 
                     </div>
 
                 </div>
-                <div className='flex items-end justify-end w-full flex-col bg-[#0F0F0F] p-5 rounded-xl gap-3'>
+                <div className='flex items-end justify-end w-full flex-col bg-[#171D53] p-5 rounded-xl gap-3'>
 
                     <Input 
-                    className='w-[5rem] h-[2rem] bg-transparent text-[#e7e1e1] border border-white' 
+                    // className='w-[5rem] h-[2rem] bg-transparent text-[#e7e1e1] border border-white' 
+                    className='max-w-[15rem] w-full h-[3rem] ml-5 mr-2 text-2xl bg-transparent text-[#e7e1e1] border border-white'
                     type='number' 
                     // value={wjnftcAmount ?? ""}
                     value={tokenAAmount ?? ""}
@@ -209,7 +215,7 @@ const LiquidityModal = (): React.JSX.Element => {
                     onChange={(e: React.ChangeEvent<HTMLInputElement>) => setTokenAAmount(e?.target?.value)}
                     />
                     {/* <span className='text-2xl text-[#e7e1e1] font-medium cursor-pointer content-font' onClick={() => setWjnftcAmount(formatBalance(balance?.value ?? BigInt(0)))}>Max</span> */}
-                    <span className='text-2xl text-[#e7e1e1] font-medium cursor-pointer content-font' onClick={() => setTokenAAmount(tokenA?.label === "JNFTC" ? formatBalance(balance ? balance?.value : BigInt("")): tokenABalance)}>Max</span>
+                    <span className='text-2xl md:text-3xl text-[#e7e1e1] font-medium cursor-pointer content-font' onClick={() => setTokenAAmount(tokenA?.label === "JNFTC" ? formatBalance(balance ? balance?.value : BigInt("")): tokenABalance)}>Max</span>
 
                 </div>
 
@@ -222,30 +228,33 @@ const LiquidityModal = (): React.JSX.Element => {
                     {/* <span className='text-2xl text-[#e7e1e1] font-semibold'>USDT</span> */}
                     {/* <span className='text-2xl text-[#e7e1e1] font-semibold'>WFT</span> */}
 
-                    <Combobox itemData={liquidityConfig} selectedItem={tokenB} setSelectedItem={setTokenB} placeholder='Token'/>
+                    <Combobox className='text-liquidityTextColor border-liquidityTextColor border-2' itemData={liquidityConfig} selectedItem={tokenB} setSelectedItem={setTokenB} placeholder='Token'/>
 
                     <div>
 
-                        <span className='text-2xl text-[#e7e1e1] font-medium'>Balance: </span>
+                        {/* <span className='text-2xl text-[#e7e1e1] font-medium'>Balance: </span> */}
+                        <span className='text-lg sm:text-xl md:text-2xl text-liquidityTextColor font-medium'>Balance: </span>
                         {/* <span className='text-2xl text-[#e7e1e1] font-medium'>{isFetched && `${usdtBalance}`}</span> */}
                         {/* <span className='text-2xl text-[#e7e1e1] font-medium'>{isFetched && `${wftBalance}`}</span> */}
-                        <span className='text-2xl text-[#e7e1e1] font-medium'>{tokenB ? tokenB?.label === "JNFTC" ? formatBalance(balance ? balance?.value : BigInt("")) : tokenBBalance : "No Token"}</span>
+                        {/* <span className='text-2xl text-[#e7e1e1] font-medium'>{tokenB ? tokenB?.label === "JNFTC" ? formatBalance(balance ? balance?.value : BigInt("")) : tokenBBalance : "No Token"}</span> */}
+                        <span className='text-lg sm:text-xl md:text-2xl text-liquidityTextColor font-medium'>{tokenB ? tokenB?.label === "JNFTC" ? formatBalance(balance ? balance?.value : BigInt("")) : tokenBBalance : "No Token"}</span>
 
                     </div>
 
 
                 </div>
-                <div className='flex justify-end items-end w-full flex-col gap-3 bg-[#0F0F0F] p-5 rounded-xl'>
+                <div className='flex justify-end items-end w-full flex-col gap-3 bg-[#171D53] p-5 rounded-xl'>
 
                     <Input 
-                    className='w-[5rem] h-[2rem] bg-transparent text-[#e7e1e1] border border-white' 
+                    // className='w-[5rem] h-[2rem] bg-transparent text-[#e7e1e1] border border-white' 
+                    className='max-w-[15rem] w-full h-[3rem] ml-5 mr-2 text-2xl bg-transparent text-[#e7e1e1] border border-white'
                     type='number' 
                     // value={wftAmount ?? ""}
                     value={tokenBAmount ?? ""}
                     onChange={(e: React.ChangeEvent<HTMLInputElement>) => setTokenBAmount(e?.target?.value)}
                     />
                     {/* <span className='text-2xl text-[#e7e1e1] font-medium cursor-pointer' onClick={() => setWftAmount(wftBalance)}>Max</span> */}
-                    <span className='text-2xl text-[#e7e1e1] font-medium cursor-pointer' onClick={() => setTokenBAmount(tokenB?.label === "JNFTC" ? formatBalance(balance ? balance?.value : BigInt("")) : tokenBBalance)}>Max</span>
+                    <span className='text-2xl md:text-3xl text-[#e7e1e1] font-medium cursor-pointer' onClick={() => setTokenBAmount(tokenB?.label === "JNFTC" ? formatBalance(balance ? balance?.value : BigInt("")) : tokenBBalance)}>Max</span>
 
                 </div>
 
@@ -257,10 +266,12 @@ const LiquidityModal = (): React.JSX.Element => {
                 <div className='flex items-center justify-between w-full px-5 content-font'>
 
 
-                    <span className='text-xl text-[#e7e1e1] font-semibold'>Fees</span>
+                    {/* <span className='text-xl text-[#e7e1e1] font-semibold'>Fees</span> */}
+                    <span className='text-xl md:text-2xl text-liquidityTextColor font-semibold'>Fees</span>
 
                     <div className='flex items-center justify-center gap-2'>
-                        <span className='text-[#e7e1e1] text-lg'>0.2%</span>
+                        {/* <span className='text-[#e7e1e1] text-lg'>0.2%</span> */}
+                        <span className='text-liquidityTextColor text-xl md:text-2xl font-semibold'>0.2%</span>
                         {/* <FaAngleDown className={`text-[#e7e1e1] cursor-pointer ${showDetails ? "transition transform duration-150 ease-in rotate-180" : "transition transform ease-out duration-300 rotate-0"}`} size={20} onClick={() => setShowDetails(!showDetails)} /> */}
 
                     </div>
@@ -326,9 +337,9 @@ const LiquidityModal = (): React.JSX.Element => {
 
             <div className='flex items-center justify-center mb-2 mt-5'>
 
-                {/* <Button variant={"custom"} size={"custom"} className='bg-[#7C35C5] border-none w-[13rem] text-2xl' onClick={addLiquidity}>Add Liquidity</Button> */}
+                <Button variant={"liquidity"} size={"liquidity"} onClick={addLiquidity}>Add Liquidity</Button>
 
-                <CustomGradientButton name='Add Liquidity' size='lg' disabled={isAddingLiquidity} className='h-[3rem] w-[10rem] hover:bg-transparent content-font' onClick={addLiquidity}/>
+                {/* <CustomGradientButton name='Add Liquidity' size='lg' disabled={isAddingLiquidity} className='h-[3rem] w-[10rem] hover:bg-transparent content-font' onClick={addLiquidity}/> */}
 
             </div>
 
