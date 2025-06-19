@@ -195,10 +195,10 @@ const LiquidityModal = (): React.JSX.Element => {
 
                     <div>
                         {/* <span className='text-2xl text-[#e7e1e1] font-medium'>Balance: </span> */}
-                        <span className='text-lg sm:text-xl md:text-2xl text-newThemeColor font-medium mx-1'>Balance: </span>
+                        <span className='text-lg sm:text-xl md:text-2xl text-newThemeColor font-medium ml-1'>Balance: </span>
                         {/* <span className='text-2xl text-[#e7e1e1] font-medium'>{isFetched && `${formatBalance(balance?.value ?? BigInt(0))}`}</span> */}
                         {/* <span className='text-2xl text-[#e7e1e1] font-medium'>{tokenA ? tokenA?.label === "JNFTC" ? formatBalance(balance ? balance?.value : BigInt("")) : tokenABalance : "No Token"}</span> */}
-                        <span className='text-lg sm:text-xl md:text-2xl text-newThemeColor font-medium mx-1'>{tokenA ? tokenA?.label === "JNFTC" ? formatBalance(balance ? balance?.value : BigInt("")) : tokenABalance : "No Token"}</span>
+                        <span className='text-lg sm:text-xl md:text-2xl text-newThemeColor font-medium ml-1'>{tokenA ? tokenA?.label === "JNFTC" ? formatBalance(balance ? balance?.value : BigInt("")) : tokenABalance : "No Token"}</span>
 
                     </div>
 
@@ -233,7 +233,7 @@ const LiquidityModal = (): React.JSX.Element => {
                     <div>
 
                         {/* <span className='text-2xl text-[#e7e1e1] font-medium'>Balance: </span> */}
-                        <span className='text-lg sm:text-xl md:text-2xl text-newThemeColor font-medium'>Balance: </span>
+                        <span className='text-lg sm:text-xl md:text-2xl text-newThemeColor font-medium ml-1'>Balance: </span>
                         {/* <span className='text-2xl text-[#e7e1e1] font-medium'>{isFetched && `${usdtBalance}`}</span> */}
                         {/* <span className='text-2xl text-[#e7e1e1] font-medium'>{isFetched && `${wftBalance}`}</span> */}
                         {/* <span className='text-2xl text-[#e7e1e1] font-medium'>{tokenB ? tokenB?.label === "JNFTC" ? formatBalance(balance ? balance?.value : BigInt("")) : tokenBBalance : "No Token"}</span> */}

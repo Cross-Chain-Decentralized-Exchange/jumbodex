@@ -44,10 +44,11 @@ const Header = (): React.JSX.Element => {
                         <Image
 
                             alt='Icon'
-                            src={"/assets/Header/Jumbodexicon.svg"}
+                            // src={"/assets/Header/Jumbodexicon.svg"}
+                            src={"/assets/Header/Jumbodexicon.png"}
                             height={200}
                             width={200}
-                            className='h-[5rem] w-[14rem] md:h-[7rem] md:w-[17rem]'
+                            className='h-[5rem] w-[14rem] md:h-[7rem] md:w-[22rem]'
 
                         />
                     </Link>
@@ -66,7 +67,7 @@ const Header = (): React.JSX.Element => {
 
                     address &&
                     // (<div className='max-w-[52rem] w-full h-[4.5rem] bg-gradient-to-r from-[#7C35C5] to-[#00FEBDB2] bg-opacity-70 rounded-lg hidden lg:flex items-center justify-center'>
-                    (<div className='max-w-[52rem] w-full h-[4.5rem] bg-transparent rounded-lg hidden lg:flex items-center justify-center'>
+                    (<div className='max-w-[52rem] w-full h-[4.5rem] bg-transparent rounded-lg hidden xl:flex items-center justify-center'>
 
                         {/* <ul className='flex items-center justify-center flex-row gap-[68px]'> */}
                         <ul className='flex items-center justify-center flex-row gap-[60px]'>
@@ -108,7 +109,7 @@ const Header = (): React.JSX.Element => {
 
                         address &&
 
-                        <div className='flex items-center justify-center lg:hidden'>
+                        <div className='flex items-center justify-center xl:hidden'>
 
                             <span className='text-[#e7e1e1] text-6xl mb-3 ml-2' onClick={() => setIsOpen(!isOpen)}>&#9776;</span>
 

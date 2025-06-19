@@ -562,9 +562,10 @@ const SwapModal = (): React.JSX.Element => {
 
                 <Image
 
-                    src={"/assets/SwapPage/SwapIcon.svg"}
-                    height={30}
-                    width={30}
+                    // src={"/assets/SwapPage/SwapIcon.svg"}
+                    src={"/assets/SwapPage/SwapIcon.png"}
+                    height={33}
+                    width={33}
                     alt='swap'
                     className='bg-white rounded-full p-1 cursor-pointer'
                     onClick={() => setTokenChange(!tokenChange)}
