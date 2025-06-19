@@ -15,7 +15,8 @@ import { ethers } from 'ethers';
 import { getUserTokenBalance } from '@/constants/readFunctions';
 import { useRouter } from 'next/navigation';
 import { ProtoJumbo } from '@/utils/config/chain';
-
+import { Button } from '../ui/button';
+import { cn } from '@/lib/utils';
 
 
 
@@ -26,6 +27,7 @@ const LockTokenModal = (): React.JSX.Element => {
     const { address } = useAccount();
     const { chains, switchChain } = useSwitchChain();
     const router = useRouter();
+
 
     // const [selectedContractAddress, setSelectedContractAddress] = useState<string>("");
     // const [selectedProvider, setSelectedProvider] = useState<string>("");
@@ -192,18 +194,21 @@ const LockTokenModal = (): React.JSX.Element => {
     }, [selectedChain, selectedToken, address])
 
     return (
-        <div className="relative min-h-[37rem] max-w-[35rem] w-full rounded-2xl flex items-center justify-center gap-5 flex-col px-6 py-4 shadow-custom">
+        // <div className="relative min-h-[37rem] max-w-[35rem] w-full rounded-2xl flex items-center justify-center gap-5 flex-col px-6 py-4 shadow-custom">
 
+        <div className="relative min-h-[40rem] md:min-h-[42rem] max-w-[38rem] md:max-w-[40rem] w-full rounded-[2rem] outline outline-2 outline-white outline-offset-[10px] flex items-center justify-center gap-5 mx-5 flex-col p-7  bg-[#B7C3FF]">
 
             <div className='flex justify-between items-center w-full px-1'>
 
-                <span className='text-[#e7e1e1] text-2xl'>{chainSpecificUserTokenBalance !== "" ? selectedToken?.label : "Token Balance"}: {chainSpecificUserTokenBalance ? chainSpecificUserTokenBalance : "No Token"}</span>
+                {/* <span className='text-[#e7e1e1] text-2xl'>{chainSpecificUserTokenBalance !== "" ? selectedToken?.label : "Token Balance"}: {chainSpecificUserTokenBalance ? chainSpecificUserTokenBalance : "No Token"}</span> */}
+                <span className={cn("text-newThemeColor text-xl md:text-2xl", chainSpecificUserTokenBalance ? "min-w-[13rem] sm:min-w-[20rem]" : "")}>{chainSpecificUserTokenBalance !== "" ? selectedToken?.label : "Token Balance"}: {chainSpecificUserTokenBalance ? chainSpecificUserTokenBalance : "No Token"}</span>
 
-                <Combobox selectedItem={selectedChain} setSelectedItem={setSelectedChain} itemData={crossChainConfig} placeholder='Chain'/>
+                <Combobox className='text-newThemeColor border-newThemeColor border-2' selectedItem={selectedChain} setSelectedItem={setSelectedChain} itemData={crossChainConfig} placeholder='Chain'/>
 
             </div>
 
-            <div className='flex items-center justify-center gap-7 flex-col w-full bg-[#0F0F0F] p-5 rounded-xl content-font'>
+            {/* <div className='flex items-center justify-center gap-7 flex-col w-full bg-[#0F0F0F] p-5 rounded-xl content-font'> */}
+            <div className='flex items-center justify-center gap-7 flex-col w-full bg-newThemeColor p-5 rounded-xl content-font'>
 
                 <div className='flex justify-start w-full'>
                     <span className='text-2xl text-[#e7e1e1] font-semibold'>
@@ -222,7 +227,8 @@ const LockTokenModal = (): React.JSX.Element => {
 
 
 
-            <div className='flex items-center justify-center gap-7 flex-col w-full bg-[#0F0F0F] p-5 rounded-xl content-font'>
+            {/* <div className='flex items-center justify-center gap-7 flex-col w-full bg-[#0F0F0F] p-5 rounded-xl content-font'> */}
+            <div className='flex items-center justify-center gap-7 flex-col w-full bg-newThemeColor p-5 rounded-xl content-font'>
 
                 <div className='flex justify-start w-full'>
                     <span className='text-2xl text-[#e7e1e1] font-semibold'>
@@ -232,7 +238,7 @@ const LockTokenModal = (): React.JSX.Element => {
                 <div className='flex items-center justify-between w-full'>
 
                     <Input
-                        className='max-w-[20rem] w-full h-[2.7rem] bg-transparent text-[#e7e1e1] border-[#e7e1e1]'
+                        className='max-w-[25rem] w-full h-[2.7rem] bg-transparent text-[#e7e1e1] border-[#e7e1e1] text-xl md:text-2xl'
                         // value={selectedAddress}
                         defaultValue={address}
                         // onChange={(e: React.ChangeEvent<HTMLInputElement>) => setSelectedAddress(e.target.value)}
@@ -248,7 +254,8 @@ const LockTokenModal = (): React.JSX.Element => {
             </div>
 
 
-            <div className='flex items-center justify-center gap-7 flex-col w-full bg-[#0F0F0F] p-5 rounded-xl content-font'>
+            {/* <div className='flex items-center justify-center gap-7 flex-col w-full bg-[#0F0F0F] p-5 rounded-xl content-font'> */}
+            <div className='flex items-center justify-center gap-7 flex-col w-full bg-newThemeColor p-5 rounded-xl content-font'>
 
                 <div className='flex justify-start w-full'>
                     <span className='text-2xl text-[#e7e1e1] font-semibold'>
@@ -258,7 +265,7 @@ const LockTokenModal = (): React.JSX.Element => {
                 <div className='flex items-center justify-between w-full'>
 
                     <Input
-                        className='max-w-[20rem] w-full h-[2.7rem] bg-transparent text-[#e7e1e1] border-[#e7e1e1]'
+                        className='max-w-[25rem] w-full h-[2.7rem] bg-transparent text-[#e7e1e1] border-[#e7e1e1] text-xl md:text-2xl'
                         value={tokenAmount}
                         onChange={(e: React.ChangeEvent<HTMLInputElement>) => setTokenAmount(e.target.value)}
                         type='number'
@@ -277,9 +284,9 @@ const LockTokenModal = (): React.JSX.Element => {
 
             <div className='flex items-center justify-center mb-2 mt-5'>
 
-                {/* <Button variant={"custom"} size={"custom"} className='bg-[#7C35C5] border-none' onClick={swapTokens}>Swap</Button> */}
+                <Button variant={"lock"} size={"lock"} onClick={lockTokens}>Lock Tokens</Button>
 
-                <CustomGradientButton name='Lock Tokens' size='lg' className='h-[3rem] w-[12rem] hover:bg-transparent content-font' onClick={lockTokens} />
+                {/* <CustomGradientButton name='Lock Tokens' size='lg' className='h-[3rem] w-[12rem] hover:bg-transparent content-font' onClick={lockTokens} /> */}
 
             </div>
 
