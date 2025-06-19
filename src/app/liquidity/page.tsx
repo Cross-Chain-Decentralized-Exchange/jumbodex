@@ -68,17 +68,18 @@ const Page = (): React.JSX.Element => {
   }, [address, chainId])
 
   return (
-    <div className='flex items-center justify-center flex-col gap-7 mx-5 mb-40'>
+    <div className='flex items-center justify-center flex-col gap-7 mx-5'>
 
       <div className='w-full relative flex items-center justify-center flex-col'>
 
         <Image
 
           src={"/assets/LiquidityPage/LiquidityBg.jpg"}
-          height={500}
-          width={500}
+          height={1000}
+          width={1000}
           alt='Liquidity'
-          className='h-screen w-screen'
+          className='h-screen w-screen bg-cover'
+          loading='eager'
 
         />
 

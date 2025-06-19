@@ -6,17 +6,18 @@ import Header from '@/components/shared/Header'
 
 const page = (): React.JSX.Element => {
   return (
-    <div className='text-[#e7e1e1] flex items-center justify-center flex-col gap-8  mb-40 mx-6'>
+    <div className='text-[#e7e1e1] flex items-center justify-center flex-col gap-8 mx-6'>
 
       <div className='flex items-center justify-center relative'>
 
         <Image
 
-          src={"/assets/LockTokenPage/LockTokenBg.jpg"}
-          height={500}
-          width={500}
-          alt='Lock Token'
-          className='h-screen w-screen'
+          src={"/assets/BridgePage/BridgeBg.jpg"}
+          height={1000}
+          width={1000}
+          alt='Bridge'
+          className='h-screen w-screen bg-cover'
+          loading='eager'
 
         />
 

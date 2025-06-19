@@ -8,7 +8,7 @@ const layout = ({children}: {children:React.ReactNode}): React.JSX.Element => {
 
         {/* <Header/> */}
         {children}
-        <Footer/>
+        {/* <Footer/> */}
 
     </div>
   )

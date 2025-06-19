@@ -10,6 +10,9 @@ import { useRouter } from 'next/navigation';
 import React, { useEffect, useState } from 'react'
 import { useAccount, useChainId, useSwitchChain } from 'wagmi';
 
+import Image from 'next/image';
+import Header from '@/components/shared/Header';
+
 const Page = (): React.JSX.Element => {
 
     const { address } = useAccount();
@@ -139,9 +142,30 @@ const Page = (): React.JSX.Element => {
     }, [address, chainId])
 
     return (
-        <div className='flex items-center justify-center gap-10 flex-col mt-20 mb-40 mx-10 md:mx-0'>
+        <div className='flex items-center justify-center gap-10 flex-col mx-10 md:mx-0'>
 
-            <div className='flex items-center justify-center flex-col gap-20 w-full'>
+            <div className='flex items-center justify-center relative'>
+
+                <Image
+                
+                    src={"/assets/StakePage/StakeBg.jpg"}
+                    alt='Stake'
+                    height={1000}
+                    width={1000}
+                    className='h-screen w-screen bg-cover'
+                    loading='eager'
+
+                />
+
+            </div>
+
+            <div className='w-full absolute top-0'>
+
+                    <Header/>
+
+            </div>
+
+            <div className='flex items-center justify-center flex-col gap-20 w-full absolute'>
 
                 <div className='flex items-center justify-center flex-row gap-10'>
 

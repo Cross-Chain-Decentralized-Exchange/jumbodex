@@ -10,7 +10,7 @@ const layout = ({children}: Readonly<{children: React.ReactNode}>): React.JSX.El
 
         {children}
 
-        <Footer/>
+        {/* <Footer/> */}
 
     </div>
   )

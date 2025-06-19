@@ -6,10 +6,10 @@ const layout = ({children}: Readonly<{children: React.ReactNode}>): React.JSX.El
   return (
     <div>
 
-        <Header/>
+        {/* <Header/> */}
         {children}
 
-        <Footer/>
+        {/* <Footer/> */}
 
     </div>
   )

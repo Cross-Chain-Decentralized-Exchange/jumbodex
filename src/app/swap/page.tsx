@@ -100,7 +100,8 @@ const Page = (): React.JSX.Element => {
           height={1000}
           width={1000}
           alt='SwapBG'
-          className='w-screen h-screen'
+          className='w-screen h-screen bg-cover'
+          loading='eager'
 
         />
 
@@ -113,7 +114,7 @@ const Page = (): React.JSX.Element => {
 
       </div>
 
-      <div className='flex items-center justify-center mt-20 gap-10 flex-col mx-5 mb-40 absolute w-full'>
+      <div className='flex items-center justify-center mt-20 gap-10 flex-col mx-5 absolute w-full'>
 
 
 
