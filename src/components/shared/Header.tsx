@@ -99,7 +99,13 @@ const Header = (): React.JSX.Element => {
                             // <CustomGradientButton name='Disconnect' size='lg' className='h-[4rem] w-[10rem] hover:bg-transparent content-font text-xl' onClick={disconnect} />
                             // <ConnectWallet handler={}/>
                             // :
-                            <ConnectWallet/>
+
+                            // <div className='w-full hidden sm:block'>
+
+                                <ConnectWallet/>
+
+                            // </div>
+
                             // <Button variant={"custom"} size={"custom"} className='w-[10rem] h-[3rem]' onClick={() => disconnect()}>Connect Wallet</Button>
 
                     }
@@ -111,7 +117,7 @@ const Header = (): React.JSX.Element => {
 
                         <div className='flex items-center justify-center xl:hidden'>
 
-                            <span className='text-[#e7e1e1] text-6xl mb-3 ml-2' onClick={() => setIsOpen(!isOpen)}>&#9776;</span>
+                            <span className='text-[#e7e1e1] text-6xl mb-3 ml-2 mr-2' onClick={() => setIsOpen(!isOpen)}>&#9776;</span>
 
                         </div>
 

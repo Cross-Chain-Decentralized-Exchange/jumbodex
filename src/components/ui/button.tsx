@@ -23,7 +23,7 @@ const buttonVariants = cva(
         custom: "border-[1px] border-white bg-black text-xl text-[#e7e1e1] font-semibold bg-transparent cursor-pointer hover:bg-[#7c35c5] transition-all ease-in-out duration-300 hover:border-none",
         custom2: "bg-[#B56DFF] text-black text-lg",
         custom3: "border-[1px] border-white text-2xl text-[#7c35c5] bg-[#e7e1e1] font-semibold bg-transparent cursor-pointer hover:bg-transparent hover:text-[#e7e1e1] transition-all ease-in-out duration-300 hover:border-none",
-        custom4: "border-[1px] border-white text-2xl text-[#7c35c5] bg-[#e7e1e1] font-semibold bg-transparent cursor-pointer transition-all ease-in-out duration-300 hover:border-none",
+        custom4: "border-[1px] border-white text-2xl text-newThemeColor bg-[#e7e1e1] font-semibold bg-transparent cursor-pointer transition-all ease-in-out duration-300 hover:border-none",
         swap: "border-none transition-all ease-in-out duration-300 text-xl md:text-2xl",
         liquidity: "border-none transition-all ease-in-out duration-300 text-xl md:text-2xl",
         stake: "border-none transition-all ease-in-out duration-300 text-xl md:text-2xl",

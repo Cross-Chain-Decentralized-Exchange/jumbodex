@@ -478,7 +478,7 @@ const SwapModal = (): React.JSX.Element => {
     return (
 
         // <div className="relative min-h-[42rem] max-w-[40rem] w-full rounded-[2rem] border-2 shadow-[0_0_0_4px_white] flex items-center justify-center gap-5 mx-5 flex-col p-10  bg-[#B7C3FF]">
-        <div className="relative min-h-[40rem] md:min-h-[42rem] max-w-[38rem] md:max-w-[40rem] w-full rounded-[2rem] outline outline-2 outline-white outline-offset-[10px] flex items-center justify-center gap-5 mx-5 flex-col p-10  bg-[#B7C3FF]">
+        <div className="relative min-h-[37rem] md:min-h-[42rem] max-w-[30rem] md:max-w-[40rem] w-full rounded-[2rem] outline outline-2 outline-white outline-offset-[10px] flex items-center justify-center gap-5 mx-5 flex-col p-10  bg-[#B7C3FF]">
 
             {
 

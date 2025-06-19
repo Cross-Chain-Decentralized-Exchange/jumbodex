@@ -13,9 +13,9 @@ const LandingPageLayout = (): React.JSX.Element => {
 
                 <div className='flex items-center justify-center flex-col gap-14'>
 
-                    <div className='text-center block md:hidden'>
+                    <div className='text-center block md:hidden leading-[40px]'>
 
-                        <span className='mx-4 text-5xl text-[#FFFFFF] font-semibold text-center mt-5 content-font'>Stake <br/> Swap Thrive<br /></span>
+                        <span className='mx-4 text-5xl text-[#FFFFFF] font-semibold text-center mt-5 content-font'>Stake, <br/> Swap, Thrive<br /></span>
                         <span className='mx-4 text-5xl text-[#FFFFFF] font-semibold text-center mt-5 content-font'>The Jumbo BlockChain Way</span>
 
                         {/* <span className='mx-4 text-5xl bg-custom-gradient bg-clip-text text-transparent font-semibold text-center mt-5 content-font'>Stake <br/> Swap Thrive<br /></span>
@@ -25,7 +25,7 @@ const LandingPageLayout = (): React.JSX.Element => {
 
                     <div className='text-center hidden md:block'>
 
-                        <span className='mx-4 text-8xl text-[#FFFFFF] font-semibold text-center mt-5 content-font'>Stake Swap Thrive<br /></span>
+                        <span className='mx-4 text-8xl text-[#FFFFFF] font-semibold text-center mt-5 content-font'>Stake, Swap, Thrive<br /></span>
                         <span className='mx-4 text-8xl text-[#FFFFFF] font-semibold text-center mt-5 content-font'>The Jumbo BlockChain Way</span>
                         {/* <span className='mx-4 text-7xl bg-custom-gradient bg-clip-text text-transparent font-semibold text-center mt-5 content-font'>Stake Swap Thrive<br /></span>
                         <span className='mx-4 text-7xl bg-custom-gradient bg-clip-text text-transparent font-semibold text-center mt-5 content-font'>The Jumbo BlockChain Way</span> */}
