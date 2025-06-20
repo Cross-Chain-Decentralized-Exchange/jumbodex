@@ -62,6 +62,13 @@ export interface TransactionModalProps {
 
 }
 
+export interface DexTransactionModalProps{
+
+    swapAndLiquidityNotifications: NotificationsProps[],
+    setSwapAndLiquidityNotifications: React.Dispatch<React.SetStateAction<NotificationsProps[]>>
+
+}
+
 export interface UnstakeModalProps {
 
     availableTokenAmount: number;

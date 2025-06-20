@@ -50,7 +50,8 @@ export default {
   				'4': 'hsl(var(--chart-4))',
   				'5': 'hsl(var(--chart-5))'
   			},
-			newThemeColor: "#171D53"
+			newThemeColor: "#171D53",
+			newThemeColor2: "#B7C3FF"
   		},
   		borderRadius: {
   			lg: 'var(--radius)',

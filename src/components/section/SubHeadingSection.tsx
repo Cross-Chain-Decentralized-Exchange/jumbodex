@@ -94,7 +94,8 @@ const SubHeadingSection: React.FC<SubHeadingProps> = ({ totalStakedAmount, locke
 
             <div className='flex items-center justify-end gap-10 py-5 lg:py-0'>
 
-                <button className='text-[16px] border-b-2 border-[#7C35C5] text-[#7C35C5] content-font' onClick={() => setIsModalOpen(true)}>Unstake</button>
+                {/* <button className='text-[16px] border-b-2 border-[#7C35C5] text-[#7C35C5] content-font' onClick={() => setIsModalOpen(true)}>Unstake</button> */}
+                <Button variant={"unstake"} size={"unstake"} className='text-[16px] border-b-2 border-newThemeColor text-newThemeColor bg-white content-font' onClick={() => setIsModalOpen(true)}>Unstake</Button>
 
             </div>
 
@@ -104,13 +105,15 @@ const SubHeadingSection: React.FC<SubHeadingProps> = ({ totalStakedAmount, locke
                     <div className='fixed inset-0 flex items-center justify-center bg-black bg-opacity-70 z-10'></div>
                     <div className='fixed z-20 inset-0 flex items-center justify-center flex-col mx-9 md:mx-0'>
 
-                        <span className='text-[#e7e1e1] max-w-[29rem] w-full flex items-center justify-end'>
+                        {/* <span className='text-[#e7e1e1] max-w-[29rem] w-full flex items-center justify-end'> */}
+                        <span className='text-newThemeColor2 max-w-[29rem] w-full flex items-center justify-end'>
 
                             <X size={30} onClick={() => setIsModalOpen(false)} className='cursor-pointer' />
                                 
                         </span>
 
-                        <div className='max-w-[28rem] w-full p-6 mx-auto rounded-xl bg-white flex items-center justify-center flex-col shadow-lg'>
+                        {/* <div className='max-w-[28rem] w-full p-6 mx-auto rounded-xl bg-white flex items-center justify-center flex-col shadow-lg'> */}
+                        <div className='max-w-[28rem] w-full p-6 mx-auto rounded-xl bg-newThemeColor2 flex items-center justify-center flex-col shadow-lg'>
 
                             {
 
@@ -119,7 +122,8 @@ const SubHeadingSection: React.FC<SubHeadingProps> = ({ totalStakedAmount, locke
                                     <>
 
                                         <div>
-                                            <span className='text-black text-[12px] content-font'>Avaiable Tokens For Unstake {availableTokenAmount} JNFTC</span>
+                                            {/* <span className='text-black text-[12px] content-font'>Avaiable Tokens For Unstake {availableTokenAmount} JNFTC</span> */}
+                                            <span className='text-newThemeColor text-[12px] content-font'>Avaiable Tokens For Unstake {availableTokenAmount} JNFTC</span>
                                         </div>
 
                                         <div>
@@ -132,7 +136,7 @@ const SubHeadingSection: React.FC<SubHeadingProps> = ({ totalStakedAmount, locke
                                                 style={{
                                                     border: 'none',
                                                     borderBottom: '2px solid',
-                                                    borderImage: 'linear-gradient(to right, #7E97FF, #7C35C5) 1',
+                                                    // borderImage: 'linear-gradient(to right, #7E97FF, #7C35C5) 1',
                                                     boxSizing: 'border-box',
                                                     padding: '0.75rem',
                                                     marginBottom: '1rem',
@@ -142,14 +146,16 @@ const SubHeadingSection: React.FC<SubHeadingProps> = ({ totalStakedAmount, locke
 
                                                 }}
 
-                                                className='border-none focus:outline-none focus:ring-0 '
+                                                className='border-none focus:outline-none focus:ring-0 placeholder:text-newThemeColor border-b-2 border-newThemeColor'
 
                                             />
                                             <div className='flex items-center justify-center'>
 
                                                 <Button
-                                                    className=" bg-gradient-to-r from-[#7E97FF] to-[#7C35C5] md:w-[169px] w-[130px] rounded-[5px] font-semibold content-font"
-                                                    variant={"default"}
+                                                    // className=" bg-gradient-to-r from-[#7E97FF] to-[#7C35C5] md:w-[169px] w-[130px] rounded-[5px] font-semibold content-font"
+                                                    // variant={"default"}
+                                                    variant={"unstake"}
+                                                    size={"unstake"}
                                                     onClick={unstakeTokens}
                                                     disabled={isUnstaking || !tokenAmount}
                                                 >
@@ -169,7 +175,8 @@ const SubHeadingSection: React.FC<SubHeadingProps> = ({ totalStakedAmount, locke
 
                                         (<div className='text-center'>
 
-                                            <span className='text-2xl text-black content-font'>Staking Period Is Not Over Yet</span>
+                                            {/* <span className='text-2xl text-black content-font'>Staking Period Is Not Over Yet</span> */}
+                                            <span className='text-2xl text-newThemeColor content-font'>Staking Period Is Not Over Yet</span>
 
                                         </div>)
 
@@ -177,7 +184,8 @@ const SubHeadingSection: React.FC<SubHeadingProps> = ({ totalStakedAmount, locke
 
                                         (<div className='text-center'>
 
-                                            <span className='text-xl text-black content-font'>Bhai Phle Stake To Karle <br /><Link className='underline text-blue-600' href={"/stake"}>Ye Le Link</Link></span>
+                                            {/* <span className='text-xl text-black content-font'>Bhai Phle Stake To Karle <br /><Link className='underline text-blue-600' href={"/stake"}>Ye Le Link</Link></span> */}
+                                            <span className='text-xl text-newThemeColor content-font'>Bhai Phle Stake To Karle <br /><Link className='underline text-blue-600' href={"/stake"}>Ye Le Link</Link></span>
 
                                         </div>)
 

@@ -29,6 +29,7 @@ const buttonVariants = cva(
         stake: "border-none transition-all ease-in-out duration-300 text-xl md:text-2xl",
         unstake: "border-none transition-all ease-in-out duration-300 text-xl md:text-2xl",
         lock: "border-none transition-all ease-in-out duration-300 text-xl md:text-2xl",
+        claimRewards: "border-none transition-all ease-in-out duration-300 text-xl md:text-2xl",
 
       },
       size: {
@@ -45,6 +46,7 @@ const buttonVariants = cva(
         stake: "min-w-[8rem] h-[3.5rem] bg-[#171D53] rounded-xl text-white px-3",
         unstake: "min-w-[8rem] h-[3.5rem] bg-[#171D53] rounded-xl text-white px-3",
         lock: "min-w-[8rem] h-[3.5rem] bg-[#171D53] rounded-xl text-white px-3",
+        claimRewards: "min-w-[8rem] h-full min-h-[2rem] md:min-h-[3.5rem] max-h-[3.5rem] bg-[#171D53] rounded-xl text-white px-3",
 
       },
     },

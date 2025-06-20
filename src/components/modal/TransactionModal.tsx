@@ -16,8 +16,10 @@ const TransactionDetails: React.FC<TransactionDetailsProps> = ({ amount, time })
   <div className='flex flex-col items-center gap-5'>
     <div className='flex items-center justify-between md:max-w-[50%] lg:max-w-full mt-10 border-b-2 w-full pb-2 border-gray-500'>
 
-      <span className='text-[#e7e1e1] text-lg content-font'>{amount?.slice(0, 9)} JNFTC</span>
-      <span className='text-[#e7e1e1] text-lg content-font'>{time}</span>
+      <span className='text-newThemeColor text-lg md:text-xl content-font'>{amount?.slice(0, 9)} JNFTC</span>
+      <span className='text-newThemeColor text-lg md:text-xl content-font'>{time}</span>
+      {/* <span className='text-[#e7e1e1] text-lg content-font'>{amount?.slice(0, 9)} JNFTC</span>
+      <span className='text-[#e7e1e1] text-lg content-font'>{time}</span> */}
 
     </div>
   </div>
@@ -214,23 +216,28 @@ const TransactionsModal: React.FC<TransactionModalProps> = ({ stakedNotification
 
 
   return (
-    <div className=' w-full h-full lg:max-h-[600px] lg:max-w-[450px] bg-[#9691911A] flex-col p-5 md:ml-auto lg:ml-auto gap-7'>
+    <div className=' w-full h-full lg:max-h-[600px]  bg-newThemeColor2 flex-col p-5 md:ml-auto lg:ml-auto gap-7'>
+    {/* <div className=' w-full h-full lg:max-h-[600px] lg:max-w-[450px] bg-[#9691911A] flex-col p-5 md:ml-auto lg:ml-auto gap-7'> */}
 
       <div className='flex items-center justify-between'>
 
-        <span className='text-[#e7e1e1] content-font'>Transactions</span>
-        <button className='text-xl text-[#7C35C5] border-b-2 border-[#7C35C5] content-font' onClick={() => setTab(3)}>View All</button>
+        <span className='text-newThemeColor content-font text-xl sm:text-2xl md:text-3xl font-bold'>Transactions</span>
+        <button className='text-xl md:text-2xl font-semibold text-newThemeColor border-b-2 border-newThemeColor content-font' onClick={() => setTab(3)}>View All</button>
+        {/* <span className='text-[#e7e1e1] content-font'>Transactions</span>
+        <button className='text-xl text-[#7C35C5] border-b-2 border-[#7C35C5] content-font' onClick={() => setTab(3)}>View All</button> */}
 
       </div>
 
       <div className='flex items-center lg:justify-start justify-center gap-5 w-full mt-5'>
 
-        <span className={`${tab === 0 ? `border-b-2 border-[#7C35C5] text-[#7C35C5]` : `text-[#e7e1e1]`} text-lg cursor-pointer content-font`} onClick={() => setTab(0)}>Staked</span>
+        <span className={`${tab === 0 ? `border-b-2 border-newThemeColor text-newThemeColor` : ``} text-xl md:text-2xl text-newThemeColor font-semibold cursor-pointer content-font`} onClick={() => setTab(0)}>Staked</span>
+        <span className={`${tab === 1 ? `border-b-2 border-newThemeColor text-newThemeColor` : ``} text-xl md:text-2xl text-newThemeColor font-semibold cursor-pointer content-font`} onClick={() => setTab(1)}>Unstaked</span>
+        <span className={`${tab === 2 ? `border-b-2 border-newThemeColor text-newThemeColor` : ``} text-xl md:text-2xl text-newThemeColor font-semibold cursor-pointer content-font`} onClick={() => setTab(2)}>Claimed</span>
+        {/* <span className={`${tab === 0 ? `border-b-2 border-[#7C35C5] text-[#7C35C5]` : `text-[#e7e1e1]`} text-lg cursor-pointer content-font`} onClick={() => setTab(0)}>Staked</span>
         <span className={`${tab === 1 ? `border-b-2 border-[#7C35C5] text-[#7C35C5]` : `text-[#e7e1e1]`} text-lg cursor-pointer content-font`} onClick={() => setTab(1)}>Unstaked</span>
-        <span className={`${tab === 2 ? `border-b-2 border-[#7C35C5] text-[#7C35C5]` : `text-[#e7e1e1]`} text-lg cursor-pointer content-font`} onClick={() => setTab(2)}>Claimed</span>
+        <span className={`${tab === 2 ? `border-b-2 border-[#7C35C5] text-[#7C35C5]` : `text-[#e7e1e1]`} text-lg cursor-pointer content-font`} onClick={() => setTab(2)}>Claimed</span> */}
 
-      </div>
-
+          </div>
       {
         tab === 0 &&
         (<div>
@@ -335,7 +342,7 @@ const TransactionsModal: React.FC<TransactionModalProps> = ({ stakedNotification
 
         tab === 3 &&
 
-        (<div className='overflow-y-auto max-h-[500px]'>
+        (<div className='overflow-y-auto max-h-[250px]'>
 
           {
 

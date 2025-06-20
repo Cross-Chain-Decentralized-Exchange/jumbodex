@@ -202,6 +202,13 @@ const Page = (): React.JSX.Element => {
             </div>
 
 
+                {/* <div className='flex items-center justify-center absolute bottom-28 w-full'>
+
+                    <h2 className='text-white text-3xl'>This is the sample disclaimer</h2>
+
+                </div> */}
+
+
 
         </div>
     )

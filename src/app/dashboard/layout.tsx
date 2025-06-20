@@ -6,11 +6,11 @@ const layout = ({children}: {children: React.ReactNode}): React.JSX.Element => {
   return (
     <div>
         
-        <Header/>
+        {/* <Header/> */}
         
             {children}
 
-        <Footer/>
+        {/* <Footer/> */}
 
     </div>
   )
