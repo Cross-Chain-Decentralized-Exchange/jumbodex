@@ -9,7 +9,7 @@ import wagmiConfig from "@/utils/config/wagmiConfig";
 import { getReadContractInstance } from "@/utils/utilities/getReadContractInstance";
 import { errorMsg } from "@/utils/utilities/utilities";
 
-import {ethers} from "ethers";
+import {ethers, EventLog, Log} from "ethers";
 
 import {watchContractEvent} from "wagmi/actions";
 
@@ -24,7 +24,8 @@ export const USDT_CONTRACT: `0x${string}` = "0x7169D38820dfd117C3FA1f22a697dBA58
 export const WUSDT_CONTRACT: `0x${string}` = "0xEAb76A27D480fBF60D4740F7D912110A3e692f28";
 export const WJNFTC_CONTRACT: `0x${string}` = "0xA29bB3AEaD71ad78223cdCF6FFC674921A097852";
 export const FACTORY_CONTRACT: `0x${string}` = "0x1062d85eceF8583BF1701c71a5515B357d204C64";
-export const DEX_CONTRACT: `0x${string}` = "0xBe5fc3B61f8b56d648d18A106e2Bfe87175589a4";
+// export const DEX_CONTRACT: `0x${string}` = "0xBe5fc3B61f8b56d648d18A106e2Bfe87175589a4";
+export const DEX_CONTRACT: `0x${string}` = "0xD81e57663436Ae0AC2b248E415Aed967873C2A0c";
 export const WFT_CONTRACT: `0x${string}` = "0x4ACF2b28AE6437c61e5847375a7D44CCC4085CF1";
 
 export const OWNER_ADDRESS: `0x${string}`= "0xF95dBc34324327F189Bfb567d6FC7aC923bCeaf8";
@@ -32,6 +33,7 @@ export const OWNER_ADDRESS: `0x${string}`= "0xF95dBc34324327F189Bfb567d6FC7aC923
 export const base_url: string = process.env.NEXT_PUBLIC_BASE_URL ?? "";
 
 export const base_url_transaction: string = process.env.NEXT_PUBLIC_BASE_TRANSACTION_URL ?? "";
+export const providerUrl: string = process.env.NEXT_PUBLIC_PROVIDER ?? "";
 
 
 export const getContractInstance = async(contractAddress: `0x${string}`, abi:[]) => {
@@ -47,6 +49,22 @@ export const getContractInstance = async(contractAddress: `0x${string}`, abi:[])
 
 
         return new ethers.Contract(contractAddress , abi , signer);
+
+    } catch (error) {
+
+        console.log(error);
+        
+    }
+
+}
+
+export const getReadEtherContractInstance = async(contractAddress: `0x${string}`, abi:[]) => {
+
+    try {
+        
+        const provider: ethers.Provider = new ethers.JsonRpcProvider(providerUrl);
+
+        return new ethers.Contract(contractAddress, abi, provider);
 
     } catch (error) {
 
@@ -557,6 +575,48 @@ export const getUserAllPairs = async(userAddress: `0x${string}`): Promise<string
         console.log("The pairs we are getting are", allPairs);
 
         return allPairs;
+
+    } catch (error) {
+
+        console.log(error);
+        
+    }
+
+}
+
+export const getSwapNotifications = async(userAddress: `0x${string}`): Promise<(EventLog | Log)[] | void> => {
+
+    try {
+        
+        const contract: ethers.Contract = await getReadEtherContractInstance(DEX_CONTRACT, DexABI as []) as ethers.Contract;
+
+
+        const swapNotifications = contract?.filters?.TokenSwap(`${userAddress}`);
+
+        const userSwapNotifications = await contract?.queryFilter(swapNotifications);
+
+        return userSwapNotifications;
+
+
+    } catch (error) {
+
+        console.log(error);
+        
+    }
+
+} 
+
+export const getLiquidityNotifications = async(userAddress: `0x${string}`): Promise<(EventLog | Log)[] | void> => {
+
+    try {
+        
+        const contract: ethers.Contract  = await getReadEtherContractInstance(DEX_CONTRACT, DexABI as []) as ethers.Contract;
+
+        const liquidityNotifications = contract?.filters?.LiquidityUpdated(`${userAddress}`);
+
+        const userLiquidityNotifications = await contract?.queryFilter(liquidityNotifications);
+
+        return userLiquidityNotifications;
 
     } catch (error) {
 

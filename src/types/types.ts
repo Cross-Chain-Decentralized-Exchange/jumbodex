@@ -64,8 +64,10 @@ export interface TransactionModalProps {
 
 export interface DexTransactionModalProps{
 
-    swapAndLiquidityNotifications: NotificationsProps[],
-    setSwapAndLiquidityNotifications: React.Dispatch<React.SetStateAction<NotificationsProps[]>>
+    swapAndLiquidityNotifications: (EventLog | Log)[],
+    setSwapAndLiquidityNotifications: React.Dispatch<React.SetStateAction<(EventLog | Log)[]>>
+    // swapAndLiquidityNotifications: NotificationsProps[],
+    // setSwapAndLiquidityNotifications: React.Dispatch<React.SetStateAction<NotificationsProps[]>>
 
 }
 

@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from 'react'
 
-import { STAKING_CONTRACT_ADDRESS, getAllNotifications, getRewardsClaimedNotifications, getStakedNotifications, getUnstakedNotifications } from '@/constants/readFunctions'
+import { STAKING_CONTRACT_ADDRESS, getAllNotifications, getLiquidityNotifications, getRewardsClaimedNotifications, getStakedNotifications, getSwapNotifications, getUnstakedNotifications } from '@/constants/readFunctions'
 import { useAccount } from 'wagmi'
 import { ethers, type EventLog, type Log } from 'ethers'
 
@@ -32,154 +32,49 @@ const DexTransactionsModal: React.FC<DexTransactionModalProps> = ({ swapAndLiqui
 
   const [tab, setTab] = useState<number>(0);
 
-  // const [unstakedNotifications, setUnstakedNotifications] = useState<(Log | EventLog)[]>([]);
-  // const [stakedNotifications, setStakedNotifications] = useState<(Log | EventLog)[]>([]);
-  // const [claimRewardsNotifications, setClaimRewardsNotifications] = useState<(Log | EventLog)[]>([]);
-  // const [allNotifications, setAllNotifications] = useState<(Log | EventLog | undefined | string)[]>([]);
-  const [allNotifications, setAllNotifications] = useState<NotificationsProps[]>([]);
-  const [claimRewardsNotifications, setClaimRewardsNotifications] = useState<NotificationsProps[]>([]);
-  const [unstakedNotifications, setUnstakedNotifications] = useState<NotificationsProps[]>([]);
-  
-  const getStakeNotifications = async () => {
+
+  const getUserSwapNotifications = async(): Promise<void> => {
 
     try {
 
-      // const stakedNotifications = await getStakedNotifications(address!, STAKING_CONTRACT_ADDRESS, StakeABI as []);
+      const notifications: (EventLog | Log)[] = await getSwapNotifications(address!) as (EventLog | Log)[];
 
-      // console.log(stakedNotifications![0].args);
+      console.log("The swap notifications are", notifications);
 
-      const allNotifications = await getAllNotification();
-
-      const stakedNotifications = (allNotifications as [])?.filter((item: NotificationsProps) => item?.notification_type === "staked");
-
-
-
-      setSwapAndLiquidityNotifications(stakedNotifications ?? []);
-
+      setSwapAndLiquidityNotifications(notifications?.reverse() ?? []);
+      
     } catch (error) {
 
       console.log(error);
-
+      
     }
 
   }
 
-  const getUnstakeNotifications = async () => {
+  const getUserLiquidityNotifications = async(): Promise<void> => {
 
     try {
+      
+      const liquidityNotifications = await getLiquidityNotifications(address!) as (EventLog | Log)[];
 
-      // const unstakedNotifications = await getUnstakedNotifications(address!, STAKING_CONTRACT_ADDRESS, StakeABI as []);
+      console.log("The Liquidity notifications are", liquidityNotifications);
 
-      const allNotifications = await getAllNotification();
-
-
-      console.log("The unstaked allNotifications are from line 68 are", allNotifications);
-
-      const unstakedNotifications = (allNotifications! as [])?.filter((item: NotificationsProps) => item?.notification_type === "Unstaked");
-
-      console.log("The unstaked Notifications are ", unstakedNotifications);
-
-      // console.log(unstakedNotifications![0].args);
-
-      // setUnstakedNotifications(unstakedNotifications?.reverse() ?? []);
-      setUnstakedNotifications(unstakedNotifications ?? []);
+      setSwapAndLiquidityNotifications(liquidityNotifications?.reverse() ?? []);
 
     } catch (error) {
 
       console.log(error);
-
+      
     }
 
   }
-
-  const getClaimRewardsNotifications = async () => {
-
-    try {
-
-      // const claimRewardsNotifications = await getRewardsClaimedNotifications(address!, STAKING_CONTRACT_ADDRESS, StakeABI as []);
-
-      const allNotifications  = await getAllNotifications(address!, STAKING_CONTRACT_ADDRESS, StakeABI as []);
-
-      const claimRewardNotifications = (allNotifications! as [])?.filter((item: NotificationsProps) => item?.notification_type === "ClaimedRewards");
-
-
-      // console.log(claimRewardsNotifications![0].args);
-
-      // setClaimRewardsNotifications(claimRewardsNotifications.reverse() ?? []);
-      setClaimRewardsNotifications(claimRewardNotifications.reverse() ?? []);
-
-    } catch (error) {
-
-      console.log(error);
-
-    }
-
-  }
-
-  const getAllNotification = async () => {
-
-    try {
-
-      // const allNotifications = await getAllNotifications(address! , STAKING_CONTRACT_ADDRESS , StakeABI as []);
-
-      // console.log(allNotifications!.map((item: []) => console.log(item.map((item) => item.timestamp))));
-
-      // console.log([...allNotifications!]?.reverse(), "All Notifications")
-
-      // const notifications = [...allNotifications!]?.reverse()
-
-      // setAllNotifications(notifications!);
-
-      const allNotifications = await getAllNotifications(address!, STAKING_CONTRACT_ADDRESS, StakeABI as []);
-
-      // const formatted:  = (allNotifications! as [])?.map((item: {notification_type: string, amount: string, timestamp: string}) => {
-      //   return [item.notification_type, item.amount, item.timestamp] as string[];
-      // });
-
-      // setAllNotifications((formatted).reverse());
-
-      const formatted: NotificationsProps[] = (allNotifications! as []).map((item: NotificationsProps) => ({
-        notification_type: item.notification_type,
-        amount: item.amount,
-        timestamp: item.timestamp,
-      }));
-
-      setAllNotifications(formatted.reverse());
-
-      return formatted;
-
-    } catch (error) {
-
-      console.log(error);
-
-    }
-
-  }
-
-  // const connectWallet = async () => {
-
-  //   try {
-
-  //     const accounts = await window.ethereum.request({ method: "eth_requestAccounts" });
-
-  //     console.log("Connected Accounts", accounts[0]);
-
-  //   } catch (error) {
-
-  //     console.log(error);
-
-  //   }
-
-  // }
 
   const fetchData = async () => {
 
     try {
 
-      getStakeNotifications();
-      getUnstakeNotifications();
-      getClaimRewardsNotifications();
-      getAllNotification();
+      getUserSwapNotifications();
+      getUserLiquidityNotifications();
 
     } catch (error) {
 
@@ -246,14 +141,17 @@ const DexTransactionsModal: React.FC<DexTransactionModalProps> = ({ swapAndLiqui
 
             swapAndLiquidityNotifications?.slice(0, 4).map((item, index) => {
 
-              // const event = item as ethers.EventLog;
+              const event = item as ethers.EventLog;
 
-              // const [address, amount, timestamp] = event.args;
+              const [address, amount, timestamp] = event.args;
               // console.log(address)
 
-              const formattedAmount = ethers.formatEther(item?.amount.toString());
+              // const formattedAmount = ethers.formatEther(item?.amount.toString());
+              // const formattedTime = new Date(Number(item?.timestamp) * 1000).toLocaleDateString("en-GB");
 
-              const formattedTime = new Date(Number(item?.timestamp) * 1000).toLocaleDateString("en-GB");
+              const formattedAmount = ethers.formatEther(amount.toString());
+
+              const formattedTime = new Date(Number(timestamp) * 1000).toLocaleDateString("en-GB");
 
               return (
 
@@ -275,17 +173,20 @@ const DexTransactionsModal: React.FC<DexTransactionModalProps> = ({ swapAndLiqui
 
           {
 
-            unstakedNotifications?.slice(0, 4).map((item, index) => {
+            swapAndLiquidityNotifications?.slice(0, 4).map((item, index) => {
 
-              // const event = item as ethers.EventLog;
+              const event = item as ethers.EventLog;
 
-              // const [address, amount, timestamp] = event.args;
+              const [address, amount, timestamp] = event.args;
               // console.log(address)
 
 
-              const formattedAmount = ethers.formatEther(item?.amount.toString());
+              const formattedAmount = ethers.formatEther(amount.toString());
 
-              const formattedTime = new Date(Number(item?.timestamp) * 1000).toLocaleDateString("en-GB");
+              const formattedTime = new Date(Number(timestamp) * 1000).toLocaleDateString("en-GB");
+              // const formattedAmount = ethers.formatEther(item?.amount.toString());
+
+              // const formattedTime = new Date(Number(item?.timestamp) * 1000).toLocaleDateString("en-GB");
 
 
 
@@ -346,15 +247,17 @@ const DexTransactionsModal: React.FC<DexTransactionModalProps> = ({ swapAndLiqui
 
           {
 
-            allNotifications?.map((item, index) => {
+            swapAndLiquidityNotifications?.map((item, index) => {
 
-              // if (Array.isArray(item) && item.length === 3) {
-                // const [actionType, amount, timestamp] = item;
-              // console.log(actionType)
+                   const event = item as ethers.EventLog;
+
+                  const [address, amount, timestamp] = event.args;
                 
             
-                const formattedAmount = ethers.formatEther(item?.amount.toString());
-                const formattedTimestamp = new Date(Number(item?.timestamp.toString()) * 1000).toLocaleDateString("en-GB");
+                const formattedAmount = ethers.formatEther(amount.toString());
+                const formattedTimestamp = new Date(Number(timestamp.toString()) * 1000).toLocaleDateString("en-GB");
+                // const formattedAmount = ethers.formatEther(item?.amount.toString());
+                // const formattedTimestamp = new Date(Number(item?.timestamp.toString()) * 1000).toLocaleDateString("en-GB");
             
                 return (
                   <TransactionDetails key={index} amount={formattedAmount} time={formattedTimestamp} />
@@ -366,9 +269,17 @@ const DexTransactionsModal: React.FC<DexTransactionModalProps> = ({ swapAndLiqui
         }
 
           {
-            allNotifications?.map((item, index) => {
-              const formattedAmount = ethers.formatEther(item.amount.toString());
-              const formattedTimestamp = new Date(Number(item.timestamp.toString()) * 1000).toLocaleDateString("en-GB");
+            swapAndLiquidityNotifications?.map((item, index) => {
+
+              const event = item as ethers.EventLog;
+
+              const [address, amount, timestamp] = event.args;
+
+              const formattedAmount = ethers.formatEther(amount.toString());
+              const formattedTimestamp = new Date(Number(timestamp.toString()) * 1000).toLocaleDateString("en-GB");
+
+              // const formattedAmount = ethers.formatEther(item.amount.toString());
+              // const formattedTimestamp = new Date(Number(item.timestamp.toString()) * 1000).toLocaleDateString("en-GB");
 
               return (
                 <TransactionDetails
