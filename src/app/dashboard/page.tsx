@@ -28,7 +28,7 @@ const Page = (): React.JSX.Element => {
     const [lockedAmount, setLockedAmount] = useState<number>(0);
     // const [stakedNotifications, setStakedNotifications] = useState<(Log | EventLog)[]>([]);
     const [stakedNotifications, setStakedNotifications] = useState<NotificationsProps[]>([]);
-    const [swapAndLiquidityNotifications, setSwapAndLiquidityNotifications] = useState<(EventLog | Log)[]>([])
+    // const [swapAndLiquidityNotifications, setSwapAndLiquidityNotifications] = useState<(EventLog | Log)[]>([])
 
     useEffect(() => {
 
@@ -146,8 +146,8 @@ const Page = (): React.JSX.Element => {
 
                             <DexTransactionsModal
 
-                                swapAndLiquidityNotifications={swapAndLiquidityNotifications}
-                                setSwapAndLiquidityNotifications={setSwapAndLiquidityNotifications}
+                                // swapAndLiquidityNotifications={swapAndLiquidityNotifications}
+                                // setSwapAndLiquidityNotifications={setSwapAndLiquidityNotifications}
 
 
                             />

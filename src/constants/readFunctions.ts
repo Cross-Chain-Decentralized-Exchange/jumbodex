@@ -25,7 +25,7 @@ export const WUSDT_CONTRACT: `0x${string}` = "0xEAb76A27D480fBF60D4740F7D912110A
 export const WJNFTC_CONTRACT: `0x${string}` = "0xA29bB3AEaD71ad78223cdCF6FFC674921A097852";
 export const FACTORY_CONTRACT: `0x${string}` = "0x1062d85eceF8583BF1701c71a5515B357d204C64";
 // export const DEX_CONTRACT: `0x${string}` = "0xBe5fc3B61f8b56d648d18A106e2Bfe87175589a4";
-export const DEX_CONTRACT: `0x${string}` = "0xD81e57663436Ae0AC2b248E415Aed967873C2A0c";
+export const DEX_CONTRACT: `0x${string}` = "0x4Baa3131BE5145F21ecE96469347F2D376C3ad4B";
 export const WFT_CONTRACT: `0x${string}` = "0x4ACF2b28AE6437c61e5847375a7D44CCC4085CF1";
 
 export const OWNER_ADDRESS: `0x${string}`= "0xF95dBc34324327F189Bfb567d6FC7aC923bCeaf8";
@@ -612,7 +612,8 @@ export const getLiquidityNotifications = async(userAddress: `0x${string}`): Prom
         
         const contract: ethers.Contract  = await getReadEtherContractInstance(DEX_CONTRACT, DexABI as []) as ethers.Contract;
 
-        const liquidityNotifications = contract?.filters?.LiquidityUpdated(`${userAddress}`);
+        // const liquidityNotifications = contract?.filters?.LiquidityUpdated(`${userAddress}`);
+        const liquidityNotifications = contract?.filters?.information(`${userAddress}`);
 
         const userLiquidityNotifications = await contract?.queryFilter(liquidityNotifications);
 

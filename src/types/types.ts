@@ -46,10 +46,26 @@ export interface TilesSectionProps {
 
 }
 
-export interface TransactionDetailsProps {
+export interface SwapTransactionDetailsProps {
 
-  amount: string;
-  time: string;
+  tokenInAddress: string;
+  tokenOutAddress: string;
+  amountIn: string;
+  amountOut: string;
+  timestamp: string;
+
+}
+
+//pairAddress, amountA, amountB, type, timestamp, lpTokens
+
+export interface LiquidityTransactionDetailsProps{
+
+    pairAddress: string;
+    amountA: string;
+    amountB: string;
+    type: string;
+    timestamp: string;
+    lpTokens: string;
 
 }
 

@@ -235,6 +235,24 @@ export const DexABI =
 				"internalType": "uint256",
 				"name": "amountB",
 				"type": "uint256"
+			},
+			{
+				"indexed": false,
+				"internalType": "string",
+				"name": "Type",
+				"type": "string"
+			},
+			{
+				"indexed": false,
+				"internalType": "uint256",
+				"name": "timestamp",
+				"type": "uint256"
+			},
+			{
+				"indexed": false,
+				"internalType": "uint256",
+				"name": "liquidity",
+				"type": "uint256"
 			}
 		],
 		"name": "information",
@@ -488,7 +506,6 @@ export const DexABI =
 		"type": "function"
 	}
 ]
-
 // [
 // 	{
 // 		"inputs": [
