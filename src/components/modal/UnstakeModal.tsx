@@ -175,7 +175,7 @@ const UnstakeModal: React.FC<UnstakeModalProps> = ({ availableTokenAmount, setAv
 
             <div className='flex items-center justify-center mb-2 mt-5'>
 
-                <Button variant={"unstake"} size={"unstake"} onClick={() => unstakeTokens()}>Unstake</Button>
+                <Button variant={"unstake"} size={"unstake"} onClick={() => unstakeTokens()} disabled={isUnstaking}>Unstake</Button>
 
                 {/* <CustomGradientButton name='Unstake' size='lg' disabled={isUnstaking} className='h-[3rem] w-[10rem] hover:bg-transparent content-font' onClick={unstakeTokens} /> */}
 

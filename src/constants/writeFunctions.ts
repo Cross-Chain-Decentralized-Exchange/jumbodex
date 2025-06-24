@@ -45,7 +45,8 @@ const _addLiquidityToPair = async (tokenA: `0x${string}`, tokenB: `0x${string}`,
         if (Number(amountADesired) > Number(tokenAAllowance)) {
 
 
-            const tokenAApproval = await getWriteContractInstance(tokenA, "approve", Erc20Abi as [], [DEX_CONTRACT, Number(amountADesired) - Number(tokenAAllowance)]);
+            // const tokenAApproval = await getWriteContractInstance(tokenA, "approve", Erc20Abi as [], [DEX_CONTRACT, Number(amountADesired) - Number(tokenAAllowance)]);
+            const tokenAApproval = await getWriteContractInstance(tokenA, "approve", Erc20Abi as [], [DEX_CONTRACT, Number(amountADesired)]);
             // const tokenAApproval = await getWriteContractInstance(tokenA, "approve", Erc20Abi as [], [DEX_CONTRACT, amountADesired]);
 
             if (!tokenAApproval) {
@@ -67,7 +68,8 @@ const _addLiquidityToPair = async (tokenA: `0x${string}`, tokenB: `0x${string}`,
         if (Number(amountBDesired) > Number(tokenBAllowance)) {
 
 
-            const tokenBApproval = await getWriteContractInstance(tokenB, "approve", Erc20Abi as [], [DEX_CONTRACT, Number(amountBDesired) - Number(tokenBAllowance)]);
+            // const tokenBApproval = await getWriteContractInstance(tokenB, "approve", Erc20Abi as [], [DEX_CONTRACT, Number(amountBDesired) - Number(tokenBAllowance)]);
+            const tokenBApproval = await getWriteContractInstance(tokenB, "approve", Erc20Abi as [], [DEX_CONTRACT, Number(amountBDesired)]);
             // const tokenBApproval = await getWriteContractInstance(tokenB, "approve", Erc20Abi as [], [DEX_CONTRACT, amountBDesired]);
 
             if (!tokenBApproval) {
@@ -167,7 +169,8 @@ const _swap = async (address: `0x${string}`, amountIn: bigint, slippage: string,
 
         if (Number(amountIn) > Number(userAllowance)) {
 
-            const tokenApproval = await getWriteContractInstance(`0x${path[0].slice(2)}`, "approve", Erc20Abi as [], [DEX_CONTRACT, Number(amountIn) - Number(userAllowance)]);
+            // const tokenApproval = await getWriteContractInstance(`0x${path[0].slice(2)}`, "approve", Erc20Abi as [], [DEX_CONTRACT, Number(amountIn) - Number(userAllowance)]);
+            const tokenApproval = await getWriteContractInstance(`0x${path[0].slice(2)}`, "approve", Erc20Abi as [], [DEX_CONTRACT, Number(amountIn)]);
             // const tokenApproval = await getWriteContractInstance(`0x${path[0].slice(2)}`, "approve", Erc20Abi as [], [DEX_CONTRACT, amountIn]);
 
             if (!tokenApproval) {

@@ -725,7 +725,7 @@ const SwapModal = (): React.JSX.Element => {
 
             <div className='flex items-center justify-center my-2'>
 
-                <Button variant={"swap"} size={"swap"} onClick={swapTokens}>{isNativeToken ? 'Swap' : "Cross Chain Swap"}</Button>
+                <Button variant={"swap"} size={"swap"} onClick={swapTokens} disabled={isSwapping}>{isNativeToken ? 'Swap' : "Cross Chain Swap"}</Button>
 
                 {/* <CustomGradientButton name={isNativeToken ? 'Swap' : "Cross Chain Swap"} size='lg' className='h-[3rem] w-[12rem] hover:bg-transparent content-font' onClick={swapTokens} disabled={isSwapping} /> */}
 

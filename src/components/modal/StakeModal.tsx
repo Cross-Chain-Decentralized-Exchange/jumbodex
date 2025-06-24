@@ -152,7 +152,7 @@ const StakeModal: React.FC<StakeModalProps> = ({ totalStakedAmount, rewardRate }
 
             <div className='flex items-center justify-center mb-2 mt-5'>
 
-                <Button variant={"stake"} size={"stake"} onClick={() => stakeTokens()}>Stake</Button>
+                <Button variant={"stake"} size={"stake"} disabled={isStaking} onClick={() => stakeTokens()}>Stake</Button>
 
                 {/* <CustomGradientButton name='Stake' size='lg' disabled={isStaking} className='h-[3rem] w-[10rem] hover:bg-transparent content-font' onClick={stakeTokens}/> */}
 

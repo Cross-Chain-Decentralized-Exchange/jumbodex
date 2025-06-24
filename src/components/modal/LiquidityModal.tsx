@@ -339,7 +339,7 @@ const LiquidityModal = (): React.JSX.Element => {
 
             <div className='flex items-center justify-center mb-2 mt-5'>
 
-                <Button variant={"liquidity"} size={"liquidity"} onClick={addLiquidity}>Add Liquidity</Button>
+                <Button variant={"liquidity"} size={"liquidity"} onClick={addLiquidity} disabled={isAddingLiquidity}>Add Liquidity</Button>
 
                 {/* <CustomGradientButton name='Add Liquidity' size='lg' disabled={isAddingLiquidity} className='h-[3rem] w-[10rem] hover:bg-transparent content-font' onClick={addLiquidity}/> */}
 

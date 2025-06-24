@@ -197,7 +197,7 @@ const TilesSection: React.FC<TilesSectionProps> = ({ lockedAmount, setLockedAmou
                     </div>
 
                     <div className='flex items-center justify-center w-full'>
-                        <Button variant={"claimRewards"} size={"claimRewards"} onClick={claimUserRewards} disabled={!rewardAmount}>Claim Rewards</Button>
+                        <Button variant={"claimRewards"} size={"claimRewards"} onClick={claimUserRewards} disabled={!rewardAmount || isClaimingRewards}>Claim Rewards</Button>
                         {/* <CustomGradientButton name='Claim Rewards' size='lg' className='h-[3rem] w-[10rem] hover:bg-transparent content-font disabled:opacity-50 hover:text-[#e7e1e1]' disabled={!rewardAmount || isClaimingRewards} onClick={claimUserRewards}/> */}
                     </div>
                 </div>
