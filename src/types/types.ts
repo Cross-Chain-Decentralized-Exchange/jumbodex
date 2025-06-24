@@ -58,6 +58,13 @@ export interface SwapTransactionDetailsProps {
 
 //pairAddress, amountA, amountB, type, timestamp, lpTokens
 
+export interface TransactionDetailsProps{
+
+    amount: string;
+    time: string;
+
+}
+
 export interface LiquidityTransactionDetailsProps{
 
     pairAddress: string;

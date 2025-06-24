@@ -24,31 +24,31 @@ const SwapTransactionDetails: React.FC<SwapTransactionDetailsProps> = ({ tokenIn
 
   const fromAmount = ethers.formatUnits(amountIn, 18);
 
-  const toAmount = ethers.formatUnits(amountOut , 18);
+  const toAmount = ethers.formatUnits(amountOut, 18);
 
   const type = toToken?.isNative ? "SameChain" : "CrossChain"
 
   console.log("The from token is", fromToken?.label);
   console.log("The to token is", toToken?.label);
 
-  return(
+  return (
 
-  <div className='flex flex-col items-center mt-5 w-full'>
+    <div className='flex flex-col items-center mt-5 w-full'>
 
 
-    <div className='flex items-center justify-between md:max-w-[50%] lg:max-w-full mt-2 border-b-2 w-full pb-2 border-gray-500'>
+      <div className='flex items-center justify-between md:max-w-[50%] lg:max-w-full mt-2 border-b-2 w-full pb-2 border-gray-500'>
 
-      <span className='text-newThemeColor text-sm md:text-lg md:content-font text-left w-full'>{`${fromAmount} ${tokenIn}`}</span>
-      <span className='text-newThemeColor text-sm md:text-lg md:content-font text-left w-full'>{`${toAmount?.slice(0,5)} ${tokenOut}`}</span>
-      <span className='text-newThemeColor text-sm md:text-lg md:content-font text-center sm:w-full'>{type}</span>
-      <span className='text-newThemeColor text-sm md:text-lg md:content-font text-right w-full'>{timestamp}</span>
-      {/* <span className='text-newThemeColor text-lg md: content-font'>{amount?.slice(0, 9)} JNFTC</span>
+        <span className='text-newThemeColor text-sm md:text-lg md:content-font text-left w-full'>{`${fromAmount} ${tokenIn}`}</span>
+        <span className='text-newThemeColor text-sm md:text-lg md:content-font text-left w-full'>{`${toAmount?.slice(0, 5)} ${tokenOut}`}</span>
+        <span className='text-newThemeColor text-sm md:text-lg md:content-font text-center sm:w-full'>{type}</span>
+        <span className='text-newThemeColor text-sm md:text-lg md:content-font text-right w-full'>{timestamp}</span>
+        {/* <span className='text-newThemeColor text-lg md: content-font'>{amount?.slice(0, 9)} JNFTC</span>
       <span className='text-newThemeColor text-lg md: content-font'>{time}</span> */}
-      {/* <span className='text-[#e7e1e1] text-lg content-font'>{amount?.slice(0, 9)} JNFTC</span>
+        {/* <span className='text-[#e7e1e1] text-lg content-font'>{amount?.slice(0, 9)} JNFTC</span>
       <span className='text-[#e7e1e1] text-lg content-font'>{time}</span> */}
 
+      </div>
     </div>
-  </div>
 
   )
 }
@@ -65,12 +65,12 @@ const LiquidityTransactionDetails: React.FC<LiquidityTransactionDetailsProps> = 
   const amountTwo = ethers.formatUnits(amountB, 18);
   const lpTokenBalance = ethers.formatUnits(lpTokens, 18);
 
-  console.log(pairLabel, amountOne , amountTwo, type, lpTokens, timestamp)
+  console.log(pairLabel, amountOne, amountTwo, type, lpTokens, timestamp)
 
-  return(
+  return (
 
-  <div className='flex flex-col items-center mt-5 w-full'>
-{/* 
+    <div className='flex flex-col items-center mt-5 w-full'>
+      {/* 
     <div className='flex items-center justify-between md:max-w-[50%] lg:max-w-full w-full mt-10'>
 
       <h2 className='text-newThemeColor text-xl md:content-font font-semibold'>From</h2>
@@ -82,20 +82,20 @@ const LiquidityTransactionDetails: React.FC<LiquidityTransactionDetailsProps> = 
 
 
 
-    <div className='flex items-center justify-between md:max-w-[60%] lg:max-w-full border-b-2 w-full pb-2 mt-10 border-gray-500'>
+      <div className='flex items-center justify-between md:max-w-[60%] lg:max-w-full border-b-2 w-full pb-2 mt-5 border-gray-500'>
 
-      <span className='text-newThemeColor text-sm md:text-lg md:content-font text-left w-full mr-2 xl:mr-0'>{pairLabel}</span>
-      <span className='text-newThemeColor text-sm md:text-lg md:content-font mr-10 lg:mr-0 text-center w-full'>{`${amountOne?.slice(0,5)}/${amountTwo?.slice(0,5)}`}</span>
-      <span className='text-newThemeColor text-sm md:text-lg md:content-font text-right w-full'>{type}</span>
-      <span className='text-newThemeColor text-sm md:text-lg md:content-font mr-5 lg:mr-0 text-right w-full'>{lpTokenBalance?.slice(0,5)}</span>
-      <span className='text-newThemeColor text-sm md:text-lg md:content-font text-right w-full'>{timestamp}</span>
-      {/* <span className='text-newThemeColor text-lg md: content-font'>{amount?.slice(0, 9)} JNFTC</span>
+        <span className='text-newThemeColor text-sm md:text-lg md:content-font text-left w-full mr-2 xl:mr-0'>{pairLabel}</span>
+        <span className='text-newThemeColor text-sm md:text-lg md:content-font mr-10 lg:mr-0 text-center w-full'>{`${amountOne?.slice(0, 5)}/${amountTwo?.slice(0, 5)}`}</span>
+        <span className='text-newThemeColor text-sm md:text-lg md:content-font text-right w-full'>{type}</span>
+        <span className='text-newThemeColor text-sm md:text-lg md:content-font mr-5 lg:mr-0 text-right w-full'>{lpTokenBalance?.slice(0, 5)}</span>
+        <span className='text-newThemeColor text-sm md:text-lg md:content-font text-right w-full'>{timestamp}</span>
+        {/* <span className='text-newThemeColor text-lg md: content-font'>{amount?.slice(0, 9)} JNFTC</span>
       <span className='text-newThemeColor text-lg md: content-font'>{time}</span> */}
-      {/* <span className='text-[#e7e1e1] text-lg content-font'>{amount?.slice(0, 9)} JNFTC</span>
+        {/* <span className='text-[#e7e1e1] text-lg content-font'>{amount?.slice(0, 9)} JNFTC</span>
       <span className='text-[#e7e1e1] text-lg content-font'>{time}</span> */}
 
+      </div>
     </div>
-  </div>
 
   )
 }
@@ -110,6 +110,10 @@ const DexTransactionsModal = (): React.JSX.Element => {
   const [swapNotifications, setSwapNotifications] = useState<(EventLog | Log)[]>([])
 
   const [liquidityNotifications, setLiquidityNotifications] = useState<(EventLog | Log)[]>([]);
+
+  const [showAllSwapNotifications , setShowAllSwapNotifications] = useState<boolean>(false);
+
+  const [showAllLiquidityNotifications, setShowAllLiquidityNotifications] = useState<boolean>(false);
 
 
   const getUserSwapNotifications = async (): Promise<void> => {
@@ -196,7 +200,7 @@ const DexTransactionsModal = (): React.JSX.Element => {
       <div className='flex items-center justify-between'>
 
         <span className='text-newThemeColor content-font text-xl sm:text-2xl md:text-3xl font-bold'>Transactions</span>
-        <button className='text-xl md:text-2xl font-semibold text-newThemeColor border-b-2 border-newThemeColor content-font' onClick={() => setTab(3)}>View All</button>
+        {/* <button className='text-xl md:text-2xl font-semibold text-newThemeColor border-b-2 border-newThemeColor content-font' onClick={() => setTab(3)}>View All</button> */}
         {/* <span className='text-[#e7e1e1] content-font'>Transactions</span>
         <button className='text-xl text-[#7C35C5] border-b-2 border-[#7C35C5] content-font' onClick={() => setTab(3)}>View All</button> */}
 
@@ -214,95 +218,145 @@ const DexTransactionsModal = (): React.JSX.Element => {
       </div>
       {
         tab === 0 &&
-        (<div className='flex items-center justify-center flex-col w-full'>
-           <div className='flex items-center justify-between md:max-w-[50%] lg:max-w-full w-full mt-10 mb-5'>
 
-      <h2 className='text-newThemeColor text-xl md:content-font font-semibold'>From</h2>
-      <h2 className='text-newThemeColor text-xl md:content-font font-semibold'>To</h2>
-      <h2 className='text-newThemeColor text-xl md:content-font font-semibold'>Type</h2>
-      <h2 className='text-newThemeColor text-xl md:content-font font-semibold'>Date</h2>
+        <div>
 
-    </div>
+
+          <div className='flex items-center justify-center flex-col w-full '>
+            <div className='flex items-center justify-between md:max-w-[50%] lg:max-w-full w-full mt-10 mb-5'>
+
+              <h2 className='text-newThemeColor text-xl md:content-font font-semibold'>From</h2>
+              <h2 className='text-newThemeColor text-xl md:content-font font-semibold'>To</h2>
+              <h2 className='text-newThemeColor text-xl md:content-font font-semibold'>Type</h2>
+              <h2 className='text-newThemeColor text-xl md:content-font font-semibold'>Date</h2>
+
+            </div>
+
+            <div className='overflow-y-auto max-h-[350px] w-full'>
+
+
+
+            {
+
+              (showAllSwapNotifications ? swapNotifications : swapNotifications?.slice(0, 4)).map((item, index) => {
+              // swapNotifications?.map((item, index) => {
+
+                const event = item as ethers.EventLog;
+
+                console.log("the events args are", event?.args);
+
+                const [address, tokenInAddress, tokenOutAddress, amountIn, amountOut, timestamp] = event.args;
+                // console.log(address)
+
+                // const formattedAmount = ethers.formatEther(item?.amount.toString());
+                // const formattedTime = new Date(Number(item?.timestamp) * 1000).toLocaleDateString("en-GB");
+
+                // const formattedAmount = ethers.formatEther(amount.toString());
+
+                const formattedTime = new Date(Number(timestamp) * 1000).toLocaleDateString("en-GB");
+
+                return (
+
+                  <SwapTransactionDetails key={index} tokenInAddress={tokenInAddress} tokenOutAddress={tokenOutAddress} amountIn={amountIn} amountOut={amountOut} timestamp={formattedTime} />
+
+
+                )
+              })
+
+            }
+
+            </div>
+
+
+          </div>
 
           {
+            swapNotifications?.length > 4 &&
 
-            swapNotifications?.slice(0, 4).map((item, index) => {
+            (
+          <div className='flex justify-end mt-5'>
 
-              const event = item as ethers.EventLog;
+            <button className='text-xl md:text-2xl font-semibold text-newThemeColor  border-b-2  border-newThemeColor content-font' onClick={() => setShowAllSwapNotifications(!showAllSwapNotifications)}>{showAllSwapNotifications ? "Show Less" : "View All"}</button>
 
-              console.log("the events args are", event?.args);
-
-              const [address, tokenInAddress, tokenOutAddress,  amountIn, amountOut, timestamp] = event.args;
-              // console.log(address)
-
-              // const formattedAmount = ethers.formatEther(item?.amount.toString());
-              // const formattedTime = new Date(Number(item?.timestamp) * 1000).toLocaleDateString("en-GB");
-
-              // const formattedAmount = ethers.formatEther(amount.toString());
-
-              const formattedTime = new Date(Number(timestamp) * 1000).toLocaleDateString("en-GB");
-
-              return (
-                 
-                <SwapTransactionDetails key={index} tokenInAddress={tokenInAddress} tokenOutAddress={tokenOutAddress} amountIn={amountIn} amountOut={amountOut} timestamp={formattedTime} />
-
-
-              )
-            })
+          </div>)
 
           }
 
-        </div>)
+
+        </div>
 
       }
 
       {
 
         tab === 1 &&
-        (<div className='flex items-center justify-center w-full flex-col'>
 
-          <div className='flex items-center justify-between md:max-w-[60%] lg:max-w-full w-full mt-10 mb-5'>
+        <div>
+          <div className='flex items-center justify-center w-full flex-col'>
 
-      <h2 className='text-newThemeColor text-xl md:content-font font-semibold'>Pair</h2>
-      <h2 className='text-newThemeColor text-xl md:content-font font-semibold'>Amount</h2>
-      <h2 className='text-newThemeColor text-xl md:content-font font-semibold'>Type</h2>
-      <h2 className='text-newThemeColor text-xl md:content-font font-semibold'>LP</h2>
-      <h2 className='text-newThemeColor text-xl md:content-font font-semibold'>Date</h2>
+            <div className='flex items-center justify-between md:max-w-[60%] lg:max-w-full w-full mt-10 mb-5'>
 
-    </div>
-   
+              <h2 className='text-newThemeColor text-xl md:content-font font-semibold'>Pair</h2>
+              <h2 className='text-newThemeColor text-xl md:content-font font-semibold'>Amount</h2>
+              <h2 className='text-newThemeColor text-xl md:content-font font-semibold'>Type</h2>
+              <h2 className='text-newThemeColor text-xl md:content-font font-semibold'>LP</h2>
+              <h2 className='text-newThemeColor text-xl md:content-font font-semibold'>Date</h2>
+
+            </div>
+            
+            <div className='overflow-y-auto max-h-[350px] w-full'>
+
+
+            {
+
+              (showAllLiquidityNotifications ? liquidityNotifications : liquidityNotifications?.slice(0, 4)).map((item, index) => {
+
+                const event = item as ethers.EventLog;
+
+                const [address, pairAddress, amountA, amountB, type, timestamp, lpTokens] = event.args;
+                // console.log(address)
+
+                console.log("The liquidity events args are", event.args);
+
+
+                // const formattedAmount = ethers.formatEther(amount.toString());
+
+                const formattedTime = new Date(Number(timestamp) * 1000).toLocaleDateString("en-GB");
+                // const formattedAmount = ethers.formatEther(item?.amount.toString());
+
+                // const formattedTime = new Date(Number(item?.timestamp) * 1000).toLocaleDateString("en-GB");
+
+
+
+
+                return (
+
+                  <LiquidityTransactionDetails key={index} pairAddress={pairAddress} amountA={amountA} amountB={amountB} type={type} timestamp={formattedTime} lpTokens={lpTokens} />
+
+                )
+              })
+
+            }
+            </div>
+
+          </div>
+
           {
 
-            liquidityNotifications?.slice(0, 4).map((item, index) => {
+            liquidityNotifications?.length > 4 &&
 
-              const event = item as ethers.EventLog;
+            (<div className='flex justify-end mt-5'>
 
-              const [address, pairAddress, amountA, amountB, type, timestamp, lpTokens] = event.args;
-              // console.log(address)
+            <button className='text-xl md:text-2xl font-semibold text-newThemeColor  border-b-2  border-newThemeColor content-font' onClick={() => setShowAllLiquidityNotifications(!showAllLiquidityNotifications)}>{showAllLiquidityNotifications ? "Show Less" : "View All"}</button>
 
-              console.log("The liquidity events args are", event.args);
-
-
-              // const formattedAmount = ethers.formatEther(amount.toString());
-
-              const formattedTime = new Date(Number(timestamp) * 1000).toLocaleDateString("en-GB");
-              // const formattedAmount = ethers.formatEther(item?.amount.toString());
-
-              // const formattedTime = new Date(Number(item?.timestamp) * 1000).toLocaleDateString("en-GB");
-
-
-
-
-              return (
-
-                <LiquidityTransactionDetails key={index} pairAddress={pairAddress} amountA={amountA} amountB={amountB} type={type} timestamp={formattedTime} lpTokens={lpTokens} />
-
-              )
-            })
+          </div>)
 
           }
 
-        </div>)
+      
+
+
+        </div>
 
       }
 
