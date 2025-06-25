@@ -1,5 +1,5 @@
 import { Contract, ethers } from "ethers";
-import { DEX_CONTRACT, FACTORY_CONTRACT, getContractInstance, getUserLPTokens, USDT_CONTRACT, WFT_CONTRACT, WJNFTC_CONTRACT, base_url, OWNER_ADDRESS } from "./readFunctions";
+import { DEX_CONTRACT, FACTORY_CONTRACT, getContractInstance, getUserLPTokens, USDT_CONTRACT, WFT_CONTRACT, WJNFTC_CONTRACT, base_url, OWNER_ADDRESS, getUserWJNFTCBalance } from "./readFunctions";
 import { WjnftcABI } from "@/utils/config/ABIs/wnjftc.abi";
 import { UsdtABI } from "@/utils/config/ABIs/usdt.abi";
 import { errorMsg, successMsg, warnMsg } from "@/utils/utilities/utilities";
@@ -909,7 +909,7 @@ export const removeLiquidityFromPair = async (tokenA: `0x${string}`, tokenB: `0x
         if (Number(liquidity) > Number(lpTokenAllowance)) {
 
             // const lpTokenApproval = await getWriteContractInstance(pairAddress!, "approve", Erc20Abi as [], [DEX_CONTRACT, liquidity - lpTokenAllowance!]);
-            const lpTokenApproval = await getWriteContractInstance(pairAddress!, "approve", Erc20Abi as [], [DEX_CONTRACT, Number(liquidity) - Number(lpTokenAllowance)]);
+            const lpTokenApproval = await getWriteContractInstance(pairAddress!, "approve", Erc20Abi as [], [DEX_CONTRACT, Number(liquidity)]);
 
             if (!lpTokenApproval) {
 
@@ -1034,23 +1034,7 @@ export const lockTokensIntoContract = async (contractAddress: string, tokenAddre
 
 }
 
-export const getUserWJNFTCBalance = async (address: `0x${string}`): Promise<bigint | void> => {
 
-    try {
-
-        const userBalance = await getReadContractInstance(WJNFTC_CONTRACT, "balanceOf", WjnftcABI as [], [address]);
-
-        return userBalance;
-
-    } catch (error) {
-
-        console.log(error);
-
-        throw error;
-
-    }
-
-}
 
 export const sendBackJNFTCToUser = async (userBalance: bigint): Promise<object | void> => {
 

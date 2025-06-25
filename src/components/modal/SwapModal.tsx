@@ -9,7 +9,8 @@ import SettingsModal from './SettingsModal';
 import { useAccount, useBalance } from 'wagmi';
 import { base_url, base_url_transaction, DEX_CONTRACT, FACTORY_CONTRACT, getTokenAmountOut, getTokenReserves, getUserTokenBalance, getUserWftBalance, WFT_CONTRACT, WJNFTC_CONTRACT } from '@/constants/readFunctions';
 
-import { getUserWJNFTCBalance, sendBackJNFTCToUser, swap } from '@/constants/writeFunctions';
+import { sendBackJNFTCToUser, swap } from '@/constants/writeFunctions';
+import { getUserWJNFTCBalance } from '@/constants/readFunctions';
 import { errorMsg, formatBalance, successMsg, warnMsg } from '@/utils/utilities/utilities';
 import { ethers } from 'ethers';
 import CustomGradientButton from '../shared/CustomGradientButton';

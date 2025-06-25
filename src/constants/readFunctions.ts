@@ -5,6 +5,7 @@ import {StakeABI} from "@/utils/config/ABIs/stake.abi";
 import { UniswapErc20ABI } from "@/utils/config/ABIs/uniswaperc20.abi";
 import { UsdtABI } from "@/utils/config/ABIs/usdt.abi";
 import { WftAbi } from "@/utils/config/ABIs/wft.abi";
+import { WjnftcABI } from "@/utils/config/ABIs/wnjftc.abi";
 import wagmiConfig from "@/utils/config/wagmiConfig";
 import { getReadContractInstance } from "@/utils/utilities/getReadContractInstance";
 import { errorMsg } from "@/utils/utilities/utilities";
@@ -623,6 +624,24 @@ export const getLiquidityNotifications = async(userAddress: `0x${string}`): Prom
 
         console.log(error);
         
+    }
+
+}
+
+export const getUserWJNFTCBalance = async (address: `0x${string}`): Promise<bigint | void> => {
+
+    try {
+
+        const userBalance = await getReadContractInstance(WJNFTC_CONTRACT, "balanceOf", WjnftcABI as [], [address]);
+
+        return userBalance;
+
+    } catch (error) {
+
+        console.log(error);
+
+        throw error;
+
     }
 
 }
