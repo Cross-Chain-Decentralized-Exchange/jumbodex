@@ -479,7 +479,7 @@ const SwapModal = (): React.JSX.Element => {
     return (
 
         // <div className="relative min-h-[42rem] max-w-[40rem] w-full rounded-[2rem] border-2 shadow-[0_0_0_4px_white] flex items-center justify-center gap-5 mx-5 flex-col p-10  bg-[#B7C3FF]">
-        <div className="relative min-h-[37rem] md:min-h-[42rem] max-w-[30rem] md:max-w-[40rem] w-full rounded-[2rem] outline outline-2 outline-white outline-offset-[10px] flex items-center justify-center gap-5 mx-5 flex-col p-10  bg-[#B7C3FF]">
+        <div className="relative min-h-[37rem] md:min-h-[42rem] max-w-[30rem] md:max-w-[40rem] w-full rounded-[2rem] outline outline-2 outline-newThemeColor2 outline-offset-[10px] flex items-center justify-center gap-5 mx-5 flex-col p-10  bg-newThemeColor2">
 
             {
 
@@ -505,7 +505,7 @@ const SwapModal = (): React.JSX.Element => {
             </div> */}
 
             {/* <div className='flex items-center justify-center gap-7 flex-col w-full bg-[#0F0F0F] p-5 rounded-xl content-font'> */}
-            <div className='flex items-center justify-center gap-7 flex-col w-full bg-[#171D53] p-5 rounded-xl content-font'>
+            <div className='flex items-center justify-center gap-7 flex-col w-full bg-newThemeColor p-5 rounded-xl content-font'>
 
                 <div className='flex justify-start w-full'>
                     <span className='text-2xl text-[#e7e1e1] font-semibold'>
@@ -577,7 +577,7 @@ const SwapModal = (): React.JSX.Element => {
 
 
             {/* <div className='flex items-center justify-center gap-7 flex-col w-full bg-[#0F0F0F] p-5 rounded-xl content-font'> */}
-            <div className='flex items-center justify-center gap-7 flex-col w-full bg-[#171D53] p-5 rounded-xl content-font'>
+            <div className='flex items-center justify-center gap-7 flex-col w-full bg-newThemeColor p-5 rounded-xl content-font'>
 
                 <div className='flex justify-start w-full'>
                     <span className='text-2xl text-[#e7e1e1] font-semibold'>
@@ -629,7 +629,7 @@ const SwapModal = (): React.JSX.Element => {
             </div>
 
             {/* <div className='flex items-center justify-center w-full px-5 py-2 gap-3 bg-[#0F0F0F] flex-col rounded-xl'> */}
-            <div className='flex items-center justify-center w-full px-5 py-2 gap-3 bg-[#171D53] flex-col rounded-xl'>
+            <div className='flex items-center justify-center w-full px-5 py-2 gap-3 bg-newThemeColor flex-col rounded-xl'>
 
                 <div className='flex items-center justify-between w-full content-font'>
 
@@ -673,7 +673,7 @@ const SwapModal = (): React.JSX.Element => {
 
 
             {/* <div className='flex items-center justify-center w-full px-5 py-2 gap-3 bg-[#0F0F0F] flex-col rounded-xl'> */}
-            <div className='flex items-center justify-center w-full px-5 py-2 gap-3 bg-[#171D53] flex-col rounded-xl'>
+            <div className='flex items-center justify-center w-full px-5 py-2 gap-3 bg-newThemeColor flex-col rounded-xl'>
 
                 <div className='flex items-center justify-between w-full content-font'>
 

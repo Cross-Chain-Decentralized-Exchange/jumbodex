@@ -33,7 +33,7 @@ const PositionModal = (): React.JSX.Element => {
   const [userPairConfig, setUserPairConfig] = useState<PairConfigProps[]>();
   const [isRemovingLiquidity, setIsRemovingLiquidity] = useState<boolean>(false);
 
-  const [isUserLiquidityProvider, setIsUserLiquidityProvider] = useState<boolean>(false);
+  const [isUserLiquidityProvider, setIsUserLiquidityProvider] = useState<boolean>(true);
 
 
   const removeLiquidity = async (): Promise<void> => {
@@ -255,7 +255,7 @@ const PositionModal = (): React.JSX.Element => {
 
 
     // <div className='min-h-[18rem] max-w-[35rem] w-full rounded-2xl flex items-center justify-center gap-3 flex-col px-10 py-4 shadow-custom'>
-    <div className="relative min-h-[8rem] max-w-[26rem] md:max-w-[35rem] h-full w-full rounded-[1rem] md:rounded-[2rem] outline outline-2 outline-white outline-offset-[10px] flex items-center justify-center gap-5 mx-5 flex-col p-7  bg-[#B7C3FF]">
+    <div className="relative min-h-[8rem] max-w-[26rem] md:max-w-[35rem] h-full w-full rounded-[1rem] md:rounded-[2rem] outline outline-2 outline-newThemeColor2 outline-offset-[10px] flex items-center justify-center gap-5 mx-5 flex-col p-7  bg-newThemeColor2">
 
       {
 
@@ -270,7 +270,7 @@ const PositionModal = (): React.JSX.Element => {
           </div>
 
 
-          <div className='flex items-center justify-center flex-col gap-5 bg-[#171D53] w-full p-5 rounded-xl'>
+          <div className='flex items-center justify-center flex-col gap-5 bg-newThemeColor w-full p-5 rounded-xl'>
 
 
             <div className='flex justify-between flex-row text-[#e7e1e1] w-full content-font'>
@@ -381,7 +381,7 @@ const PositionModal = (): React.JSX.Element => {
         </div>
         :
 
-        <div className='text-2xl md:text-3xl text-newThemeColor text-center'>You Haven't Joined Any Pool Yet</div>
+        <div className='text-2xl md:text-3xl text-newThemeColor text-center'>You Haven&apos;t Joined Any Pool Yet</div>
 
       }
 

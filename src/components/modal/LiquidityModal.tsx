@@ -177,7 +177,7 @@ const LiquidityModal = (): React.JSX.Element => {
     return (
         // <div className="min-h-[37rem] max-w-[35rem] w-full rounded-2xl flex items-center justify-center gap-3 flex-col px-6 py-4 shadow-custom">
         // <div className="relative min-h-[40rem] md:min-h-[42rem] max-w-[38rem] md:max-w-[40rem] w-full rounded-[2rem] outline outline-2 outline-white outline-offset-[10px] flex items-center justify-center gap-5 mx-5 flex-col p-7  bg-[#B7C3FF]">
-        <div className="relative min-h-[37rem] md:min-h-[42rem] max-w-[32rem] md:max-w-[40rem] w-full rounded-[2rem] outline outline-2 outline-white outline-offset-[10px] flex items-center justify-center gap-5 mx-5 flex-col p-10  bg-[#B7C3FF]">
+        <div className="relative min-h-[37rem] md:min-h-[42rem] max-w-[32rem] md:max-w-[40rem] w-full rounded-[2rem] outline outline-2 outline-newThemeColor2 outline-offset-[10px] flex items-center justify-center gap-5 mx-5 flex-col p-10  bg-newThemeColor2">
 
 
 
@@ -205,7 +205,7 @@ const LiquidityModal = (): React.JSX.Element => {
                     </div>
 
                 </div>
-                <div className='flex items-end justify-end w-full flex-col bg-[#171D53] p-5 rounded-xl gap-3'>
+                <div className='flex items-end justify-end w-full flex-col bg-newThemeColor p-5 rounded-xl gap-3'>
 
                     <Input 
                     // className='w-[5rem] h-[2rem] bg-transparent text-[#e7e1e1] border border-white' 
@@ -245,7 +245,7 @@ const LiquidityModal = (): React.JSX.Element => {
 
 
                 </div>
-                <div className='flex justify-end items-end w-full flex-col gap-3 bg-[#171D53] p-5 rounded-xl'>
+                <div className='flex justify-end items-end w-full flex-col gap-3 bg-newThemeColor p-5 rounded-xl'>
 
                     <Input 
                     // className='w-[5rem] h-[2rem] bg-transparent text-[#e7e1e1] border border-white' 
