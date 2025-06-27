@@ -62,7 +62,8 @@ const StakeModal: React.FC<StakeModalProps> = ({ totalStakedAmount, rewardRate }
     return (
         // <div className="min-h-[37rem] max-w-[35rem] w-full rounded-2xl flex items-center justify-center gap-3 flex-col px-6 py-4 shadow-custom">
         // <div className="relative min-h-[40rem] md:min-h-[42rem] max-w-[38rem] md:max-w-[40rem] w-full rounded-[2rem] outline outline-2 outline-white outline-offset-[10px] flex items-center justify-center gap-5 mx-5 flex-col p-7  bg-[#B7C3FF]">
-        <div className="relative min-h-[33rem] md:min-h-[42rem] max-w-[27rem] md:max-w-[40rem] w-full rounded-[2rem] outline outline-2 outline-newThemeColor2 outline-offset-[10px] flex items-center justify-center gap-5 mx-5 flex-col p-10  bg-newThemeColor2">
+        // <div className="relative min-h-[33rem] md:min-h-[42rem] max-w-[27rem] md:max-w-[40rem] w-full rounded-[2rem] outline outline-2 outline-newThemeColor2 outline-offset-[10px] flex items-center justify-center gap-5 mx-5 flex-col p-10  bg-newThemeColor2">
+        <div className="relative min-h-[37rem] md:min-h-[42rem] max-w-[30rem] md:max-w-[40rem] xl:min-h-[48rem] xl:max-w-[45rem] w-full rounded-[2rem] outline outline-8 outline-newThemeColor outline-offset-[10px] flex items-center justify-center gap-5 mx-5 flex-col p-10  bg-newThemeColor2">
 
 
 
@@ -93,13 +94,14 @@ const StakeModal: React.FC<StakeModalProps> = ({ totalStakedAmount, rewardRate }
 
                     <Input 
                     // className='w-[5rem] h-[2rem] bg-transparent text-[#e7e1e1] border border-white' 
-                    className='max-w-[15rem] w-full h-[3rem] ml-5 mr-2 text-2xl bg-transparent text-[#e7e1e1] border border-white'
+                    // className='max-w-[15rem] w-full h-[3rem] ml-5 mr-2 text-2xl bg-transparent text-[#e7e1e1] border border-white'
+                    className='max-w-[15rem] w-full h-[3rem] ml-5 mr-2 text-2xl bg-transparent text-newThemeColor2 border-2 border-newThemeColor2'
                     type='number' 
                     value={tokenAmount && Number(tokenAmount)}
                     required={true} 
                     onChange={(e: React.ChangeEvent<HTMLInputElement>) => setTokenAmount(e?.target?.value)}
                     />
-                    <span className='text-2xl md:text-3xl text-[#FFFFFF] font-medium cursor-pointer' onClick={() => setTokenAmount(formatBalance(balance?.value ?? BigInt(0)))}>Max</span>
+                    <span className='text-2xl md:text-3xl text-newThemeColor2 font-medium cursor-pointer' onClick={() => setTokenAmount(formatBalance(balance?.value ?? BigInt(0)))}>Max</span>
 
                 </div>
 
@@ -120,8 +122,8 @@ const StakeModal: React.FC<StakeModalProps> = ({ totalStakedAmount, rewardRate }
 
                     <div className='flex items-center justify-between w-full mb-1'>
 
-                        <span className='text-[#e7e1e1] text-lg md:text-xl font-normal md:font-medium content-font'>Your Staked Amount</span>
-                        <span className='text-[#e7e1e1] text-lg md:text-xl font-normal md:font-medium content-font'>{totalStakedAmount ?? 0} {balance?.symbol}</span>
+                        <span className='text-newThemeColor2 text-lg md:text-xl font-normal md:font-medium content-font'>Your Staked Amount</span>
+                        <span className='text-newThemeColor2 text-lg md:text-xl font-normal md:font-medium content-font'>{totalStakedAmount ?? 0} {balance?.symbol}</span>
 
                     </div>
 
@@ -130,8 +132,8 @@ const StakeModal: React.FC<StakeModalProps> = ({ totalStakedAmount, rewardRate }
 
                     <div className='flex items-center justify-between w-full mb-1'>
 
-                        <span className='text-[#e7e1e1] text-lg md:text-xl font-normal md:font-medium content-font'>Current APY</span>
-                        <span className='text-[#e7e1e1] text-lg md:text-xl font-normal md:font-medium content-font'>{rewardRate}%</span>
+                        <span className='text-newThemeColor2 text-lg md:text-xl font-normal md:font-medium content-font'>Current APY</span>
+                        <span className='text-newThemeColor2 text-lg md:text-xl font-normal md:font-medium content-font'>{rewardRate}%</span>
 
                     </div>
 
@@ -139,8 +141,8 @@ const StakeModal: React.FC<StakeModalProps> = ({ totalStakedAmount, rewardRate }
 
                     <div className='flex items-center justify-between w-full mb-1'>
 
-                        <span className='text-[#e7e1e1] text-lg md:text-xl font-normal md:font-medium content-font'>JNFTC In Wallet</span>
-                        <span className='text-[#e7e1e1] text-lg md:text-xl font-normal md:font-medium content-font'>{isFetched && (formatBalance(balance?.value ?? BigInt(0)))} {balance?.symbol}</span>
+                        <span className='text-newThemeColor2 text-lg md:text-xl font-normal md:font-medium content-font'>JNFTC In Wallet</span>
+                        <span className='text-newThemeColor2 text-lg md:text-xl font-normal md:font-medium content-font'>{isFetched && (formatBalance(balance?.value ?? BigInt(0)))} {balance?.symbol}</span>
 
                     </div>
 
@@ -152,7 +154,7 @@ const StakeModal: React.FC<StakeModalProps> = ({ totalStakedAmount, rewardRate }
 
             <div className='flex items-center justify-center mb-2 mt-5'>
 
-                <Button variant={"stake"} size={"stake"} disabled={isStaking} onClick={() => stakeTokens()}>Stake</Button>
+                <Button variant={"stake"} size={"stake"} disabled={isStaking} className='text-newThemeColor2 font-semibold' onClick={() => stakeTokens()}>Stake</Button>
 
                 {/* <CustomGradientButton name='Stake' size='lg' disabled={isStaking} className='h-[3rem] w-[10rem] hover:bg-transparent content-font' onClick={stakeTokens}/> */}
 

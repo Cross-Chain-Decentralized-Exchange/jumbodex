@@ -255,7 +255,7 @@ const PositionModal = (): React.JSX.Element => {
 
 
     // <div className='min-h-[18rem] max-w-[35rem] w-full rounded-2xl flex items-center justify-center gap-3 flex-col px-10 py-4 shadow-custom'>
-    <div className="relative min-h-[8rem] max-w-[26rem] md:max-w-[35rem] h-full w-full rounded-[1rem] md:rounded-[2rem] outline outline-2 outline-newThemeColor2 outline-offset-[10px] flex items-center justify-center gap-5 mx-5 flex-col p-7  bg-newThemeColor2">
+    <div className="relative min-h-[8rem] max-w-[26rem] md:max-w-[35rem] h-full w-full rounded-[1rem] md:rounded-[2rem] outline outline-8 outline-newThemeColor outline-offset-[10px] flex items-center justify-center gap-5 mx-5 flex-col p-7  bg-newThemeColor2">
 
       {
 
@@ -265,7 +265,7 @@ const PositionModal = (): React.JSX.Element => {
 
           <div className='flex justify-start w-full mb-4'>
 
-            <Combobox className='text-newThemeColor border-newThemeColor border-2' selectedItem={selectedPair} setSelectedItem={setSelectedPair} itemData={userPairConfig!} placeholder='Pair' />
+            <Combobox className='text-newThemeColor border-newThemeColor border-2 min-w-[11rem]' selectedItem={selectedPair} setSelectedItem={setSelectedPair} itemData={userPairConfig!} placeholder='Pair'/>
 
           </div>
 
@@ -273,27 +273,27 @@ const PositionModal = (): React.JSX.Element => {
           <div className='flex items-center justify-center flex-col gap-5 bg-newThemeColor w-full p-5 rounded-xl'>
 
 
-            <div className='flex justify-between flex-row text-[#e7e1e1] w-full content-font'>
+            <div className='flex justify-between flex-row text-newThemeColor2 w-full content-font'>
 
-              <span className='text-xl md:text-2xl text-[#FFFFFF]'>{tokenA ? tokenA?.label : "TokenA"}</span>
-              <span className='text-xl md:text-2xl text-[#FFFFFF]'>{tokenAInvestment ? tokenAInvestment?.slice(0, tokenAInvestment?.indexOf(".") + 8) : 0}</span>
-
-            </div>
-
-            <span className='h-[1px] w-full bg-gray-500'></span>
-            <div className='flex items-center justify-between flex-row text-[#e7e1e1] w-full content-font'>
-
-              <span className='text-xl md:text-2xl text-[#FFFFFF]'>{tokenB ? tokenB?.label : "TokenB"}</span>
-              <span className='text-xl md:text-2xl text-[#FFFFFF]'>{tokenBInvestment ? tokenBInvestment?.slice(0, tokenBInvestment?.indexOf(".") + 8) : 0}</span>
+              <span className='text-xl md:text-2xl text-newThemeColor2'>{tokenA ? tokenA?.label : "TokenA"}</span>
+              <span className='text-xl md:text-2xl text-newThemeColor2'>{tokenAInvestment ? tokenAInvestment?.slice(0, tokenAInvestment?.indexOf(".") + 8) : 0}</span>
 
             </div>
 
             <span className='h-[1px] w-full bg-gray-500'></span>
+            <div className='flex items-center justify-between flex-row text-newThemeColor2 w-full content-font'>
 
-            <div className='flex items-center justify-between flex-row text-[#e7e1e1] w-full content-font'>
+              <span className='text-xl md:text-2xl text-newThemeColor2'>{tokenB ? tokenB?.label : "TokenB"}</span>
+              <span className='text-xl md:text-2xl text-newThemeColor2'>{tokenBInvestment ? tokenBInvestment?.slice(0, tokenBInvestment?.indexOf(".") + 8) : 0}</span>
 
-              <span className='text-xl md:text-2xl text-[#FFFFFF]'>LP Tokens</span>
-              <span className='text-xl md:text-2xl text-[#FFFFFF]'>{lpTokenBalance ? lpTokenBalance?.slice(0, lpTokenBalance?.indexOf(".") + 8) : 0}</span>
+            </div>
+
+            <span className='h-[1px] w-full bg-gray-500'></span>
+
+            <div className='flex items-center justify-between flex-row text-newThemeColor2 w-full content-font'>
+
+              <span className='text-xl md:text-2xl text-newThemeColor2'>LP Tokens</span>
+              <span className='text-xl md:text-2xl text-newThemeColor2'>{lpTokenBalance ? lpTokenBalance?.slice(0, lpTokenBalance?.indexOf(".") + 8) : 0}</span>
 
             </div>
 
@@ -303,7 +303,7 @@ const PositionModal = (): React.JSX.Element => {
 
           <div className='flex items-center justify-center mt-4'>
 
-            <Button variant={"liquidity"} size={"liquidity"} onClick={() => setIsModalOpen(true)} disabled={!selectedPair}>Remove Liquidity</Button>
+            <Button variant={"liquidity"} size={"liquidity"} className='text-newThemeColor2 font-semibold' onClick={() => setIsModalOpen(true)} disabled={!selectedPair}>Remove Liquidity</Button>
 
             {/* <CustomGradientButton name='Remove Liquidity' disabled={!selectedPair} className='h-[3.5rem] w-[12rem] hover:bg-transparent content-font' onClick={() => setIsModalOpen(true)} /> */}
 
@@ -362,7 +362,7 @@ const PositionModal = (): React.JSX.Element => {
                     <div className='flex items-center justify-center mx-5'>
 
                       {/* <CustomGradientButton  name='Remove Liquidity' size='lg' disabled={isRemovingLiquidity} onClick={removeLiquidity}/> */}
-                      <Button variant={"liquidity"} size={"liquidity"} onClick={removeLiquidity} disabled={isRemovingLiquidity}>Remove Liquidity</Button>
+                      <Button variant={"liquidity"} size={"liquidity"} onClick={removeLiquidity} className='text-newThemeColor2 font-semibold' disabled={isRemovingLiquidity}>Remove Liquidity</Button>
 
 
                     </div>

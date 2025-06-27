@@ -38,10 +38,10 @@ const SwapTransactionDetails: React.FC<SwapTransactionDetailsProps> = ({ tokenIn
 
       <div className='flex items-center justify-between md:max-w-[50%] lg:max-w-full mt-2 border-b-2 w-full pb-2 border-gray-500'>
 
-        <span className='text-newThemeColor text-sm md:text-lg md:content-font text-left w-full'>{`${fromAmount} ${tokenIn}`}</span>
-        <span className='text-newThemeColor text-sm md:text-lg md:content-font text-left w-full'>{`${toAmount?.slice(0, 5)} ${tokenOut}`}</span>
-        <span className='text-newThemeColor text-sm md:text-lg md:content-font text-center sm:w-full'>{type}</span>
-        <span className='text-newThemeColor text-sm md:text-lg md:content-font text-right w-full'>{timestamp}</span>
+        <span className='text-newThemeColor2 text-sm md:text-lg md:content-font text-left w-full'>{`${fromAmount} ${tokenIn}`}</span>
+        <span className='text-newThemeColor2 text-sm md:text-lg md:content-font text-left w-full'>{`${toAmount?.slice(0, 5)} ${tokenOut}`}</span>
+        <span className='text-newThemeColor2 text-sm md:text-lg md:content-font text-center sm:w-full'>{type}</span>
+        <span className='text-newThemeColor2 text-sm md:text-lg md:content-font text-right w-full'>{timestamp}</span>
         {/* <span className='text-newThemeColor text-lg md: content-font'>{amount?.slice(0, 9)} JNFTC</span>
       <span className='text-newThemeColor text-lg md: content-font'>{time}</span> */}
         {/* <span className='text-[#e7e1e1] text-lg content-font'>{amount?.slice(0, 9)} JNFTC</span>
@@ -84,11 +84,11 @@ const LiquidityTransactionDetails: React.FC<LiquidityTransactionDetailsProps> = 
 
       <div className='flex items-center justify-between md:max-w-[60%] lg:max-w-full border-b-2 w-full pb-2 mt-5 border-gray-500'>
 
-        <span className='text-newThemeColor text-sm md:text-lg md:content-font text-left w-full mr-2 xl:mr-0'>{pairLabel}</span>
-        <span className='text-newThemeColor text-sm md:text-lg md:content-font mr-10 lg:mr-0 text-center w-full'>{`${amountOne?.slice(0, 5)}/${amountTwo?.slice(0, 5)}`}</span>
-        <span className='text-newThemeColor text-sm md:text-lg md:content-font text-right w-full'>{type}</span>
-        <span className='text-newThemeColor text-sm md:text-lg md:content-font mr-5 lg:mr-0 text-right w-full'>{lpTokenBalance?.slice(0, 5)}</span>
-        <span className='text-newThemeColor text-sm md:text-lg md:content-font text-right w-full'>{timestamp}</span>
+        <span className='text-newThemeColor2 text-sm md:text-lg md:content-font text-left w-full mr-2 xl:mr-0'>{pairLabel}</span>
+        <span className='text-newThemeColor2 text-sm md:text-lg md:content-font mr-10 lg:mr-0 text-center w-full'>{`${amountOne?.slice(0, 5)}/${amountTwo?.slice(0, 5)}`}</span>
+        <span className='text-newThemeColor2 text-sm md:text-lg md:content-font text-right w-full'>{type}</span>
+        <span className='text-newThemeColor2 text-sm md:text-lg md:content-font mr-5 lg:mr-0 text-right w-full'>{lpTokenBalance?.slice(0, 5)}</span>
+        <span className='text-newThemeColor2 text-sm md:text-lg md:content-font text-right w-full'>{timestamp}</span>
         {/* <span className='text-newThemeColor text-lg md: content-font'>{amount?.slice(0, 9)} JNFTC</span>
       <span className='text-newThemeColor text-lg md: content-font'>{time}</span> */}
         {/* <span className='text-[#e7e1e1] text-lg content-font'>{amount?.slice(0, 9)} JNFTC</span>
@@ -194,12 +194,12 @@ const DexTransactionsModal = (): React.JSX.Element => {
 
 
   return (
-    <div className=' w-full h-full lg:max-h-[600px]  bg-newThemeColor2 flex-col p-5 md:ml-auto lg:ml-auto gap-7'>
+    <div className=' w-full h-full lg:max-h-[600px]  bg-newThemeColor flex-col p-5 md:ml-auto lg:ml-auto gap-7'>
       {/* <div className=' w-full h-full lg:max-h-[600px] lg:max-w-[450px] bg-[#9691911A] flex-col p-5 md:ml-auto lg:ml-auto gap-7'> */}
 
       <div className='flex items-center justify-between'>
 
-        <span className='text-newThemeColor content-font text-xl sm:text-2xl md:text-3xl font-bold'>Transactions</span>
+        <span className='text-newThemeColor2 content-font text-xl sm:text-2xl md:text-3xl font-bold'>Transactions</span>
         {/* <button className='text-xl md:text-2xl font-semibold text-newThemeColor border-b-2 border-newThemeColor content-font' onClick={() => setTab(3)}>View All</button> */}
         {/* <span className='text-[#e7e1e1] content-font'>Transactions</span>
         <button className='text-xl text-[#7C35C5] border-b-2 border-[#7C35C5] content-font' onClick={() => setTab(3)}>View All</button> */}
@@ -208,8 +208,8 @@ const DexTransactionsModal = (): React.JSX.Element => {
 
       <div className='flex items-center lg:justify-start justify-center gap-5 w-full mt-5'>
 
-        <span className={`${tab === 0 ? `border-b-2 border-newThemeColor text-newThemeColor` : ``} text-xl text-newThemeColor md:text-2xl font-semibold cursor-pointer content-font`} onClick={() => setTab(0)}>Swap</span>
-        <span className={`${tab === 1 ? `border-b-2 border-newThemeColor text-newThemeColor` : ``} text-xl text-newThemeColor md:text-2xl font-semibold cursor-pointer content-font`} onClick={() => setTab(1)}>Liquidity</span>
+        <span className={`${tab === 0 ? `border-b-2 border-newThemeColor2 text-newThemeColor2` : ``} text-xl text-newThemeColor2 md:text-2xl font-semibold cursor-pointer content-font`} onClick={() => setTab(0)}>Swap</span>
+        <span className={`${tab === 1 ? `border-b-2 border-newThemeColor2 text-newThemeColor2` : ``} text-xl text-newThemeColor2 md:text-2xl font-semibold cursor-pointer content-font`} onClick={() => setTab(1)}>Liquidity</span>
         {/* <span className={`${tab === 2 ? `border-b-2 border-newThemeColor text-newThemeColor` : ``} text-lg cursor-pointer content-font`} onClick={() => setTab(2)}>Claimed</span> */}
         {/* <span className={`${tab === 0 ? `border-b-2 border-[#7C35C5] text-[#7C35C5]` : `text-[#e7e1e1]`} text-lg cursor-pointer content-font`} onClick={() => setTab(0)}>Staked</span>
         <span className={`${tab === 1 ? `border-b-2 border-[#7C35C5] text-[#7C35C5]` : `text-[#e7e1e1]`} text-lg cursor-pointer content-font`} onClick={() => setTab(1)}>Unstaked</span>
@@ -225,10 +225,10 @@ const DexTransactionsModal = (): React.JSX.Element => {
           <div className='flex items-center justify-center flex-col w-full '>
             <div className='flex items-center justify-between md:max-w-[50%] lg:max-w-full w-full mt-10 mb-5'>
 
-              <h2 className='text-newThemeColor text-xl md:content-font font-semibold'>From</h2>
-              <h2 className='text-newThemeColor text-xl md:content-font font-semibold'>To</h2>
-              <h2 className='text-newThemeColor text-xl md:content-font font-semibold'>Type</h2>
-              <h2 className='text-newThemeColor text-xl md:content-font font-semibold'>Date</h2>
+              <h2 className='text-newThemeColor2 text-xl md:content-font font-semibold'>From</h2>
+              <h2 className='text-newThemeColor2 text-xl md:content-font font-semibold'>To</h2>
+              <h2 className='text-newThemeColor2 text-xl md:content-font font-semibold'>Type</h2>
+              <h2 className='text-newThemeColor2 text-xl md:content-font font-semibold'>Date</h2>
 
             </div>
 
@@ -276,7 +276,7 @@ const DexTransactionsModal = (): React.JSX.Element => {
             (
           <div className='flex justify-end mt-5'>
 
-            <button className='text-xl md:text-2xl font-semibold text-newThemeColor  border-b-2  border-newThemeColor content-font' onClick={() => setShowAllSwapNotifications(!showAllSwapNotifications)}>{showAllSwapNotifications ? "Show Less" : "View All"}</button>
+            <button className='text-xl md:text-2xl font-semibold text-newThemeColor2  border-b-2  border-newThemeColor2 content-font' onClick={() => setShowAllSwapNotifications(!showAllSwapNotifications)}>{showAllSwapNotifications ? "Show Less" : "View All"}</button>
 
           </div>)
 
@@ -347,7 +347,7 @@ const DexTransactionsModal = (): React.JSX.Element => {
 
             (<div className='flex justify-end mt-5'>
 
-            <button className='text-xl md:text-2xl font-semibold text-newThemeColor  border-b-2  border-newThemeColor content-font' onClick={() => setShowAllLiquidityNotifications(!showAllLiquidityNotifications)}>{showAllLiquidityNotifications ? "Show Less" : "View All"}</button>
+            <button className='text-xl md:text-2xl font-semibold text-newThemeColor2  border-b-2  border-newThemeColor2 content-font' onClick={() => setShowAllLiquidityNotifications(!showAllLiquidityNotifications)}>{showAllLiquidityNotifications ? "Show Less" : "View All"}</button>
 
           </div>)
 

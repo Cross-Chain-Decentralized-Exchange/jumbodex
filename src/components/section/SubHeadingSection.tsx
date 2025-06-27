@@ -90,12 +90,12 @@ const SubHeadingSection: React.FC<SubHeadingProps> = ({ totalStakedAmount, locke
 
     return (
 
-        <div className='flex items-center justify-center'>
+        <div className='flex items-center justify-center mx-6 sm:mx-40 lg:mx-0'>
 
             <div className='flex items-center justify-end gap-10 py-5 lg:py-0'>
 
                 {/* <button className='text-[16px] border-b-2 border-[#7C35C5] text-[#7C35C5] content-font' onClick={() => setIsModalOpen(true)}>Unstake</button> */}
-                <Button variant={"unstake"} size={"unstake"} className='text-[16px] border-b-2 border-newThemeColor text-newThemeColor bg-white content-font' onClick={() => setIsModalOpen(true)}>Unstake</Button>
+                <Button variant={"unstake"} size={"unstake"} className='text-[16px] border-b-2 border-newThemeColor text-newThemeColor2 bg-white content-font' onClick={() => setIsModalOpen(true)}>Unstake</Button>
 
             </div>
 

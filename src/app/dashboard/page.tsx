@@ -55,32 +55,46 @@ const Page = (): React.JSX.Element => {
 
     return (
 
+        <div className='relative bg-cover bg-center bg-[url("/assets/Dashboard/DashboardBgNew.jpg")] min-h-screen'>
 
-        <div className='flex items-center gap-10 flex-col  md:mx-0'>
 
+        <div className='flex items-center gap-5 flex-col md:mx-0'>
 
-            <div className='flex items-center justify-center w-full relative'>
+{/* 
+            <div className='flex items-center justify-center w-full h-screen relative'>
 
                 <Image
 
-                    src={"/assets/Dashboard/DashboardBg.png"}
+                    src={"/assets/Dashboard/DashboardBgNew.jpg"}
                     alt='Dashboard'
                     height={1000}
                     width={1000}
+                    priority
                     className='w-screen h-screen bg-cover'
 
                 />
 
-            </div>
+            </div> */}
+           {/* <div className="relative w-full h-screen xl:hidden">
+  <Image
+    src="/assets/Dashboard/DashboardBgNew.jpg"
+    alt="Dashboard"
+    height={1000}
+    width={1000}
+    className="object-cover w-full h-full"
+    priority
+  />
+</div> */}
 
-            <div className='absolute w-full top-0'>
+
+            <div className='relative w-full top-0'>
 
                 <Header />
 
             </div>
 
 
-            <div className='flex items-center justify-end  w-full max-w-[120rem] mx-auto px-5  absolute mt-52'>
+            <div className='flex items-center justify-end  w-full max-w-[120rem] mx-auto px-5  relative mt-10'>
 
                 <SubHeadingSection
 
@@ -92,7 +106,7 @@ const Page = (): React.JSX.Element => {
 
             </div>
 
-            <div className='flex items-stretch justify-center flex-col-reverse max-w-[120rem] lg:flex-row w-full m-5 mx-auto px-5 absolute mt-80 lg:mt-72'>
+            <div className='flex items-stretch justify-center flex-col-reverse max-w-[120rem] lg:flex-row w-full m-5 mx-auto px-5 relative mt-5'>
 
                 {/* <div className='lg:w-[58%] w-full h-[58%] lg:h-full xl:border-r-2 border-gray-500 border-opacity-40 flex items-center justify-center gap-8 flex-col'> */}
                 <div className='lg:w-[58%] w-full h-[58%] lg:h-full flex items-center justify-center gap-8 flex-col'>
@@ -162,7 +176,7 @@ const Page = (): React.JSX.Element => {
 
         </div>
 
-
+        </div>
 
 
 
