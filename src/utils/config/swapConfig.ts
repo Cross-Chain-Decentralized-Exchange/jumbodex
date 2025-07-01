@@ -6,19 +6,19 @@ export const swapConfig: SwapConfigProps[] = [
     {
         label: "JNFTC",
         // value: "0x0000000000000000000000000000000000000000"
-        value: "0xA29bB3AEaD71ad78223cdCF6FFC674921A097852",
+        value: "0xCe8B9e78b1A71b8898ED71C5B152b0D333588b59",
         isNative: true,
         chainId: 234
     },
     {
         label: "USDT",
-        value: "0xEAb76A27D480fBF60D4740F7D912110A3e692f28",
+        value: "0xc2bc3f37980a3e351531c9B96FCd1ADFe7a72643",
         isNative: false,
         chainId: 11155111
     },
     {
         label: "WFT",
-        value: "0x4ACF2b28AE6437c61e5847375a7D44CCC4085CF1",
+        value: "0x1Beaf4547EefBe372b4deaE668Fa89Bcf9c1a7A8",
         isNative: false,
         chainId: 545
 
@@ -33,7 +33,7 @@ export const swapConfig: SwapConfigProps[] = [
     {
 
         label: "JNFTCT",
-        value: "0x67Cc3ef2E2A06E7504aff8e35879fEF271f3d8D1",
+        value: "0xAb7CA8cEAAAcC8229E5Ec7470DDa2d52EA93F5eA",
         isNative: true,
         chainId: 234
 
@@ -41,7 +41,7 @@ export const swapConfig: SwapConfigProps[] = [
     {
 
         label: "USDTT",
-        value: "0xf422F3b574a670BCdE1597913acF198405100fB6",
+        value: "0xd03071bBd5327DB8174c747b7548E6813566073d",
         isNative: true,
         chainId: 234
 

@@ -39,7 +39,7 @@ export const pairConfig: PairConfigProps[] = [
         {
 
             label: "JNFTCT/USDTT",
-            value: "0x5F10e96De5697c978fE119505387c2C9dc57515f"
+            value: "0x688b2964E1a16e1a7a1016678101A6a795C56272"
 
         }
 
