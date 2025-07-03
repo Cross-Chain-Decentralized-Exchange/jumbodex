@@ -208,7 +208,7 @@ const DexTransactionsModal = (): React.JSX.Element => {
 
             </div>
 
-            <div className='overflow-y-auto max-h-[350px] w-full'>
+            <div className='overflow-y-auto max-h-[170px] w-full'>
 
 
 
@@ -266,15 +266,15 @@ const DexTransactionsModal = (): React.JSX.Element => {
 
             <div className='flex items-center justify-between md:max-w-[60%] lg:max-w-full w-full mt-10 mb-5'>
 
-              <h2 className='text-newThemeColor text-xl md:content-font font-semibold'>Pair</h2>
-              <h2 className='text-newThemeColor text-xl md:content-font font-semibold'>Amount</h2>
-              <h2 className='text-newThemeColor text-xl md:content-font font-semibold'>Type</h2>
-              <h2 className='text-newThemeColor text-xl md:content-font font-semibold'>LP</h2>
-              <h2 className='text-newThemeColor text-xl md:content-font font-semibold'>Date</h2>
+              <h2 className='text-newThemeColor2 text-xl md:content-font font-semibold'>Pair</h2>
+              <h2 className='text-newThemeColor2 text-xl md:content-font font-semibold'>Amount</h2>
+              <h2 className='text-newThemeColor2 text-xl md:content-font font-semibold'>Type</h2>
+              <h2 className='text-newThemeColor2 text-xl md:content-font font-semibold'>LP</h2>
+              <h2 className='text-newThemeColor2 text-xl md:content-font font-semibold'>Date</h2>
 
             </div>
             
-            <div className='overflow-y-auto max-h-[350px] w-full'>
+            <div className='overflow-y-auto max-h-[170px] w-full'>
 
 
             {
