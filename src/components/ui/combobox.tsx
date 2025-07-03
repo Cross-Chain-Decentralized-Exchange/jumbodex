@@ -25,7 +25,6 @@ import { ComboboxProps } from "@/types/types"
 const Combobox: React.FC<ComboboxProps> = ({itemData, selectedItem, setSelectedItem, placeholder, className}): React.JSX.Element => {
 
   const [open, setOpen] = React.useState(false)
-//   const [value, setValue] = React.useState("")
 
   return (
     <Popover open={open} onOpenChange={setOpen}>
@@ -34,7 +33,6 @@ const Combobox: React.FC<ComboboxProps> = ({itemData, selectedItem, setSelectedI
           variant="outline"
           role="combobox"
           aria-expanded={open}
-          // className="w-[100px] justify-between bg-transparent text-[#e7e1e1]"
           className={cn("w-[90px] sm:w-[110px] h-[30px] text-lg sm:text-xl rounded-lg px-2 justify-between bg-transparent text-[#e7e1e1]", className)}
         >
           {selectedItem

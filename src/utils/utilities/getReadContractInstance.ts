@@ -5,7 +5,6 @@ export const getReadContractInstance = async(contractAddress: `0x${string}`, fun
 
     try {
         
-        // const {data} = useReadContract({
         const data = await readContract(wagmiConfig, {
 
             abi: abi,

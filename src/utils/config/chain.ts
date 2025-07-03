@@ -3,7 +3,6 @@ import { Chain } from "@rainbow-me/rainbowkit";
 const JumboChain = {
   id: 1009,
   name: "JumboChain",
-  // shortName: "JNFTC",
   iconUrl: "https://jumbochain.org/favicon.ico",
   iconBackground: "#000",
   nativeCurrency: {
@@ -21,7 +20,6 @@ const JumboChain = {
 const ProtoJumbo: Chain = {
   id: 234,
   name: "ProtoJumbo",
-  // shortName: "PJNFTC",
   iconUrl: "https://jumbochain.org/favicon.ico",
   iconBackground: "#000",
   nativeCurrency: {
@@ -30,7 +28,6 @@ const ProtoJumbo: Chain = {
     decimals: 18,
   },
   rpcUrls: {
-    // default: { http: ["https://inter-test.jumbochain.org"] },
     default: { http: ["https://testnode.jumbochain.org"] },
   },
   blockExplorers: {

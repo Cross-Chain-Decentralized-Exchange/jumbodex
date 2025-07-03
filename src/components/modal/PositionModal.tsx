@@ -1,19 +1,19 @@
 "use client"
 
-import React, { useEffect, useState } from 'react'
-import CustomGradientButton from '../shared/CustomGradientButton'
 import { removeLiquidityFromPair } from '@/constants/writeFunctions'
+import React, { useEffect, useState } from 'react'
 
-import { useAccount } from 'wagmi'
-import { FACTORY_CONTRACT, getUserAllPairs, getUserInvestments, getUserLPTokens, WFT_CONTRACT, WJNFTC_CONTRACT } from '@/constants/readFunctions'
-import { ethers } from 'ethers'
-import { errorMsg, formatBalance, successMsg } from '@/utils/utilities/utilities'
-import { X } from 'lucide-react'
-import Combobox from '../ui/combobox'
+import { getUserAllPairs, getUserInvestments, getUserLPTokens } from '@/constants/readFunctions'
+import { FACTORY_CONTRACT } from '@/utils/config/addressesConfig'
+import { PairConfigProps } from '@/types/types'
 import { pairConfig } from '@/utils/config/pairConfig'
 import { swapConfig } from '@/utils/config/swapConfig'
-import { PairConfigProps } from '@/types/types'
+import { errorMsg, successMsg } from '@/utils/utilities/utilities'
+import { ethers } from 'ethers'
+import { X } from 'lucide-react'
+import { useAccount } from 'wagmi'
 import { Button } from '../ui/button'
+import Combobox from '../ui/combobox'
 
 
 const PositionModal = (): React.JSX.Element => {
@@ -59,14 +59,9 @@ const PositionModal = (): React.JSX.Element => {
       console.log("The tokenA is", tokenA?.value);
       console.log("The tokenB is", tokenB?.value);
 
-      // const reciept = await removeLiquidityFromPair(WJNFTC_CONTRACT, USDT_CONTRACT, liquidity, BigInt(0), BigInt(0), FACTORY_CONTRACT, address!, Math.floor(Date.now() / 1000) + 1200);
       const reciept = await removeLiquidityFromPair(`0x${tokenA?.value?.slice(2)}`, `0x${tokenB?.value?.slice(2)}`, liquidity, BigInt(0), BigInt(0), FACTORY_CONTRACT, address!, Math.floor(Date.now() / 1000) + 1200);
 
       if (reciept!) {
-
-        // setTokenAmount("");
-
-        // setIsModalOpen(false);
 
         setTimeout(() => {
 
@@ -83,9 +78,6 @@ const PositionModal = (): React.JSX.Element => {
 
         errorMsg("Failed To Remove The Liquidity");
 
-        //     setTokenAmount("");
-
-        // setIsModalOpen(false);
 
       }
 
@@ -98,12 +90,7 @@ const PositionModal = (): React.JSX.Element => {
       setTokenAmount("");
       setIsModalOpen(false);
       setIsRemovingLiquidity(false);
-      // setSelectedPair(null);
-      // setTokenA(null);
-      // setTokenB(null);
-      // setTokenAInvestment("");
-      // setTokenBInvestment("");
-      // setLpTokenBalance("");
+
 
     }
 
@@ -113,7 +100,6 @@ const PositionModal = (): React.JSX.Element => {
 
     try {
 
-      // const lpTokenBalance = await getUserLPTokens(address!, WJNFTC_CONTRACT, USDT_CONTRACT);
 
       if (!address || !selectedPair?.value) {
 
@@ -253,8 +239,6 @@ const PositionModal = (): React.JSX.Element => {
 
   return (
 
-
-    // <div className='min-h-[18rem] max-w-[35rem] w-full rounded-2xl flex items-center justify-center gap-3 flex-col px-10 py-4 shadow-custom'>
     <div className="relative min-h-[8rem] max-w-[26rem] md:max-w-[35rem] h-full w-full rounded-[1rem] md:rounded-[2rem] outline outline-8 outline-newThemeColor outline-offset-[10px] flex items-center justify-center gap-5 mx-5 flex-col p-7  bg-newThemeColor2">
 
       {
@@ -305,7 +289,6 @@ const PositionModal = (): React.JSX.Element => {
 
             <Button variant={"liquidity"} size={"liquidity"} className='text-newThemeColor2 font-semibold' onClick={() => setIsModalOpen(true)} disabled={!selectedPair}>Remove Liquidity</Button>
 
-            {/* <CustomGradientButton name='Remove Liquidity' disabled={!selectedPair} className='h-[3.5rem] w-[12rem] hover:bg-transparent content-font' onClick={() => setIsModalOpen(true)} /> */}
 
           </div>
 
@@ -361,7 +344,6 @@ const PositionModal = (): React.JSX.Element => {
 
                     <div className='flex items-center justify-center mx-5'>
 
-                      {/* <CustomGradientButton  name='Remove Liquidity' size='lg' disabled={isRemovingLiquidity} onClick={removeLiquidity}/> */}
                       <Button variant={"liquidity"} size={"liquidity"} onClick={removeLiquidity} className='text-newThemeColor2 font-semibold' disabled={isRemovingLiquidity}>Remove Liquidity</Button>
 
 
@@ -394,15 +376,3 @@ const PositionModal = (): React.JSX.Element => {
 
 export default PositionModal
 
-
-
-{/* <span className='text-3xl text-[#e7e1e1] font-semibold content-font'>You Haven't Joined Any Pair Yet</span> */ }
-
-
-
-
-// function getAllUserPositions(address user) external view returns (
-//         address[] memory pairs,
-//         uint256[] memory tokenABalances,
-//         uint256[] memory tokenBBalances
-//     )

@@ -1,20 +1,15 @@
 import { connectorsForWallets } from "@rainbow-me/rainbowkit";
-import { createConfig, http } from "wagmi";
-import { JumboChain, ProtoJumbo } from "./chain";
-import { injected } from "wagmi";
 import {
+  coinbaseWallet,
+  metaMaskWallet,
+  okxWallet,
   rainbowWallet,
   trustWallet,
-  coinbaseWallet,
-  okxWallet,
-  metaMaskWallet,
-
 } from "@rainbow-me/rainbowkit/wallets";
 import { flowTestnet, sepolia } from "viem/chains";
+import { createConfig, http } from "wagmi";
+import { JumboChain, ProtoJumbo } from "./chain";
 
-// let projectId: string = `${process.env.NEXT_PUBLIC_WALLET_PROJECT_ID}`;
-
-// console.log("The project id we are getting is", projectId);
 
 const connectors = connectorsForWallets(
   [

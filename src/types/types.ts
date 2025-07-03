@@ -56,7 +56,6 @@ export interface SwapTransactionDetailsProps {
 
 }
 
-//pairAddress, amountA, amountB, type, timestamp, lpTokens
 
 export interface TransactionDetailsProps{
 
@@ -78,8 +77,6 @@ export interface LiquidityTransactionDetailsProps{
 
 export interface TransactionModalProps {
 
-    // stakedNotifications: (Log | EventLog | NotificationsProps)[];
-    // setStakedNotifications: React.Dispatch<React.SetStateAction<(Log | EventLog)[]>>;
     stakedNotifications: (NotificationsProps)[];
     setStakedNotifications: React.Dispatch<React.SetStateAction<(NotificationsProps)[]>>;
 
@@ -89,8 +86,7 @@ export interface DexTransactionModalProps{
 
     swapAndLiquidityNotifications: (EventLog | Log)[],
     setSwapAndLiquidityNotifications: React.Dispatch<React.SetStateAction<(EventLog | Log)[]>>
-    // swapAndLiquidityNotifications: NotificationsProps[],
-    // setSwapAndLiquidityNotifications: React.Dispatch<React.SetStateAction<NotificationsProps[]>>
+
 
 }
 

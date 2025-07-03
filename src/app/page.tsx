@@ -8,7 +8,6 @@ import { useChainId, useSwitchChain } from 'wagmi';
 
 const Page = (): React.JSX.Element => {
 
-  // const chainId = getChainId(wagmiConfig);
   const chainId = useChainId();
   const { switchChainAsync } = useSwitchChain();
 
@@ -18,8 +17,6 @@ const Page = (): React.JSX.Element => {
     if (chainId !== ProtoJumbo.id) {
 
       console.log("current chain id is", chainId);
-
-      // switchChain()
 
       switchChainAsync({ chainId: ProtoJumbo.id })
 

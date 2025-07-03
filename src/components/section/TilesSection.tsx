@@ -1,15 +1,15 @@
 "use client"
 
-import React, { useEffect, useState } from 'react'
-import { getTotalStakedAmount, getTotalLockedAmount, getLastClaimedAt, getNextRewardAt, getTotalRewards, STAKING_CONTRACT_ADDRESS} from '@/constants/readFunctions'
+import { getLastClaimedAt, getNextRewardAt, getTotalLockedAmount, getTotalRewards, getTotalStakedAmount } from '@/constants/readFunctions'
 import { claimRewards } from '@/constants/writeFunctions'
-import { useAccount } from 'wagmi'
-import { ethers } from 'ethers'
-import { StakeABI } from '@/utils/config/ABIs/stake.abi'
 import { TilesSectionProps } from '@/types/types'
+import { StakeABI } from '@/utils/config/ABIs/stake.abi'
 import { errorMsg, successMsg } from '@/utils/utilities/utilities'
-import CustomGradientButton from '../shared/CustomGradientButton'
+import { ethers } from 'ethers'
+import React, { useEffect, useState } from 'react'
+import { useAccount } from 'wagmi'
 import { Button } from '../ui/button'
+import { STAKING_CONTRACT_ADDRESS } from '@/utils/config/addressesConfig'
 
 
 
@@ -129,12 +129,9 @@ const TilesSection: React.FC<TilesSectionProps> = ({ lockedAmount, setLockedAmou
 
     return (
         <div className='flex items-center justify-center flex-col w-full h-full lg:max-h-[900px] gap-10 lg:mr-11 mx-6 sm:mx-40 lg:mx-0'>
-        {/* <div className='flex items-center justify-center flex-col w-full h-full lg:max-h-[900px] gap-10 lg:mr-11 '> */}
-            {/* <div className='flex items-center justify-around h-[150px] w-full bg-[#9691911A] px-5 gap-5 md:gap-0'> */}
+
             <div className='flex items-center justify-around h-[120px] w-full bg-newThemeColor px-5 gap-5 md:gap-0'>
                 <div className='flex items-center justify-center flex-col'>
-                    {/* <span className='text-[16px] font-light text-center text-[#e7e1e1] title-font'>Total Staked Amount:</span> */}
-                    {/* <span className='text-[20px] font-bold text-center text-[#7C35C5] w-full content-font'>{`${totalStakedAmount?.toString().slice(0, 10) ?? 0} JNFTC`}</span> */}
                     <span className='text-[16px] font-light text-center text-newThemeColor2 title-font'>Total Staked Amount:</span>
                     <span className='text-[20px] font-bold text-center text-newThemeColor2 w-full content-font'>{`${totalStakedAmount?.toString().slice(0, 10) ?? 0} JNFTC`}</span>
                 </div>
@@ -144,40 +141,33 @@ const TilesSection: React.FC<TilesSectionProps> = ({ lockedAmount, setLockedAmou
                 <div className='flex items-center justify-center flex-col'>
                     <span className='text-[16px] font-light text-center text-newThemeColor2 content-font'>Total Locked Amount:</span>
                     <span className='text-[20px] font-bold text-center text-newThemeColor2 w-full content-font'>{`${lockedAmount?.toString() ?? 0} JNFTC`}</span>
-                    {/* <span className='text-[16px] font-light text-center text-[#e7e1e1] content-font'>Total Locked Amount:</span>
-                    <span className='text-[20px] font-bold text-center text-[#7C35C5] w-full content-font'>{`${lockedAmount?.toString() ?? 0} JNFTC`}</span> */}
+
                 </div>
             </div>
 
-            {/* <div className='flex items-center justify-center flex-row flex-wrap sm:flex-nowrap sm:gap-8 gap-12 min-h-[220px] h-full md:h-[220px] w-full lg:max-w-[648px]'>
-                <div className='flex items-center justify-center flex-col bg-newThemeColor2 min-h-[150px] h-full w-[43%] max-w-[50%] px-5'> */}
+
             <div className='flex items-center justify-center flex-row flex-wrap sm:flex-nowrap sm:gap-8 gap-7 lg:gap-12 min-h-[120px] h-full md:h-[120px] w-full lg:max-w-[648px]'>
                 <div className='flex items-center justify-center flex-col bg-newThemeColor min-h-[100px] h-full w-[43%] max-w-[50%] px-5'>
                     <span className='md:text-[16px] text-[14px]  font-light w-full text-center text-newThemeColor2 content-font'>Last Claimed At:</span>
-                {/* <div className='flex items-center justify-center flex-col bg-[#9691911A] min-h-[150px] h-full w-[43%] max-w-[50%] px-5'> */}
-                    {/* <span className='md:text-[16px] text-[14px]  font-light w-full text-center text-[#e7e1e1] content-font'>Last Claimed At:</span> */}
+
 
                     {
                         stakedNotifications?.length > 0 ?
 
-                        // <span className='md:text-[20px] text-[14px] font-semibold  md:font-bold text-center w-full text-[#e7e1e1] content-font'>{lastClaimDate ?? "Fetching..."}</span>
                         <span className='md:text-[20px] text-[14px] font-semibold  md:font-bold text-center w-full text-newThemeColor2 content-font'>{lastClaimDate ?? "Fetching..."}</span>
                         :
-                        // <span className='md:text-[20px] text-[14px] font-semibold  md:font-bold text-center w-full text-[#e7e1e1] content-font'>{"Stake First"}</span>
                         <span className='md:text-[20px] text-[14px] font-semibold  md:font-bold text-center w-full text-newThemeColor2 content-font'>{"Stake First"}</span>
 
                     }
                 </div>
 
-                {/* <div className='flex items-center justify-center flex-col bg-newThemeColor2 min-h-[150px] h-full w-[43%] max-w-[50%] px-5'> */}
+
                 <div className='flex items-center justify-center flex-col bg-newThemeColor min-h-[100px] h-full w-[43%] max-w-[50%] px-5'>
                     <span className='md:text-[16px] text-[14px] font-light w-full text-center text-newThemeColor2 content-font'>Next Reward At:</span>
-                {/* <div className='flex items-center justify-center flex-col bg-[#9691911A] min-h-[150px] h-full w-[43%] max-w-[50%] px-5'>
-                    <span className='md:text-[16px] text-[14px] font-light w-full text-center text-[#e7e1e1] content-font'>Next Reward At:</span> */}
+
 
                     {
                         totalStakedAmount > 0 ? 
-                        // <span className='md:text-[20px] text-[14px] font-bold  text-center w-full text-[#e7e1e1] content-font'>{nextRewardAt ?? "Fetching..."}</span>
                         <span className='md:text-[20px] text-[14px] font-bold  text-center w-full text-newThemeColor2 content-font'>{nextRewardAt ?? "Fetching..."}</span>
                         :
                         <span className='md:text-[20px] text-[14px] font-bold  text-center w-full text-newThemeColor2 content-font'>{"Stake First"}</span>
@@ -186,19 +176,15 @@ const TilesSection: React.FC<TilesSectionProps> = ({ lockedAmount, setLockedAmou
                     }
                 </div>
 
-                {/* <div className='flex items-center justify-center flex-col bg-[#9691911A] min-h-[150px] h-full w-[43%] max-w-[50%] gap-5 px-2'> */}
-                {/* <div className='flex items-center justify-center flex-col bg-newThemeColor2 min-h-[150px] h-full w-[43%] max-w-[50%] gap-5 px-2'> */}
                 <div className='flex items-center justify-center flex-col bg-newThemeColor min-h-[100px] h-full w-[43%] max-w-[50%] gap-5 px-2'>
                     <div className='flex items-center justify-start flex-col w-full'>
                         <span className='md:text-[16px] text-[14px] font-light w-full text-center text-newThemeColor2 content-font'>Available Rewards:</span>
                         <span className='md:text-[20px] text-[14px] font-bold text-center w-full text-newThemeColor2 content-font'>{`${rewardAmount! ?? 0} JNFTC`}</span>
-                        {/* <span className='md:text-[16px] text-[14px] font-light w-full text-center text-[#e7e1e1] content-font'>Available Rewards:</span>
-                        <span className='md:text-[20px] text-[14px] font-bold text-center w-full text-[#7C35C5] content-font'>{`${rewardAmount! ?? 0} JNFTC`}</span> */}
+
                     </div>
 
                     <div className='flex items-center justify-center w-full'>
                         <Button variant={"claimRewards"} size={"claimRewards"} className='text-newThemeColor font-semibold border-newThemeColor2' onClick={claimUserRewards} disabled={!rewardAmount || isClaimingRewards}>Claim Rewards</Button>
-                        {/* <CustomGradientButton name='Claim Rewards' size='lg' className='h-[3rem] w-[10rem] hover:bg-transparent content-font disabled:opacity-50 hover:text-[#e7e1e1]' disabled={!rewardAmount || isClaimingRewards} onClick={claimUserRewards}/> */}
                     </div>
                 </div>
             </div>
