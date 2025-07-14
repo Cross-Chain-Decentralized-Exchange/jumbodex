@@ -68,3 +68,5 @@ bun install
 
 # Start the development server
 bun dev
+
+Server running On Port 3000
