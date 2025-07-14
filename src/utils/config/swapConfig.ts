@@ -1,5 +1,5 @@
 import { SwapConfigProps } from "@/types/types";
-import { JNFTCT_CONTRACT, USDTT_CONTRACT, WFT_CONTRACT, WJNFTC_CONTRACT, WUSDT_CONTRACT } from "./addressesConfig";
+import { JNFTCT_CONTRACT,  NWUSDT_CONTRACT, USDTT_CONTRACT, WFT_CONTRACT, WJNFTC_CONTRACT, WUSDT_CONTRACT } from "./addressesConfig";
 
 export const swapConfig: SwapConfigProps[] = [
 
@@ -10,12 +10,12 @@ export const swapConfig: SwapConfigProps[] = [
         isNative: true,
         chainId: 234
     },
-    {
-        label: "USDT",
-        value: WUSDT_CONTRACT,
-        isNative: false,
-        chainId: 11155111
-    },
+    // {
+    //     label: "USDT",
+    //     value: WUSDT_CONTRACT,
+    //     isNative: false,
+    //     chainId: 11155111
+    // },
     {
         label: "WFT",
         value: WFT_CONTRACT,
@@ -24,22 +24,30 @@ export const swapConfig: SwapConfigProps[] = [
 
     },
 
+    // {
+
+    //     label: "JNFTCT",
+    //     value: JNFTCT_CONTRACT,
+    //     isNative: true,
+    //     chainId: 234
+
+    // },
+    // {
+
+    //     label: "USDTT",
+    //     value: USDTT_CONTRACT,
+    //     isNative: true,
+    //     chainId: 234
+
+    // },
     {
 
-        label: "JNFTCT",
-        value: JNFTCT_CONTRACT,
-        isNative: true,
-        chainId: 234
+        label: "NUSDT",
+        value: NWUSDT_CONTRACT,
+        isNative: false,
+        chainId: 11155111
 
     },
-    {
-
-        label: "USDTT",
-        value: USDTT_CONTRACT,
-        isNative: true,
-        chainId: 234
-
-    }
 
 
 ]

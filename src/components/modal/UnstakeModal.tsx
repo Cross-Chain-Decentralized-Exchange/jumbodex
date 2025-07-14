@@ -10,6 +10,7 @@ import React, { useEffect, useState } from 'react';
 import { useAccount, useBalance } from 'wagmi';
 import { Button } from '../ui/button';
 import { Input } from '../ui/input';
+import { ContractFunctionExecutionError } from 'viem';
 
 
 const UnstakeModal: React.FC<UnstakeModalProps> = ({ availableTokenAmount, setAvailableTokenAmount, lockedAmount, totalStakedAmount, rewardAmount }): React.JSX.Element => {
@@ -51,6 +52,18 @@ const UnstakeModal: React.FC<UnstakeModalProps> = ({ availableTokenAmount, setAv
 
             console.log(error)
 
+            if (error instanceof ContractFunctionExecutionError) {
+
+                const details = error?.cause;
+                console.log("The details of error is", details?.message);
+
+                if (details?.message?.includes("User rejected the request")) {
+
+                    errorMsg("Bhai Tune Hi Reject Kri Hai Transaction");
+                    return;
+
+                }
+            }
         } finally {
 
             setIsUnstaking(false);
@@ -78,7 +91,7 @@ const UnstakeModal: React.FC<UnstakeModalProps> = ({ availableTokenAmount, setAv
 
 
     return (
-        
+
         <div className="relative min-h-[37rem] md:min-h-[42rem] max-w-[30rem] md:max-w-[40rem] xl:min-h-[48rem] xl:max-w-[45rem] w-full rounded-[2rem] outline outline-8 outline-newThemeColor outline-offset-[10px] flex items-center justify-center gap-5 mx-5 flex-col p-10  bg-newThemeColor2">
 
             <div className='flex items-center justify-center gap-3 flex-col w-full'>
@@ -104,7 +117,7 @@ const UnstakeModal: React.FC<UnstakeModalProps> = ({ availableTokenAmount, setAv
                 <div className='flex items-end justify-end w-full flex-col bg-newThemeColor p-5 rounded-xl gap-3'>
 
                     <Input
-                    className='max-w-[15rem] w-full h-[3rem] ml-5 mr-2 text-2xl bg-transparent text-newThemeColor2 border-2 border-newThemeColor2'
+                        className='max-w-[15rem] w-full h-[3rem] ml-5 mr-2 text-2xl bg-transparent text-newThemeColor2 border-2 border-newThemeColor2'
 
                         type='number'
                         required={true}

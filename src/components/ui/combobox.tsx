@@ -43,7 +43,7 @@ const Combobox: React.FC<ComboboxProps> = ({itemData, selectedItem, setSelectedI
       </PopoverTrigger>
       <PopoverContent className="w-[90px] text-xl sm:w-[110px] sm:text-2xl p-0">
         <Command>
-          <CommandInput className="text-xl" placeholder={`Search ${placeholder}...`} />
+          <CommandInput className={cn(placeholder?.length >= 8 ? "text-base": "text-xl")} placeholder={`Search ${placeholder}...`} />
           <CommandList>
             <CommandEmpty className="text-xl text-center">{`No ${placeholder} found.`}</CommandEmpty>
             <CommandGroup>

@@ -578,12 +578,14 @@ export const lockTokensIntoContract = async (contractAddress: string, tokenAddre
 
     try {
 
-        const allowance = await getReadContractInstance(`0x${tokenAddress?.slice(2)}`, "allowance", Erc20Abi as [], [recipientAddress, DEX_CONTRACT]);
+        // const allowance = await getReadContractInstance(`0x${tokenAddress?.slice(2)}`, "allowance", Erc20Abi as [], [recipientAddress, DEX_CONTRACT]);
+        const allowance = await getReadContractInstance(`0x${tokenAddress?.slice(2)}`, "allowance", Erc20Abi as [], [recipientAddress, contractAddress]);
 
         if (Number(amount) > Number(allowance)) {
 
 
-            const tokeApproval = await getWriteContractInstance(`0x${tokenAddress?.slice(2)}`, "approve", Erc20Abi as [], [contractAddress, Number(amount) - Number(allowance)]);
+            // const tokeApproval = await getWriteContractInstance(`0x${tokenAddress?.slice(2)}`, "approve", Erc20Abi as [], [contractAddress, Number(amount) - Number(allowance)]);
+            const tokeApproval = await getWriteContractInstance(`0x${tokenAddress?.slice(2)}`, "approve", Erc20Abi as [], [contractAddress, Number(amount)]);
 
             if (!tokeApproval) {
 

@@ -11,6 +11,7 @@ import { useAccount, useChainId, useSwitchChain } from 'wagmi'
 
 import DexTransactionsModal from '@/components/modal/DexTransactionModal'
 import Header from '@/components/shared/Header'
+import UserTokenBalanceModal from '@/components/modal/UserTokenBalanceModal'
 
 
 const Page = (): React.JSX.Element => {
@@ -62,12 +63,12 @@ const Page = (): React.JSX.Element => {
 
             <div className='flex items-center justify-end  w-full max-w-[120rem] mx-auto px-5  relative mt-10'>
 
-                <SubHeadingSection
+                {/* <SubHeadingSection
 
                     lockedAmount={lockedAmount}
                     totalStakedAmount={totalStakedAmount}
 
-                />
+                /> */}
 
 
             </div>
@@ -111,8 +112,10 @@ const Page = (): React.JSX.Element => {
 
                 </div>
 
+            
+                <div className='flex items-center justify-center flex-col lg:w-[42%] w-full h-[42%] lg:h-full'>
 
-                <div className='lg:w-[42%] w-full h-[42%] lg:h-full'>
+                     <div className='w-full h-full'>
 
                         <div className='lg:ml-5 mb-5 mx-6 sm:mx-40 lg:mx-0'>
 
@@ -123,7 +126,35 @@ const Page = (): React.JSX.Element => {
                         </div>
 
                     </div>
+
+                             <div className='w-full h-full'>
+
+                        <div className='lg:ml-5 mb-5 mx-6 sm:mx-40 lg:mx-0'>
+
+                            <UserTokenBalanceModal
+
+                            />
+
+                        </div>
                 
+
+                    </div>
+
+                  
+                </div>
+               
+
+                     {/* <div className='lg:w-[42%] w-full h-[42%] lg:h-full'>
+
+                        <div className='lg:ml-5 mb-5 mx-6 sm:mx-40 lg:mx-0'>
+
+                            <DexTransactionsModal
+
+                            />
+
+                        </div>
+
+                    </div> */}
 
 
             </div>

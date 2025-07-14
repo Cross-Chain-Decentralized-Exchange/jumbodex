@@ -1,3 +1,4 @@
+import { TokenConfigProps, UserTokenBalanceProps } from "@/types/types";
 import { DexABI } from "@/utils/config/ABIs/dex.abi";
 import { Erc20Abi } from "@/utils/config/ABIs/erc20.abi";
 import { StakeABI } from "@/utils/config/ABIs/stake.abi";
@@ -5,9 +6,10 @@ import { UsdtABI } from "@/utils/config/ABIs/usdt.abi";
 import { WftAbi } from "@/utils/config/ABIs/wft.abi";
 import { WjnftcABI } from "@/utils/config/ABIs/wnjftc.abi";
 import { DEX_CONTRACT, FACTORY_CONTRACT, STAKING_CONTRACT_ADDRESS, USDT_CONTRACT, WFT_CONTRACT, WJNFTC_CONTRACT } from "@/utils/config/addressesConfig";
+import { tokenConfig } from "@/utils/config/tokenConfig";
 import wagmiConfig from "@/utils/config/wagmiConfig";
 import { getReadContractInstance } from "@/utils/utilities/getReadContractInstance";
-import { errorMsg } from "@/utils/utilities/utilities";
+import { errorMsg, formatBalance } from "@/utils/utilities/utilities";
 
 import { ethers, EventLog, Log } from "ethers";
 
@@ -496,6 +498,40 @@ export const getUserWJNFTCBalance = async (address: `0x${string}`): Promise<bigi
 
         throw error;
 
+    }
+
+}
+
+export const getUserTokensList = async(address: `0x${string}`): Promise<UserTokenBalanceProps[] | void> => {
+
+    try {
+
+        const userTokenBalances: UserTokenBalanceProps[] = [];
+
+        const avaiableTokens = tokenConfig?.map((token) => token?.value);
+
+        console.log("The available token address are", avaiableTokens);
+
+        for(let i=0; i < avaiableTokens?.length; i++){
+
+            const userBalance = await getUserTokenBalance(address, avaiableTokens[i]);
+            if(Number(userBalance) > 0){
+
+                userTokenBalances?.push({address: avaiableTokens[i], balance: formatBalance(userBalance!)});
+
+            }
+
+        }
+
+        return userTokenBalances;
+
+
+        
+    } catch (error) {
+
+        console.log(error);
+        throw error;
+        
     }
 
 }

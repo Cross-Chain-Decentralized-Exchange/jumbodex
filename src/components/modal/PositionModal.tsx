@@ -14,6 +14,7 @@ import { X } from 'lucide-react'
 import { useAccount } from 'wagmi'
 import { Button } from '../ui/button'
 import Combobox from '../ui/combobox'
+import { ContractFunctionExecutionError } from 'viem'
 
 
 const PositionModal = (): React.JSX.Element => {
@@ -85,11 +86,25 @@ const PositionModal = (): React.JSX.Element => {
 
       console.log(error);
 
+      if (error instanceof ContractFunctionExecutionError) {
+
+        const details = error?.cause;
+        console.log("The details of error is", details?.message);
+
+        if (details?.message?.includes("User rejected the request")) {
+
+          errorMsg("Bhai Tune Hi Reject Kri Hai Transaction");
+          return;
+
+        }
+      }
+
     } finally {
 
       setTokenAmount("");
       setIsModalOpen(false);
       setIsRemovingLiquidity(false);
+      setSelectedPair(null);
 
 
     }
@@ -245,125 +260,125 @@ const PositionModal = (): React.JSX.Element => {
 
         isUserLiquidityProvider ?
 
-        <div className='w-full'>
+          <div className='w-full'>
 
-          <div className='flex justify-start w-full mb-4'>
+            <div className='flex justify-start w-full mb-4'>
 
-            <Combobox className='text-newThemeColor border-newThemeColor border-2 min-w-[11rem]' selectedItem={selectedPair} setSelectedItem={setSelectedPair} itemData={userPairConfig!} placeholder='Pair'/>
-
-          </div>
-
-
-          <div className='flex items-center justify-center flex-col gap-5 bg-newThemeColor w-full p-5 rounded-xl'>
-
-
-            <div className='flex justify-between flex-row text-newThemeColor2 w-full content-font'>
-
-              <span className='text-xl md:text-2xl text-newThemeColor2'>{tokenA ? tokenA?.label : "TokenA"}</span>
-              <span className='text-xl md:text-2xl text-newThemeColor2'>{tokenAInvestment ? tokenAInvestment?.slice(0, tokenAInvestment?.indexOf(".") + 8) : 0}</span>
+              <Combobox className='text-newThemeColor border-newThemeColor font-semibold border-2 min-w-[11rem]' selectedItem={selectedPair} setSelectedItem={setSelectedPair} itemData={userPairConfig!} placeholder='Pair' />
 
             </div>
 
-            <span className='h-[1px] w-full bg-gray-500'></span>
-            <div className='flex items-center justify-between flex-row text-newThemeColor2 w-full content-font'>
 
-              <span className='text-xl md:text-2xl text-newThemeColor2'>{tokenB ? tokenB?.label : "TokenB"}</span>
-              <span className='text-xl md:text-2xl text-newThemeColor2'>{tokenBInvestment ? tokenBInvestment?.slice(0, tokenBInvestment?.indexOf(".") + 8) : 0}</span>
+            <div className='flex items-center justify-center flex-col gap-5 bg-newThemeColor w-full p-5 rounded-xl'>
+
+
+              <div className='flex justify-between flex-row text-newThemeColor2 w-full content-font'>
+
+                <span className='text-xl md:text-2xl text-newThemeColor2'>{tokenA ? tokenA?.label : "TokenA"}</span>
+                <span className='text-xl md:text-2xl text-newThemeColor2'>{tokenAInvestment ? tokenAInvestment?.slice(0, tokenAInvestment?.indexOf(".") + 8) : 0}</span>
+
+              </div>
+
+              <span className='h-[1px] w-full bg-gray-500'></span>
+              <div className='flex items-center justify-between flex-row text-newThemeColor2 w-full content-font'>
+
+                <span className='text-xl md:text-2xl text-newThemeColor2'>{tokenB ? tokenB?.label : "TokenB"}</span>
+                <span className='text-xl md:text-2xl text-newThemeColor2'>{tokenBInvestment ? tokenBInvestment?.slice(0, tokenBInvestment?.indexOf(".") + 8) : 0}</span>
+
+              </div>
+
+              <span className='h-[1px] w-full bg-gray-500'></span>
+
+              <div className='flex items-center justify-between flex-row text-newThemeColor2 w-full content-font'>
+
+                <span className='text-xl md:text-2xl text-newThemeColor2'>LP Tokens</span>
+                <span className='text-xl md:text-2xl text-newThemeColor2'>{lpTokenBalance ? lpTokenBalance?.slice(0, lpTokenBalance?.indexOf(".") + 8) : 0}</span>
+
+              </div>
 
             </div>
 
-            <span className='h-[1px] w-full bg-gray-500'></span>
 
-            <div className='flex items-center justify-between flex-row text-newThemeColor2 w-full content-font'>
 
-              <span className='text-xl md:text-2xl text-newThemeColor2'>LP Tokens</span>
-              <span className='text-xl md:text-2xl text-newThemeColor2'>{lpTokenBalance ? lpTokenBalance?.slice(0, lpTokenBalance?.indexOf(".") + 8) : 0}</span>
+            <div className='flex items-center justify-center mt-4'>
+
+              <Button variant={"liquidity"} size={"liquidity"} className='text-newThemeColor2 font-semibold' onClick={() => setIsModalOpen(true)} disabled={!selectedPair}>Remove Liquidity</Button>
+
 
             </div>
 
-          </div>
+            {
+
+              isModalOpen &&
+
+              (
+
+                <>
+
+                  <div className='fixed inset-0 bg-black bg-opacity-60 flex items-center justify-center z-20'></div>
+                  <div className='fixed inset-0 flex items-center justify-center flex-col z-40'>
+
+                    <span className='text-[#e7e1e1] max-w-[29rem] w-full flex items-center justify-end'>
+
+                      <X size={30} onClick={() => setIsModalOpen(false)} className='cursor-pointer' />
+
+                    </span>
+
+                    <div className='flex items-center justify-center flex-col bg-white max-w-[28rem] w-full rounded-xl p-5 gap-1'>
+
+                      <div className='flex items-center justify-center'>
+
+                        <span className='text-black text-xl'>Enter LP Token Amount</span>
+
+                      </div>
+
+                      <div className='flex items-center justify-center'>
 
 
+                        <input
+                          placeholder='Enter Token Amount'
+                          type='number'
+                          onChange={(e) => setTokenAmount(e.target.value)}
+                          style={{
+                            border: 'none',
+                            borderBottom: '2px solid',
+                            borderImage: 'linear-gradient(to right, #7E97FF, #7C35C5) 1',
+                            boxSizing: 'border-box',
+                            padding: '0.75rem',
+                            marginBottom: '1rem',
+                            width: '100%',
+                            color: 'black',
+                            fontSize: "13px",
+                            backgroundColor: 'transparent',
 
-          <div className='flex items-center justify-center mt-4'>
+                          }}
+                          className='border-none focus:outline-none focus:ring-0 '
+                        />
 
-            <Button variant={"liquidity"} size={"liquidity"} className='text-newThemeColor2 font-semibold' onClick={() => setIsModalOpen(true)} disabled={!selectedPair}>Remove Liquidity</Button>
+                      </div>
 
+                      <div className='flex items-center justify-center mx-5'>
 
-          </div>
-
-          {
-
-            isModalOpen &&
-
-            (
-
-              <>
-
-                <div className='fixed inset-0 bg-black bg-opacity-60 flex items-center justify-center z-20'></div>
-                <div className='fixed inset-0 flex items-center justify-center flex-col z-40'>
-
-                  <span className='text-[#e7e1e1] max-w-[29rem] w-full flex items-center justify-end'>
-
-                    <X size={30} onClick={() => setIsModalOpen(false)} className='cursor-pointer' />
-
-                  </span>
-
-                  <div className='flex items-center justify-center flex-col bg-white max-w-[28rem] w-full rounded-xl p-5 gap-1'>
-
-                    <div className='flex items-center justify-center'>
-
-                      <span className='text-black text-xl'>Enter LP Token Amount</span>
-
-                    </div>
-
-                    <div className='flex items-center justify-center'>
+                        <Button variant={"liquidity"} size={"liquidity"} onClick={removeLiquidity} className='text-newThemeColor2 font-semibold' disabled={isRemovingLiquidity}>Remove Liquidity</Button>
 
 
-                      <input
-                        placeholder='Enter Token Amount'
-                        type='number'
-                        onChange={(e) => setTokenAmount(e.target.value)}
-                        style={{
-                          border: 'none',
-                          borderBottom: '2px solid',
-                          borderImage: 'linear-gradient(to right, #7E97FF, #7C35C5) 1',
-                          boxSizing: 'border-box',
-                          padding: '0.75rem',
-                          marginBottom: '1rem',
-                          width: '100%',
-                          color: 'black',
-                          fontSize: "13px",
-                          backgroundColor: 'transparent',
-
-                        }}
-                        className='border-none focus:outline-none focus:ring-0 '
-                      />
-
-                    </div>
-
-                    <div className='flex items-center justify-center mx-5'>
-
-                      <Button variant={"liquidity"} size={"liquidity"} onClick={removeLiquidity} className='text-newThemeColor2 font-semibold' disabled={isRemovingLiquidity}>Remove Liquidity</Button>
+                      </div>
 
 
                     </div>
-
 
                   </div>
 
-                </div>
+                </>
 
-              </>
+              )
 
-            )
+            }
 
-          }
+          </div>
+          :
 
-        </div>
-        :
-
-        <div className='text-2xl md:text-3xl text-newThemeColor text-center'>You Haven&apos;t Joined Any Pool Yet</div>
+          <div className='text-2xl md:text-3xl text-newThemeColor text-center'>You Haven&apos;t Joined Any Pool Yet</div>
 
       }
 

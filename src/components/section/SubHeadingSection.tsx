@@ -170,7 +170,7 @@ const SubHeadingSection: React.FC<SubHeadingProps> = ({ totalStakedAmount, locke
 
                                         (<div className='text-center'>
 
-                                            <span className='text-2xl text-newThemeColor content-font'>Staking Period Is Not Over Yet</span>
+                                            <span className='text-2xl text-newThemeColor2 content-font'>Staking Period Is Not Over Yet</span>
 
                                         </div>)
 

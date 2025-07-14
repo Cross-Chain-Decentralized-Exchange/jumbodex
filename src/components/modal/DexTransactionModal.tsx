@@ -25,7 +25,7 @@ const SwapTransactionDetails: React.FC<SwapTransactionDetailsProps> = ({ tokenIn
 
   const toAmount = ethers.formatUnits(amountOut, 18);
 
-  const type = toToken?.isNative ? "SameChain" : "CrossChain"
+  const type = toToken?.isNative ? "JumboChain" : "CrossChain"
 
   console.log("The from token is", fromToken?.label);
   console.log("The to token is", toToken?.label);
@@ -74,7 +74,7 @@ const LiquidityTransactionDetails: React.FC<LiquidityTransactionDetailsProps> = 
         <span className='text-newThemeColor2 text-sm md:text-lg md:content-font text-right w-full'>{type}</span>
         <span className='text-newThemeColor2 text-sm md:text-lg md:content-font mr-5 lg:mr-0 text-right w-full'>{lpTokenBalance?.slice(0, 5)}</span>
         <span className='text-newThemeColor2 text-sm md:text-lg md:content-font text-right w-full'>{timestamp}</span>
- 
+
 
       </div>
     </div>
@@ -93,7 +93,7 @@ const DexTransactionsModal = (): React.JSX.Element => {
 
   const [liquidityNotifications, setLiquidityNotifications] = useState<(EventLog | Log)[]>([]);
 
-  const [showAllSwapNotifications , setShowAllSwapNotifications] = useState<boolean>(false);
+  const [showAllSwapNotifications, setShowAllSwapNotifications] = useState<boolean>(false);
 
   const [showAllLiquidityNotifications, setShowAllLiquidityNotifications] = useState<boolean>(false);
 
@@ -212,28 +212,37 @@ const DexTransactionsModal = (): React.JSX.Element => {
 
 
 
-            {
+              {
 
-              (showAllSwapNotifications ? swapNotifications : swapNotifications?.slice(0, 4)).map((item, index) => {
+                (showAllSwapNotifications ? swapNotifications : swapNotifications?.slice(0, 4)).map((item, index) => {
 
-                const event = item as ethers.EventLog;
+                  const event = item as ethers.EventLog;
 
-                console.log("the events args are", event?.args);
+                  console.log("the events args are", event?.args);
 
-                const [address, tokenInAddress, tokenOutAddress, amountIn, amountOut, timestamp] = event.args;
-
-
-                const formattedTime = new Date(Number(timestamp) * 1000).toLocaleDateString("en-GB");
-
-                return (
-
-                  <SwapTransactionDetails key={index} tokenInAddress={tokenInAddress} tokenOutAddress={tokenOutAddress} amountIn={amountIn} amountOut={amountOut} timestamp={formattedTime} />
+                  const [address, tokenInAddress, tokenOutAddress, amountIn, amountOut, timestamp] = event.args;
 
 
-                )
-              })
+                  // const formattedTime = new Date(Number(timestamp) * 1000).toLocaleDateString("en-GB");
+                  const formattedTime = new Date(Number(timestamp) * 1000).toLocaleString("en-GB", {
+                    day: "2-digit",
+                    month: "2-digit",
+                    year: "numeric",
+                    hour: "2-digit",
+                    minute: "2-digit",
+                    second: "2-digit",
+                    hour12: false
+                  });
 
-            }
+                  return (
+
+                    <SwapTransactionDetails key={index} tokenInAddress={tokenInAddress} tokenOutAddress={tokenOutAddress} amountIn={amountIn} amountOut={amountOut} timestamp={formattedTime} />
+
+
+                  )
+                })
+
+              }
 
             </div>
 
@@ -244,11 +253,11 @@ const DexTransactionsModal = (): React.JSX.Element => {
             swapNotifications?.length > 4 &&
 
             (
-          <div className='flex justify-end mt-5'>
+              <div className='flex justify-end mt-5'>
 
-            <button className='text-xl md:text-2xl font-semibold text-newThemeColor2  border-b-2  border-newThemeColor2 content-font' onClick={() => setShowAllSwapNotifications(!showAllSwapNotifications)}>{showAllSwapNotifications ? "Show Less" : "View All"}</button>
+                <button className='text-xl md:text-2xl font-semibold text-newThemeColor2  border-b-2  border-newThemeColor2 content-font' onClick={() => setShowAllSwapNotifications(!showAllSwapNotifications)}>{showAllSwapNotifications ? "Show Less" : "View All"}</button>
 
-          </div>)
+              </div>)
 
           }
 
@@ -273,31 +282,31 @@ const DexTransactionsModal = (): React.JSX.Element => {
               <h2 className='text-newThemeColor2 text-xl md:content-font font-semibold'>Date</h2>
 
             </div>
-            
+
             <div className='overflow-y-auto max-h-[170px] w-full'>
 
 
-            {
+              {
 
-              (showAllLiquidityNotifications ? liquidityNotifications : liquidityNotifications?.slice(0, 4)).map((item, index) => {
+                (showAllLiquidityNotifications ? liquidityNotifications : liquidityNotifications?.slice(0, 4)).map((item, index) => {
 
-                const event = item as ethers.EventLog;
+                  const event = item as ethers.EventLog;
 
-                const [address, pairAddress, amountA, amountB, type, timestamp, lpTokens] = event.args;
+                  const [address, pairAddress, amountA, amountB, type, timestamp, lpTokens] = event.args;
 
-                console.log("The liquidity events args are", event.args);
+                  console.log("The liquidity events args are", event.args);
 
-                const formattedTime = new Date(Number(timestamp) * 1000).toLocaleDateString("en-GB");
+                  const formattedTime = new Date(Number(timestamp) * 1000).toLocaleDateString("en-GB");
 
 
-                return (
+                  return (
 
-                  <LiquidityTransactionDetails key={index} pairAddress={pairAddress} amountA={amountA} amountB={amountB} type={type} timestamp={formattedTime} lpTokens={lpTokens} />
+                    <LiquidityTransactionDetails key={index} pairAddress={pairAddress} amountA={amountA} amountB={amountB} type={type} timestamp={formattedTime} lpTokens={lpTokens} />
 
-                )
-              })
+                  )
+                })
 
-            }
+              }
             </div>
 
           </div>
@@ -308,13 +317,13 @@ const DexTransactionsModal = (): React.JSX.Element => {
 
             (<div className='flex justify-end mt-5'>
 
-            <button className='text-xl md:text-2xl font-semibold text-newThemeColor2  border-b-2  border-newThemeColor2 content-font' onClick={() => setShowAllLiquidityNotifications(!showAllLiquidityNotifications)}>{showAllLiquidityNotifications ? "Show Less" : "View All"}</button>
+              <button className='text-xl md:text-2xl font-semibold text-newThemeColor2  border-b-2  border-newThemeColor2 content-font' onClick={() => setShowAllLiquidityNotifications(!showAllLiquidityNotifications)}>{showAllLiquidityNotifications ? "Show Less" : "View All"}</button>
 
-          </div>)
+            </div>)
 
           }
 
-      
+
 
 
         </div>

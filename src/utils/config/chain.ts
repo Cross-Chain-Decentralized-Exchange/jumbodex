@@ -11,7 +11,7 @@ const JumboChain = {
     decimals: 18,
   },
   rpcUrls: {
-    default: { http: ["https://rpcpriv.jumbochain.org/"] },
+    default: { http: [`${process.env.NEXT_PUBLIC_MAINNET_PROVIDET}`] },
   },
   blockExplorers: {
     default: { name: "Jumboscan", url: "https://jumboscan.jumbochain.org/" },
@@ -28,7 +28,7 @@ const ProtoJumbo: Chain = {
     decimals: 18,
   },
   rpcUrls: {
-    default: { http: ["https://testnode.jumbochain.org"] },
+    default: { http: [`${process.env.NEXT_PUBLIC_PROVIDER}`] },
   },
   blockExplorers: {
     default: { name: "protojumbo", url: "https://protojumbo.jumbochain.org/" },

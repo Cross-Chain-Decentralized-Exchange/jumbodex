@@ -17,7 +17,7 @@ import wagmiConfig from '@/utils/config/wagmiConfig';
 import { errorMsg, formatBalance, successMsg } from '@/utils/utilities/utilities';
 import axios from 'axios';
 import { ethers } from 'ethers';
-import { CallExecutionError, ExecutionRevertedError, type TransactionReceipt } from 'viem';
+import { CallExecutionError, ContractFunctionExecutionError, ExecutionRevertedError, type TransactionReceipt } from 'viem';
 import { getTransaction } from "wagmi/actions";
 import { Button } from '../ui/button';
 import Combobox from '../ui/combobox';
@@ -199,12 +199,27 @@ const SwapModal = (): React.JSX.Element => {
 
             console.log(error);
 
-            if (error instanceof CallExecutionError) {
+            if(error instanceof ContractFunctionExecutionError){
+
+                    const details = error?.cause;
+                    console.log("The details of error is", details?.message);
+
+                    if(details?.message?.includes("User rejected the request")){
+
+                        errorMsg("Bhai Tune Hi Reject Kri Hai Transaction");
+                        return;
+
+                    }
+
+
+            }else if (error instanceof CallExecutionError) {
 
                 const cause = error?.cause;
                 if (cause instanceof ExecutionRevertedError) {
 
                     const details = cause?.details;
+
+                    // console.log("The details of error is", details);
 
                     if (details?.includes("DEX: INSUFFICIENT_OUTPUT_AMOUNT")) {
 
@@ -432,9 +447,9 @@ const SwapModal = (): React.JSX.Element => {
 
                         tokenChange ?
 
-                            <Combobox itemData={swapConfig} selectedItem={tokenB} setSelectedItem={setTokenB} placeholder='Token' className='text-newThemeColor2 border-newThemeColor2'/>
+                            <Combobox itemData={swapConfig} selectedItem={tokenB} setSelectedItem={setTokenB} placeholder='Token' className='text-newThemeColor2 border-newThemeColor2 font-semibold border-2'/>
                             :
-                            <Combobox itemData={swapConfig} selectedItem={tokenA} setSelectedItem={setTokenA} placeholder='Token' className='text-newThemeColor2 border-newThemeColor2'/>
+                            <Combobox itemData={swapConfig} selectedItem={tokenA} setSelectedItem={setTokenA} placeholder='Token' className='text-newThemeColor2 border-newThemeColor2 font-semibold border-2'/>
                     }
 
                     <Input
@@ -495,11 +510,11 @@ const SwapModal = (): React.JSX.Element => {
                     {
                         tokenChange ?
 
-                            <Combobox itemData={swapConfig} selectedItem={tokenA} setSelectedItem={setTokenA} placeholder='Token' className='text-newThemeColor2 border-newThemeColor2'/>
+                            <Combobox itemData={swapConfig} selectedItem={tokenA} setSelectedItem={setTokenA} placeholder='Token' className='text-newThemeColor2 border-newThemeColor2 font-semibold border-2'/>
 
                             :
 
-                            <Combobox itemData={swapConfig} selectedItem={tokenB} setSelectedItem={setTokenB} placeholder='Token' className='text-newThemeColor2 border-newThemeColor2'/>
+                            <Combobox itemData={swapConfig} selectedItem={tokenB} setSelectedItem={setTokenB} placeholder='Token' className='text-newThemeColor2 border-newThemeColor2 font-semibold border-2'/>
 
                     }
                     <Input
@@ -551,7 +566,7 @@ const SwapModal = (): React.JSX.Element => {
 
                     <div className='flex justify-start w-full'>
 
-                        <Combobox selectedItem={slippageValue} setSelectedItem={setSlippageValue} placeholder='Slippage' itemData={SlippageConfig} className='text-newThemeColor2 border-newThemeColor2'/>
+                        <Combobox selectedItem={slippageValue} setSelectedItem={setSlippageValue} placeholder='Slippage' itemData={SlippageConfig} className='text-newThemeColor2 border-newThemeColor2 font-semibold border-2'/>
 
                     </div>
 

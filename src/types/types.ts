@@ -169,6 +169,20 @@ export  interface SlippageConfigProps{
 
 }
 
+export interface TokenConfigProps{
+
+    label: string;
+    value: string;
+
+}
+
+export interface UserTokenBalanceProps{
+
+    address: string;
+    balance: string;
+
+}
+
 export interface CrossChainConfigProps{
 
     label: string;

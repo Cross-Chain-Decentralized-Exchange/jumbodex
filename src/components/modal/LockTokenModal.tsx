@@ -16,6 +16,7 @@ import { ethers } from 'ethers';
 import { useRouter } from 'next/navigation';
 import { useAccount, useSwitchChain } from "wagmi";
 import { Button } from '../ui/button';
+import { ContractFunctionExecutionError } from 'viem';
 
 
 
@@ -63,27 +64,41 @@ const LockTokenModal = (): React.JSX.Element => {
 
             console.log("the amount we are getting is", amount);
 
-            if(selectedToken?.value && address){
+            console.log("")
 
-            const reciept = await lockTokensIntoContract(selectedChainConfig?.contractAddress, selectedToken?.value, amount, address);
+            if (selectedToken?.value && address) {
 
-            if (reciept!) {
+                const reciept = await lockTokensIntoContract(selectedChainConfig?.contractAddress, selectedToken?.value, amount, address);
 
-                successMsg("Tokens Locked Successfully");
+                if (reciept!) {
 
-                successMsg("You can now proceed with swap and adding liquidity");
-            } else {
+                    successMsg("Tokens Locked Successfully");
 
-                errorMsg("Failed To Lock Tokens");
+                    successMsg("You can now proceed with swap and adding liquidity");
+                } else {
 
+                    errorMsg("Failed To Lock Tokens");
+
+
+                }
 
             }
-
-        }
 
         } catch (error) {
 
             console.log(error);
+            if (error instanceof ContractFunctionExecutionError) {
+
+                const details = error?.cause;
+                console.log("The details of error is", details?.message);
+
+                if (details?.message?.includes("User rejected the request")) {
+
+                    errorMsg("Bhai Tune Hi Reject Kri Hai Transaction");
+                    return;
+
+                }
+            }
 
         }
         finally {
@@ -103,24 +118,24 @@ const LockTokenModal = (): React.JSX.Element => {
 
         try {
 
-            if(address && selectedToken?.value){
+            if (address && selectedToken?.value) {
 
 
-            const userTokenBalance = await getUserTokenBalance(address, selectedToken?.value);
+                const userTokenBalance = await getUserTokenBalance(address, selectedToken?.value);
 
-            const selectedTokenObj = selectedChainConfig?.tokenList?.find((token) => token?.value?.toLocaleLowerCase() === selectedToken?.value?.toLocaleLowerCase());
+                const selectedTokenObj = selectedChainConfig?.tokenList?.find((token) => token?.value?.toLocaleLowerCase() === selectedToken?.value?.toLocaleLowerCase());
 
-            const decimals = selectedTokenObj?.decimals;
+                const decimals = selectedTokenObj?.decimals;
 
-            console.log("The decimals we are getting are", decimals);
+                console.log("The decimals we are getting are", decimals);
 
-            setSelectedTokenDecimals(decimals!.toString());
+                setSelectedTokenDecimals(decimals!.toString());
 
-            const userBalance = ethers?.formatUnits(userTokenBalance!, decimals);
+                const userBalance = ethers?.formatUnits(userTokenBalance!, decimals);
 
-            const balance = userBalance?.toString()?.slice(0, userBalance?.toString().indexOf(".") + 6)
+                const balance = userBalance?.toString()?.slice(0, userBalance?.toString().indexOf(".") + 6)
 
-            setChainSpecificUserTokenBalance(balance);
+                setChainSpecificUserTokenBalance(balance);
 
             }
 
@@ -146,7 +161,7 @@ const LockTokenModal = (): React.JSX.Element => {
 
             const chain = chains?.find((chain) => chain.id === Number(chainWeGot?.chainId));
 
-            if(chain){
+            if (chain) {
 
                 switchChain({ chainId: chain?.id });
 
@@ -166,7 +181,7 @@ const LockTokenModal = (): React.JSX.Element => {
 
         }
 
-        if(!address){
+        if (!address) {
 
             router?.push("/")
 
@@ -183,7 +198,7 @@ const LockTokenModal = (): React.JSX.Element => {
 
                 <span className={cn("text-newThemeColor text-xl md:text-2xl", chainSpecificUserTokenBalance ? "min-w-[13rem] sm:min-w-[20rem]" : "")}>{chainSpecificUserTokenBalance !== "" ? selectedToken?.label : "Token Balance"}: {chainSpecificUserTokenBalance ? chainSpecificUserTokenBalance : "No Token"}</span>
 
-                <Combobox className='text-newThemeColor border-newThemeColor  border-2' selectedItem={selectedChain} setSelectedItem={setSelectedChain} itemData={crossChainConfig} placeholder='Chain'/>
+                <Combobox className='text-newThemeColor border-newThemeColor font-semibold  border-2' selectedItem={selectedChain} setSelectedItem={setSelectedChain} itemData={crossChainConfig} placeholder='Chain' />
 
             </div>
 
@@ -197,7 +212,7 @@ const LockTokenModal = (): React.JSX.Element => {
                 <div className='flex items-center justify-between w-full'>
 
 
-                    <Combobox selectedItem={selectedToken} setSelectedItem={setSelectedToken} itemData={selectedChainConfig?.tokenList!} className='text-newThemeColor2 border-newThemeColor2' placeholder='Token'/>
+                    <Combobox selectedItem={selectedToken} setSelectedItem={setSelectedToken} itemData={selectedChainConfig?.tokenList!} className='text-newThemeColor2 border-newThemeColor2 font-semibold border-2' placeholder='Token' />
 
                 </div>
 
